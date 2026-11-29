@@ -85,7 +85,7 @@ import http.cookiejar
 import zoneinfo
 
 UA = {"User-Agent": "QuertZ-Stocks-Dashboard/1.0", "Accept": "application/json"}
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
 JSON_PATH = os.path.join(BASE_DIR, "stocks-data.json")
 GRAPH_PATH = os.path.join(BASE_DIR, "stocks-graph.json")
 FUND_PATH = os.path.join(BASE_DIR, "stocks-fundamental.json")
