@@ -5603,22 +5603,26 @@ export default function initializeSite() {
       });
       var VIZ_BARS = 56;
       var vizSmooth = new Float32Array(VIZ_BARS);
-      var vizLevel = 0,
-        vizBass = 0,
-        vizMid = 0;
+      var vizLevel = 0;
       var vizReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function playbackVizLevel(time, fraction) {
+        // Keep native audio out of the Web Audio graph on phones. This motion
+        // follows the playback clock, so it also holds when audio buffers.
+        if (vizReduced) return 0.35;
+        var pulse = 0.46 + 0.28 * Math.sin(time * 7 + fraction * Math.PI * 4)
+          + 0.23 * Math.sin(time * 13 - fraction * Math.PI * 10);
+        return Math.max(0.08, Math.min(1, pulse));
+      }
       function vizFrame(t) {
         requestAnimationFrame(vizFrame);
         if (view !== "player") return;
         sizeViz();
         if (!vizW || !vizH) return;
         var playingNow = !audio.paused && current >= 0;
-        var dispFreq = vizFreq,
-          dispLevel = 0,
-          dispBass = 0,
-          dispMid = 0,
-          haveDisp = false;
-        if (vizAnalyser) {
+        var useLive = playingNow && vizAnalyser && vizAC.state === "running";
+        var playbackTime = audio.currentTime;
+        var dispLevel = 0;
+        if (useLive) {
           vizAnalyser.getByteTimeDomainData(vizTime);
           vizAnalyser.getByteFrequencyData(vizFreq);
           var sum = 0,
@@ -5629,25 +5633,11 @@ export default function initializeSite() {
             sum += vv * vv;
           }
           var rms = Math.sqrt(sum / (vizTime.length / 4));
-          var bass = 0,
-            mid = 0,
-            b;
-          for (b = 1; b <= 10; b++) bass += vizFreq[b];
-          bass = bass / 10 / 255;
-          for (b = 11; b < 71; b++) mid += vizFreq[b];
-          mid = mid / 60 / 255;
           dispLevel = Math.min(1, rms * 2.4);
-          dispBass = bass;
-          dispMid = mid;
-          haveDisp = true;
+        } else if (playingNow) {
+          dispLevel = playbackVizLevel(playbackTime, 0);
         }
-        if (haveDisp) {
-          vizLevel += (dispLevel - vizLevel) * (playingNow ? 0.35 : 0.045);
-          vizBass += (dispBass - vizBass) * (playingNow ? 0.3 : 0.05);
-          vizMid += (dispMid - vizMid) * (playingNow ? 0.3 : 0.05);
-        } else if (!playingNow) {
-          vizLevel += (0 - vizLevel) * 0.045;
-        }
+        vizLevel += (dispLevel - vizLevel) * (playingNow ? 0.35 : 0.045);
         var cx = vizW / 2,
           cy = vizH / 2;
         var btnR = (playBtn.clientWidth || 72) / 2;
@@ -5660,8 +5650,13 @@ export default function initializeSite() {
         viz2d.lineWidth = 2.1;
         for (var j = 0; j < VIZ_BARS; j++) {
           var frac = j / VIZ_BARS;
-          var bin = dispFreq ? Math.floor(Math.pow(frac, 1.6) * dispFreq.length * 0.72) + 1 : 0;
-          var target = playingNow && dispFreq ? dispFreq[bin] / 255 : 0;
+          var target = 0;
+          if (useLive) {
+            var bin = Math.floor(Math.pow(frac, 1.6) * vizFreq.length * 0.72) + 1;
+            target = vizFreq[bin] / 255;
+          } else if (playingNow) {
+            target = playbackVizLevel(playbackTime, frac);
+          }
           var k = target > vizSmooth[j] ? 0.55 : playingNow ? 0.16 : 0.06;
           vizSmooth[j] += (target - vizSmooth[j]) * k;
           var sv = vizSmooth[j];
@@ -5696,7 +5691,7 @@ export default function initializeSite() {
         headerVizCanvas.height = Math.round(h * dpr);
         headerVizCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      function headerVizFrame(t) {
+      function headerVizFrame() {
         requestAnimationFrame(headerVizFrame);
         if (!headerVizCanvas || !headerVizCtx) return;
         if (!headerVizCanvas.clientWidth) return;
@@ -5705,13 +5700,14 @@ export default function initializeSite() {
         var playingNow = !audio.paused && current >= 0;
         var hvFreq = null,
           hvEnergy = 0;
-        if (vizAnalyser && vizFreq) {
+        if (playingNow && vizAnalyser && vizAC.state === "running") {
           vizAnalyser.getByteFrequencyData(vizFreq);
           hvFreq = vizFreq;
           for (var e = 0; e < 24; e++) hvEnergy += hvFreq[e];
           hvEnergy = hvEnergy / 24 / 255;
         }
         var useLive = playingNow && hvFreq && hvEnergy > 0.015;
+        var playbackTime = audio.currentTime;
         headerVizCtx.clearRect(0, 0, hvW, hvH);
         var barW = 2,
           gap = (hvW - HV_BARS * barW) / (HV_BARS - 1);
@@ -5720,15 +5716,12 @@ export default function initializeSite() {
         for (var i = 0; i < HV_BARS; i++) {
           var target = 0;
           if (playingNow) {
+            var frac = i / HV_BARS;
             if (useLive) {
-              var frac = i / HV_BARS;
               var bin = Math.floor(Math.pow(frac, 1.5) * hvFreq.length * 0.45) + 1;
               target = hvFreq[bin] / 255;
-            } else if (!vizReduced) {
-              target = 0.38 + 0.30 * Math.sin(t * 0.006 + i * 0.85) + 0.22 * Math.sin(t * 0.011 + i * 1.7);
-              target = Math.max(0.08, Math.min(1, target));
             } else {
-              target = 0.35;
+              target = playbackVizLevel(playbackTime, frac);
             }
           }
           var k = target > hvSmooth[i] ? 0.55 : playingNow ? 0.18 : 0.07;
