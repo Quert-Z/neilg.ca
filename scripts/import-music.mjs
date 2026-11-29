@@ -51,7 +51,11 @@ async function publishCatalog() {
     throw new Error("The Git index contains staged changes outside the music catalog and album art. Commit or unstage them, then rerun the importer.");
   }
   if (allowed.length) {
-    await runGit(["commit", "-m", "Add imported music tracks"]);
+    await runGit([
+      "-c", `user.name=${process.env.MUSIC_GIT_NAME || "Quert-Z"}`,
+      "-c", `user.email=${process.env.MUSIC_GIT_EMAIL || "350913682+Quert-Z@users.noreply.github.com"}`,
+      "commit", "-m", "Add imported music tracks",
+    ]);
   } else {
     console.log("No catalog or cover changes to commit.");
   }
