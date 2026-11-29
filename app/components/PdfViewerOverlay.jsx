@@ -299,46 +299,46 @@ export default function PdfViewerOverlay() {
               <p className="wu-doc-lede">A slowed-and-reverb music player with a 310-track library, streaming from object storage and running with no server and no database.</p>
               <div className="wu-doc-byline">Live Site: neilg.ca</div>
               <h3>1. Executive Summary</h3>
-              <p>Most music players are built around a catalogue someone else owns. I built this one around my own library — slowed-and-reverb versions of songs I already listen to, 310 tracks as of November 2026, streamed from a Cloudflare R2 bucket I control. The player lives in the Music view of my personal site, neilg.ca, inside the same single self-contained index.html as the rest of the site. There is no backend, no database, and no API key in the page: the audio comes from R2, the metadata comes from a Google Sheet I fill in, and the playlists live in the browser’s localStorage.</p>
+              <p>Most music players are built around a catalogue someone else owns. I built this one around my own library — slowed-and-reverb versions of songs I already listen to, streamed from a Cloudflare R2 bucket I control. The player lives in the Music view of neilg.ca. There is no backend or database: the audio comes from R2, the track catalog and album art are deployed with the site, and playlists live in the browser’s localStorage.</p>
               <p>The hard part is not playback. Play, pause, and seek are solved problems. The hard part is the library: 761 MP3s migrated from an archive.org backup, a metadata sheet that decides what appears where, and a set of rules for artists, albums, and removals that have to hold for every track or the library falls apart. It is also a design exercise: one phone screen, no scroll, dark mode only, and a visualizer that reacts to the actual audio through the Web Audio API rather than a canned animation.</p>
-              <p>This writeup is written for engineers and hiring managers evaluating the project: what it does, how the audio and metadata flow, the three problems that were genuinely hard, and how to set it up yourself.</p>
+              <p>This writeup explains the player, its audio and metadata flow, the engineering decisions behind it, and the simple folder-based workflow for adding tracks.</p>
               <p>
                 <strong>The short version:</strong>
-                {" audio in R2, metadata in a sheet, one static page on top — with the library curated by hand, not by an algorithm."}
+                {" public MP3s in R2, a catalog in the site repository, and a folder watcher that imports and publishes new tracks."}
               </p>
               <h3>{"2. Architecture & System Design"}</h3>
-              <p>There is no application server behind this player, and that is a deliberate choice, not a missing piece. The system is a static page plus two storage services: Cloudflare R2 holds the audio, a Google Sheet holds the metadata, and the browser holds the playlists. Hosting stays a plain GitHub Pages site. If R2 is down, nothing plays; if the Sheet is wrong, the library is wrong; but there is no server to crash and no database to keep in sync.</p>
+              <p>The player has no application server or database. Cloudflare R2 serves public audio files, the site repository contains the catalog and album art, and the browser stores personal playlists. Vercel hosts the Next.js site. A local importer watches a folder, reads MP3 metadata, uploads audio, updates the catalog and art, then pushes the changes to the production branches.</p>
               <div className="wu-doc-flow">
-                <span>Google Sheet</span>
+                <span>MP3 import folder</span>
                 <i>→</i>
-                <span>R2 bucket neil-music</span>
+                <span>Importer → R2 + catalog</span>
                 <i>→</i>
-                <span>index.html</span>
+                <span>GitHub → Vercel</span>
                 <i>→</i>
                 <span>Browser localStorage</span>
               </div>
-              <p className="wu-doc-flownote">Audio: R2 public base URL + URL-encoded filename. Metadata: the Sheet, mirrored to a local CSV. No request leaves the browser except the audio fetch.</p>
+              <p className="wu-doc-flownote">Audio streams from public R2 URLs built from the original MP3 filename. The importer writes track metadata and local album art into the site repository. The player fetches audio directly from R2.</p>
               <h4>How a track gets from the sheet to the speaker</h4>
               <ol>
                 <li>
-                  <strong>I add a row to the Sheet.</strong>
-                  {" Filename, artist, album, title, effect, track number. The filename is the key — stream URLs are built from it, so a kept track’s filename is never renamed."}
+                  <strong>I drop an MP3 into music-import/.</strong>
+                  {" The folder watcher waits for the copy to finish, then reads the title, artist, album, track number, effect, and any embedded cover art from the file’s metadata. The original filename is preserved as the R2 key."}
                 </li>
                 <li>
-                  <strong>The file goes into R2.</strong>
-                  {" The MP3 lives in the neil-music bucket under its filename; the public base URL plus the URL-encoded filename is the stream URL. CORS allows GET and HEAD from any origin, so the browser can fetch it directly."}
+                  <strong>The importer uploads audio and prepares its cover.</strong>
+                  {" Audio is uploaded to the neil-music bucket under the exact MP3 filename. Existing album art is reused; otherwise the importer uses embedded art or looks up a matching release. Missing or ambiguous metadata can be supplied through overrides.json."}
                 </li>
                 <li>
-                  <strong>The page carries the library.</strong>
-                  {" The player reads its track list from the page itself — artist, album, title, and the R2 URL for each track — and renders Artist → album → song from it. The Sheet is where I curate; the page is what plays."}
+                  <strong>The catalog and cover are published with the site.</strong>
+                  {" The importer updates data/music-tracks.json and adds album art under public/assets/. It commits the music changes and pushes them to main and neil-origin, which triggers the Vercel production deployment."}
                 </li>
                 <li>
                   <strong>Playback runs entirely in the browser.</strong>
-                  {" An <audio> element streams from R2; an AnalyserNode taps the same stream for the visualizers; playlists and picks are read from and written to localStorage. No request leaves the browser except the audio fetch."}
+                  {" An <audio> element streams from R2; playlists and picks are read from and written to localStorage. Mobile playback uses the native audio path to preserve background playback."}
                 </li>
               </ol>
               <h4>Why this stack</h4>
-              <p>R2, because audio files are large, static, and read-heavy — object storage with a public URL is the cheapest honest way to serve them, and there is no reason to proxy them through a server I would have to maintain. A Google Sheet, because the metadata is a table I edit by hand a few rows at a time, and a spreadsheet is the right tool for that; a database would add a backend for a job a sheet already does. localStorage, because playlists are personal and per-device — they belong in the browser, not on a server. One self-contained page, because the player is a front-end problem; a build step would add a toolchain for a file that is already a single HTML document.</p>
+              <p>R2 serves large audio files directly from public object URLs, so playback does not need an application server. MP3 metadata supplies the initial catalog details, while small overrides handle missing or ambiguous album information. The Next.js site repository keeps its catalog and art versioned together, and Vercel deploys catalog updates from GitHub. localStorage keeps playlists personal to each device.</p>
               <h4>The metadata layer is one sheet, seven columns</h4>
               <div className="wu-doc-tablewrap">
                 <table>
@@ -443,17 +443,14 @@ export default function PdfViewerOverlay() {
               <h4>Prerequisites</h4>
               <ul>
                 <li>A Cloudflare account (free) with an R2 bucket; the bucket needs a public URL and CORS allowing GET and HEAD.</li>
-                <li>A Google Sheet with the seven metadata columns, plus a local CSV mirror.</li>
-                <li>A GitHub repository with Pages enabled, holding index.html.</li>
-                <li>No API keys, no backend, no database. The page streams audio straight from R2.</li>
+                <li>Node.js 24, pnpm, and GitHub push access on the computer running the watcher.</li>
+                <li>A local <code>.env.music.local</code> file with R2 account ID, access key ID, and secret access key.</li>
+                <li>A public R2 bucket and a GitHub repository connected to Vercel for production deployments.</li>
               </ul>
-              <h4>Set up the storage</h4>
-              <p>Create the R2 bucket, enable public access, and set CORS to allow origins “*” for GET and HEAD. Upload the MP3s. Filenames are the stream keys — decide them before uploading, because renaming a kept track breaks its URL. Create the Sheet with columns filename | artist | album | title | effect | needs_check | track_no, sorted A–Z by filename, and keep a local CSV mirror alongside it.</p>
-              <h4>Put the player on the page</h4>
-              <pre>
-                <code>{"git clone https://github.com/Quert-Z/Quert-Z.github.io.git\ncd Quert-Z.github.io"}</code>
-              </pre>
-              <p>The player is the Music view inside index.html; the track list lives in the page, and each track’s audio URL is the R2 public base plus its URL-encoded filename. Push index.html to deploy. One note from experience: an index.html taken from the site’s Deploy-tab download must go through the portable patch script before pushing (the download bundles a runtime shim that hangs on GitHub Pages), and Pages needs roughly five minutes to deploy before you check.</p>
+              <h4>Set up automatic imports</h4>
+              <p>Install the project dependencies, add an R2 S3 API token with Object Read &amp; Write access scoped to neil-music, and save its values in <code>.env.music.local</code> at the project root. Authenticate Git for pushes to the repository. Start the watcher from PowerShell in the project folder with:</p>
+              <pre><code>{"pnpm music:watch"}</code></pre>
+              <p>Leave the watcher running. Drop each MP3 into <code>music-import/</code>. It waits until the file stops changing, reads its metadata, uploads the audio, updates the catalog and album art, then commits and pushes the music changes to <code>main</code> and <code>neil-origin</code>. Vercel deploys from <code>main</code>. If metadata is missing or a release match is ambiguous, add the exact filename and the needed fields to <code>music-import/overrides.json</code>, then drop the MP3 in again. The watcher needs to be started again after signing in to Windows or restarting the computer.</p>
               <h4>Using the player</h4>
               <p>{"Open neilg.ca and enter the Music view. The splash shows the robot mascot, “My Slowed & Reverb Collection”, and the Headphone Advisory; tap Continue, then the welcome tour walks through Albums, Neil’s Picks, and All Songs (Skip tour any time). Browse Artist → album → song, or open All Songs (Title A–Z by default, or Artist A–Z). Tap a song to open Playing Now. Queue with the queue button in the transport row or the per-row queue button on any song; open the queue sheet to remove a row or Clear. Like, shuffle, repeat, and speed are in the transport row. Neil’s Picks is the curated read-only section; custom playlists (create, pick songs, rename, delete) are stored in localStorage on your device."}</p>
             </article>

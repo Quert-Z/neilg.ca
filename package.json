@@ -10,7 +10,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "music:import": "node --env-file-if-exists=.env.music.local scripts/import-music.mjs --deploy"
+    "music:import": "node --env-file-if-exists=.env.music.local scripts/import-music.mjs --deploy",
+    "music:watch": "node --env-file-if-exists=.env.music.local scripts/import-music.mjs --deploy --watch"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

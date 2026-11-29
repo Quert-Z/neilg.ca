@@ -13,9 +13,7 @@ Import the existing GitHub repository into Vercel using the Next.js framework an
 
 ## Add music
 
-1. Drop MP3s into [`music-import/`](music-import/). Each filename becomes the exact object key in `neil-music`.
-2. Run `pnpm music:import --dry-run` to review the artist, album, title, track number and cover before uploading.
-3. For uploads, create an [R2 S3 API token](https://developers.cloudflare.com/r2/get-started/s3/) with **Object Read & Write** scoped to `neil-music`. Create `.env.music.local` in the project root with these values:
+1. Create an [R2 S3 API token](https://developers.cloudflare.com/r2/get-started/s3/) with **Object Read & Write** scoped to `neil-music`. Save these values in `.env.music.local` in the project root:
 
    ```dotenv
    R2_ACCOUNT_ID=84cbbb7ae4c495ce0428cc3642e09dc5
@@ -23,7 +21,15 @@ Import the existing GitHub repository into Vercel using the Next.js framework an
    R2_SECRET_ACCESS_KEY=your_r2_secret_access_key
    ```
 
-4. Run `pnpm music:import`. It uploads the MP3s, checks that the public URLs support byte ranges, updates `data/music-tracks.json` and any new covers in `public/assets/`, then commits and pushes only those music changes to `nextjs-vercel`. Vercel deploys the update to the live site. The import must run in a Git checkout of `nextjs-vercel` with GitHub push access configured. If any track fails, it reports the error and skips the commit and push so you can fix the issue and retry.
+2. Authenticate GitHub pushes from this computer, then start the folder watcher in PowerShell from the project root:
+
+   ```powershell
+   pnpm music:watch
+   ```
+
+3. Leave the watcher running and drop MP3 files into [`music-import/`](music-import/). It waits until each file finishes copying, reads the MP3 metadata, uploads the audio to R2 under the exact filename, updates `data/music-tracks.json` and any new covers in `public/assets/`, then commits and pushes the music changes to `main` and `neil-origin`. Vercel deploys production from `main`. Start the watcher again after signing in to Windows or restarting the computer.
+
+To preview an import before uploading, stop the watcher and run `pnpm music:import --dry-run`. If metadata is missing or the album match is ambiguous, use `music-import/overrides.json` as described below, then add the MP3 to the folder again. Failed imports leave the MP3 in place so it can be corrected and retried.
 
 The importer reads the MP3 tags and reuses art for existing albums. For a new album it uses matching embedded art or looks up the release and cover. It reports ambiguous matches and continues with the other files. Use `music-import/overrides.json` to supply missing fields or select a release explicitly. All fields are optional, and the keys must be the exact MP3 filenames:
 

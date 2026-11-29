@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
@@ -13,8 +13,8 @@ const catalogPath = join(root, "data/music-tracks.json");
 const bucket = "neil-music";
 const publicBase = "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/";
 const dryRun = process.argv.includes("--dry-run");
-const branch = "nextjs-vercel";
 const deployChanged = process.argv.includes("--deploy");
+const watch = process.argv.includes("--watch");
 const compare = (value = "") => value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
 const bareTitle = (value = "") => value.replace(/\s*\(\s*s\s*\+\s*r\s*\)\s*$/i, "").trim();
 const excluded = (value = "") => /\bbass[\s_-]*boost(?:ed)?\b/i.test(value);
@@ -35,18 +35,6 @@ function runGit(args) {
 }
 
 async function publishCatalog() {
-  const currentBranch = await new Promise((resolveBranch, rejectBranch) => {
-    const child = spawn("git", ["branch", "--show-current"], { cwd: root, stdio: ["ignore", "pipe", "inherit"], shell: process.platform === "win32" });
-    let output = "";
-    child.stdout.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
-    child.once("error", rejectBranch);
-    child.once("close", (code) => {
-      if (code === 0) resolveBranch(output.trim());
-      else rejectBranch(new Error("Unable to read the current Git branch."));
-    });
-  });
-  if (currentBranch !== branch) throw new Error(`Switch this repo to ${branch} before importing and deploying music (current branch: ${currentBranch || "detached"}).`);
-
   await runGit(["add", "--", "data/music-tracks.json", "public/assets"]);
   const staged = await new Promise((resolveDiff, rejectDiff) => {
     const child = spawn("git", ["diff", "--cached", "--name-only"], { cwd: root, stdio: ["ignore", "pipe", "inherit"], shell: process.platform === "win32" });
@@ -67,7 +55,7 @@ async function publishCatalog() {
   } else {
     console.log("No catalog or cover changes to commit.");
   }
-  await runGit(["push", "origin", `HEAD:refs/heads/${branch}`]);
+  await runGit(["push", "--atomic", "origin", "HEAD:refs/heads/main", "HEAD:refs/heads/neil-origin"]);
 }
 
 function storageClient() {
@@ -195,8 +183,8 @@ async function upload(storage, filename, bytes, src) {
   }
 }
 
-async function importMusic() {
-  const files = (await readdir(inbox, { withFileTypes: true }))
+async function importMusic(requestedFiles) {
+  const files = requestedFiles ?? (await readdir(inbox, { withFileTypes: true }))
     .filter((file) => file.isFile() && /\.mp3$/i.test(file.name)).map((file) => file.name).sort();
   if (!files.length) {
     console.log("Drop MP3 files in music-import/ and run this command again.");
@@ -254,7 +242,29 @@ async function importMusic() {
   }
 }
 
-importMusic().catch((error) => {
+async function watchInbox() {
+  console.log(`Watching ${inbox} for new MP3 files. Leave this window running.`);
+  while (true) {
+    const files = (await readdir(inbox, { withFileTypes: true }))
+      .filter((file) => file.isFile() && /\.mp3$/i.test(file.name)).map((file) => file.name).sort();
+    const ready = [];
+    for (const filename of files) {
+      const first = await stat(join(inbox, filename));
+      await new Promise((resolveWait) => setTimeout(resolveWait, 5000));
+      const second = await stat(join(inbox, filename)).catch(() => null);
+      if (second && first.size === second.size && first.mtimeMs === second.mtimeMs) ready.push(filename);
+    }
+    if (ready.length) {
+      await importMusic(ready);
+      for (const filename of ready) await rm(join(inbox, filename));
+      console.log("Import complete. Drop another MP3 whenever you’re ready.");
+    }
+    await new Promise((resolveWait) => setTimeout(resolveWait, 5000));
+  }
+}
+
+const run = watch ? watchInbox() : importMusic();
+run.catch((error) => {
   console.error(error.message);
   process.exitCode = 1;
 });
