@@ -156,7 +156,7 @@ async function prepare(filename, bytes, override, catalog) {
     const slug = compare(`${artist}-${album}`).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     art = `assets/art-${slug || "album"}-${sha256(cover).slice(0, 8)}.jpg`;
   }
-  const trackNo = override.track_no ?? common.track.no ?? release?.trackNumber;
+  const trackNo = override.track_no ?? common.track?.no ?? release?.trackNumber;
   if (trackNo != null && (!Number.isInteger(trackNo) || trackNo < 1)) throw new Error("track_no must be a positive integer.");
   const track = { title, artist, album, art, src };
   if (effect) track.effect = effect;
