@@ -4529,6 +4529,16 @@ export default function initializeSite() {
         if (hb) return 1;
         return a - b;
       }
+      function byAddedAt(a, b) {
+        var addedA = Date.parse(TRACKS[a].addedAt || "");
+        var addedB = Date.parse(TRACKS[b].addedAt || "");
+        var validA = Number.isFinite(addedA);
+        var validB = Number.isFinite(addedB);
+        if (validA && validB) return addedB - addedA || b - a;
+        if (validA) return -1;
+        if (validB) return 1;
+        return byTrackNo(a, b);
+      }
       albums.forEach(function (al) {
         al.trackIdx.sort(byTrackNo);
       });
@@ -4851,6 +4861,7 @@ export default function initializeSite() {
       }
       function renderAlbums() {
         var albumsMode = albumBrowseMode === "albums";
+        $("albumViewTabs").setAttribute("data-active", albumsMode ? "albums" : "recent");
         albumGrid.hidden = !albumsMode;
         recentGrid.hidden = albumsMode;
         $("albumsTab").classList.toggle("active", albumsMode);
@@ -5067,7 +5078,8 @@ export default function initializeSite() {
         var idx = base.filter(function (i) {
           return !q || TRACKS[i].title.toLowerCase().indexOf(q) >= 0 || TRACKS[i].artist.toLowerCase().indexOf(q) >= 0 || TRACKS[i].album.toLowerCase().indexOf(q) >= 0;
         });
-        var mode = ctxAlbum ? "default" : sortSel.value;
+        var mode = ctxAlbum ? (isPerArtistCompilation(ctxAlbum.name) ? "added" : "default") : sortSel.value;
+        if (mode === "added") idx.sort(byAddedAt);
         if (mode === "title") idx.sort(function (a, b) {
           return TRACKS[a].title.localeCompare(TRACKS[b].title);
         });

@@ -149,7 +149,8 @@ export default function Music() {
                   </svg>
                 </button>
               </div>
-              <div className="album-view-tabs" role="tablist" aria-label="Browse music">
+              <div className="album-view-tabs" id="albumViewTabs" data-active="albums" role="tablist" aria-label="Browse music">
+                <span className="album-view-indicator" aria-hidden="true" />
                 <button className="album-view-tab active" type="button" role="tab" id="albumsTab" aria-selected="true" aria-controls="albumGrid">Albums</button>
                 <button className="album-view-tab" type="button" role="tab" id="recentlyAddedTab" aria-selected="false" aria-controls="recentGrid">Recently Added</button>
               </div>
