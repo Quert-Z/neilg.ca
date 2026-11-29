@@ -31,41 +31,40 @@ export default function PdfViewerOverlay() {
               <div className="wu-doc-kicker">Neil Gandhi · Technical Writeup · Personal Project</div>
               <h2 className="wu-doc-title">Stock Dashboard</h2>
               <p className="wu-doc-lede">A self-updating stock dashboard that allows the analysis of some of the strongest companies in the world. Fundamental and earnings-based analysis on continued growth metrics and parameters — all with no server and no database.</p>
-              <div className="wu-doc-byline">Live Site: neilg.ca</div>
               <h3>1. Executive Summary</h3>
               <p>Most stock pages answer the easiest question in markets: what is the price right now? I built this dashboard to answer the one I actually invest on — what is the fundamental value of a company’s operating business? A trailing price-to-earnings (P/E) ratio divides price by net income, and net income includes things that have nothing to do with the core business. Equity gains are the clearest case in my universe: they can make trailing P/E look low for Alphabet and Amazon in a quarter when the underlying business got no cheaper at all.</p>
               <p>So the dashboard’s primary multiple is one I define and compute myself, directly from SEC filings:</p>
               <div className="wu-doc-formula">Core operational P/E = Enterprise Value / TTM Operating Income</div>
               <p>Enterprise Value = Market Cap + Total Debt − Cash − Short-Term Investments. TTM = trailing twelve months. Every fundamental input comes from SEC EDGAR filings, not from a quote site’s summary page.</p>
-              <p>The public dashboard lives in the Stocks view of my personal site, neilg.ca. It tracks nine stocks — Alphabet (GOOG), Meta (META), Microsoft (MSFT), Amazon (AMZN), Netflix (NFLX), Uber (UBER), Mastercard (MA), Visa (V) and ASML — with SPY as the sole benchmark. They are dominant technology, payments and semiconductor-equipment companies, picked for durable moats, strong margins and consistent revenue growth. The site has six tabs: a stock chat that answers only from the dashboard’s own data, Valuation, Fundamental Analysis, Graph Analysis, Earnings + Filings, and a Simulation tab that back-tests a weighted mix of any tickers against a benchmark over 1, 2, 5 and 10 years.</p>
-              <p>What makes it a technical project rather than a spreadsheet is that nobody maintains it by hand. A Python job runs on a schedule, reads new filings from EDGAR, recomputes the valuation only when a filing actually changes it, and publishes the result as static JSON files that the page reads live. If the job fails, the page keeps showing the last good data instead of breaking. This writeup is written for engineers and hiring managers evaluating the project: what it does, how the data flows, the three problems that were genuinely hard, how to run the pipeline yourself, and where it still falls short.</p>
+              <p>The dashboard tracks nine stocks — Alphabet (GOOG), Meta (META), Microsoft (MSFT), Amazon (AMZN), Netflix (NFLX), Uber (UBER), Mastercard (MA), Visa (V) and ASML — with SPY as the sole benchmark. They are technology, payments and semiconductor-equipment companies chosen for durable businesses and consistent growth. The dashboard has six tabs: stock chat, Valuation, Fundamental Analysis, Graph Analysis, Earnings + Filings, and Simulation, which back-tests weighted portfolios against a benchmark over 1, 2, 5 and 10 years.</p>
+              <p>A Python job runs on a schedule, reads new filings from EDGAR, recomputes valuation inputs when filings change, and publishes static JSON for the dashboard. The site is a Next.js application deployed through Vercel. If a scheduled update fails, the dashboard can keep showing its last good data rather than breaking.</p>
               <p>
                 <strong>The short version:</strong>
                 {" filings in, JSON out, static page on top — with the valuation recomputed from source documents every time a new 10-Q or 10-K lands."}
               </p>
               <h3>{"2. Architecture & System Design"}</h3>
-              <p>There is no application server behind this dashboard, and that is a deliberate choice, not a missing piece. The system is a data pipeline that ends in static files, plus a page that reads them. Hosting stays a plain GitHub Pages site, every number on screen can be traced to a value in a JSON file anyone can open, and a failed refresh degrades to stale-but-labelled data instead of an error page.</p>
+              <p>The dashboard uses a scheduled data pipeline and a statically deployed Next.js frontend. The pipeline publishes JSON files to the repository, GitHub Actions runs the weekday refresh, and Vercel deploys the application from the production branch. If a refresh fails, the site retains its last good snapshot.</p>
               <div className="wu-doc-flow">
                 <span>SEC EDGAR</span>
                 <i>→</i>
                 <span>Python updater</span>
                 <i>→</i>
-                <span>Four JSON files</span>
+                <span>Five JSON files</span>
                 <i>→</i>
                 <span>Dashboard page</span>
               </div>
-              <p className="wu-doc-flownote">A GitHub Action runs the updater weekdays at 22:05 UTC (17:05 EST) and commits only when a file changes. Prices come from Stooq, then Nasdaq, then Yahoo — first success wins. Two Cloudflare Workers sit beside the page: chat, and Simulation history.</p>
+              <p className="wu-doc-flownote">A GitHub Actions workflow refreshes stock data on weekdays and commits only when files change. Price sources are tried in sequence. Cloudflare Workers provide the stock chat and additional Simulation history.</p>
               <h4>How a run flows</h4>
               <ol>
                 <li>
                   <strong>The Action wakes up.</strong>
-                  {" Weekdays at 22:05 UTC, after the North American close, GitHub Actions checks out the site repository and runs "}
+                  {" On weekday evenings after the North American close, GitHub Actions checks out the site repository and runs "}
                   <code>update-stocks-data.py</code>
                   {" on Python 3.12."}
                 </li>
                 <li>
                   <strong>Prices refresh every run.</strong>
-                  {" Quotes come from a cascade — Stooq first, then the Nasdaq quote API, then Yahoo — so one source being down does not stall the run. That day’s close is appended to each stock’s price history and the 50- and 200-day simple moving averages (SMAs) are recomputed."}
+                  {" The updater selects dated historical prices from Nasdaq, StockAnalysis, and Yahoo in sequence, accepting only data through the last completed market session. The selected bars update each stock’s price and graph history, then the 50- and 200-day simple moving averages (SMAs) are recomputed."}
                 </li>
                 <li>
                   <strong>Fundamentals move only on a filing.</strong>
@@ -73,11 +72,11 @@ export default function PdfViewerOverlay() {
                 </li>
                 <li>
                   <strong>The page reads live.</strong>
-                  {" The site fetches each JSON with a cache-buster on open. If a fetch fails, it falls back to a snapshot baked into the page, dated October 30, 2026 — labelled, dated data rather than a blank screen."}
+                  {" The dashboard reads its published data files and keeps a labelled fallback snapshot available if a request fails, rather than leaving the view blank."}
                 </li>
               </ol>
               <h4>Why this stack</h4>
-              <p>Python, because the EDGAR work is JSON parsing and date arithmetic, and because a single script with no framework is easy to run identically on my machine and in CI. Static JSON as the data layer, because the read pattern is “nine stocks, read by everyone, written once a day” — a database would add cost and failure modes without buying anything. GitHub Actions as the scheduler, because the repository is already on GitHub and the commit history doubles as an audit log of every data change. Yahoo is used only where EDGAR cannot help — live prices and forward P/E — because its fundamentals endpoints return empty operating income fields for these companies, which is exactly the number this project exists to get right.</p>
+              <p>Python keeps the filing and market-data pipeline straightforward to run locally and in CI. Static JSON fits a dashboard that many people read while an automated job updates the source files. GitHub Actions runs the scheduled refresh and records changes in version control. SEC EDGAR supplies filings, while historical price and market-statistics providers fill the fields EDGAR does not publish.</p>
               <h4>The data layer is four files, each owned by one view</h4>
               <div className="wu-doc-tablewrap">
                 <table>
@@ -95,7 +94,7 @@ export default function PdfViewerOverlay() {
                     <tr>
                       <td>stocks-graph.json</td>
                       <td>Graph Analysis: daily closes, 50- and 200-day SMAs, signal</td>
-                      <td>Each run appends that day’s close, recomputes SMAs</td>
+                      <td>Each run merges verified session closes and recomputes SMAs</td>
                     </tr>
                     <tr>
                       <td>stocks-fundamental.json</td>
@@ -107,13 +106,18 @@ export default function PdfViewerOverlay() {
                       <td>Earnings + Filings: next earnings dates, SEC filings list</td>
                       <td>Filings appended from EDGAR; calendar best-effort</td>
                     </tr>
+                    <tr>
+                      <td>stocks-sim10.json</td>
+                      <td>Simulation: bundled ten-year weekly benchmark and tracked-ticker history</td>
+                      <td>Rebuilt from weekly price history when changed</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
               <p>
                 {"A fifth file, "}
                 <code>stocks-earnings-summaries.json</code>
-                , holds the chat’s short summaries of each stock’s most recent earnings (beat or miss, revenue and EPS against consensus, guidance, what moved the stock). It is updated by hand each quarter — judging what moved a stock is not a scrape — and the automated job never touches it.
+                , holds short summaries of each stock’s most recent earnings. It is updated by hand each quarter, and the automated job never touches it.
               </p>
               <h4>Tech stack</h4>
               <div className="wu-doc-tablewrap">
@@ -133,15 +137,15 @@ export default function PdfViewerOverlay() {
                     </tr>
                     <tr>
                       <td>Prices / forward P/E</td>
-                      <td>Stooq CSV, Nasdaq quote API, Yahoo quote API, in that order</td>
+                      <td>Dated historical prices from Nasdaq, StockAnalysis, and Yahoo; forward multiples from StockAnalysis with a Yahoo fallback</td>
                     </tr>
                     <tr>
                       <td>Scheduling / hosting</td>
-                      <td>GitHub Actions cron (weekdays 22:05 UTC, commits only on change); GitHub Pages, repo Quert-Z.github.io, domain neilg.ca</td>
+                      <td>GitHub Actions scheduled workflow; Vercel production deployment from main</td>
                     </tr>
                     <tr>
                       <td>Frontend</td>
-                      <td>One self-contained index.html (HTML, CSS, vanilla JavaScript) in a phone frame; no build step</td>
+                      <td>Next.js application with React components, shared site CSS, and client-side interactions</td>
                     </tr>
                     <tr>
                       <td>Edge services</td>
@@ -152,9 +156,7 @@ export default function PdfViewerOverlay() {
               </div>
               <h4>Two small Workers, two narrow jobs</h4>
               <p>
-                The chat Worker answers questions from the dashboard’s data, its system prompt keeping it strictly to the nine stocks and the dashboard itself; two fixed portfolio questions are answered on-device with canned replies instead of a model call. The history Worker exists because a static page cannot reliably fetch ten years of prices cross-origin: it takes one parameter (
-                <code>GET /?ticker=AAPL</code>
-                ), returns weekly dates and closes as JSON, tries Stooq first and Yahoo second, and caches responses at the edge for a day. No keys, no storage, no state.
+                The chat Worker answers questions from the dashboard’s data, with its system prompt scoped to the tracked companies and dashboard; two fixed portfolio questions are answered on-device. A separate history Worker supplies weekly price history for custom simulation tickers and caches responses at the edge. Neither Worker stores user portfolios.
               </p>
               <p>On open, a welcome tour introduces the six tabs, one short screen each, skippable throughout. Graph Analysis draws one chart per stock rather than combining them, so each company is read on its own scale.</p>
               <h3>{"3. Core Features & Implementation"}</h3>
@@ -191,7 +193,7 @@ export default function PdfViewerOverlay() {
                 </li>
                 <li>
                   <strong>Price cascade.</strong>
-                  {" Stooq, then Nasdaq, then Yahoo. If all three fail, prices carry forward instead of crashing — and "}
+                  {" The updater uses its historical-price source sequence. If all sources fail, prices carry forward instead of crashing — and "}
                   <code>as_of</code>
                   {" is derived from actual price dates, so it stays honest about freshness."}
                 </li>
@@ -206,22 +208,23 @@ export default function PdfViewerOverlay() {
               </ul>
               <h4>Challenge 3: ten years of history for any ticker, from a static page</h4>
               <p>The Simulation tab builds a portfolio from any tickers, sets each weight with a slider, and plots its growth against a benchmark (SPY by default) over 1, 2, 5 or 10 years. Both lines start at $100, buy-and-hold, no rebalancing: the portfolio line is the weight-blended growth of its holdings, each rebased to the window’s first close. The problem is data — the dashboard’s files only ever held about three years, and a browser page cannot reliably pull a decade of prices cross-origin.</p>
-              <p>The fix splits in two. For SPY and the nine tracked stocks, weekly history back to June 2015 (dividend-adjusted closes) is baked into the page, so every window including 10Y draws with no fetch at all; Uber still starts at its 2019 IPO. For any other ticker, the page asks the stock-sim-history Worker, which fetches full history server-side, reduces it to weekly closes, and falls back from Stooq to Yahoo when the first source blocks or returns too little:</p>
+              <p>The fix splits in two. For SPY and the nine tracked stocks, weekly history back to June 2015 (dividend-adjusted closes) is bundled with the site, so every window including 10Y draws without a history request; Uber starts at its 2019 IPO. For any other ticker, the page asks the stock history Worker, which fetches full history server-side, reduces it to weekly closes, and falls back between its market-data sources when needed:</p>
               <pre>
                 <code>{"try {\n  return json(await fromStooq(ticker));\n} catch (e1) {\n  try {\n    return json(await fromYahoo(ticker));\n  } catch (e2) {\n    return json({ error: \"no history found\" }, 502);\n  }\n}"}</code>
               </pre>
-              <p>In practice Yahoo does most of the work — Stooq blocks the Worker’s requests, so the fallback is the common path, and its adjusted-close series is better data anyway. If the Worker is unreachable, the tab tries public CORS proxies; failing that, tracked tickers still work from the baked series.</p>
+              <p>If the Worker is unavailable, tracked tickers still work from the bundled weekly series. Custom tickers require the Worker’s history service.</p>
               <h3>{"4. Setup & Usage Guide"}</h3>
               <h4>Prerequisites</h4>
               <ul>
                 <li>Python 3.12 — standard library only, nothing to pip install.</li>
-                <li>A GitHub repository with Pages enabled, holding index.html, the updater, the workflow file, and the four seed JSONs.</li>
-                <li>A free Cloudflare account for the chat and history Workers; the core tabs work without one.</li>
-                <li>No API keys and no .env file. EDGAR asks for a descriptive User-Agent header; it is a constant in the script, not a secret.</li>
+                <li>The site repository, Node.js for the Next.js frontend, and Python 3.12 for the data updater.</li>
+                <li>GitHub Actions enabled for scheduled data refreshes and Vercel connected to the production branch.</li>
+                <li>Cloudflare Worker deployments for stock chat and custom-ticker history.</li>
+                <li>No local secret file is required for the stock data updater. EDGAR requests use a descriptive User-Agent configured in the script.</li>
               </ul>
               <h4>Run the pipeline locally</h4>
               <pre>
-                <code>{"git clone https://github.com/Quert-Z/Quert-Z.github.io.git\ncd Quert-Z.github.io\npython3 update-stocks-data.py"}</code>
+                <code>{"pnpm install\npython update-stocks-data.py\npnpm dev"}</code>
               </pre>
               <p>The script reads the existing JSON files in its own directory first, then writes updated versions of all four. Two behaviours matter. First, the seed files must exist: if the graph, fundamental or earnings file is missing, that part is skipped with a log line — the script appends to history, it does not backfill it, so a deleted file is restored from the repository, not regenerated. Second, a run with no new filings still updates prices, graph closes and moving averages, while valuation and fundamental data carry forward untouched.</p>
               <h4>Turn on the automation</h4>
@@ -231,19 +234,13 @@ export default function PdfViewerOverlay() {
                 ) is the whole scheduler:
               </p>
               <pre>
-                <code>{"on:\n  schedule:\n    - cron: '5 22 * * 1-5'   # 22:05 UTC, Mon-Fri\n  workflow_dispatch:          # manual runs from the Actions tab\npermissions:\n  contents: write             # so the job can commit the JSON"}</code>
+                <code>{"on:\n  schedule:\n    - cron: '5 0 * * 2-6'    # weekday evenings after close (ET)\n  workflow_dispatch:          # manual runs from the Actions tab\npermissions:\n  contents: write             # so the job can commit the JSON"}</code>
               </pre>
               <p>
-                {"After the script runs, the job stages the four JSON files and commits only if something changed. To deploy the history Worker, create a Worker named "}
-                <code>stock-sim-history</code>
-                {" in the Cloudflare dashboard, paste in the Worker code, and deploy; then set "}
-                <code>SIM_WORKER_URL</code>
-                {" in index.html to its workers.dev URL. Test it first: "}
-                <code>…workers.dev/?ticker=AAPL</code>
-                {" should return JSON whose dates and closes arrays reach back years. One note from experience: an index.html taken from the site’s Deploy-tab download must go through the portable patch script before pushing (the download bundles a runtime shim that hangs on GitHub Pages), and Pages needs roughly five minutes to deploy before you check."}
+                The scheduled workflow runs the updater after weekday market sessions and commits the stock data files only when they change. Vercel builds the Next.js site from the production branch. The stock chat and custom-ticker history features depend on their deployed Cloudflare Workers; tracked ticker charts remain available from the data bundled with the site.
               </p>
               <h4>Using the dashboard</h4>
-              <p>Open neilg.ca and enter the Stocks view. Ask the chat about any of the nine stocks — price against its moving averages, revenue growth, forward P/E, latest TTM totals, next earnings date, or how the last quarter went. In Valuation, tap a sort pill to reorder by that multiple. In Simulation, add tickers (non-US listings need their exchange suffix, e.g. VFV.TO for Toronto), drag the weight sliders or tap “Balance weights evenly”, pick a window, and read the portfolio line against the benchmark.</p>
+              <p>Enter the Stocks view. Ask the chat about any of the nine stocks — price against its moving averages, revenue growth, forward P/E, latest TTM totals, next earnings date, or how the last quarter went. In Valuation, tap a sort pill to reorder by that multiple. In Simulation, add tickers (non-US listings need their exchange suffix, e.g. VFV.TO for Toronto), drag the weight sliders or tap “Balance weights evenly”, pick a window, and read the portfolio line against the benchmark.</p>
               <h3>{"5. Limitations & Future Roadmap"}</h3>
               <h4>What is missing, stated plainly</h4>
               <ul>
@@ -265,11 +262,11 @@ export default function PdfViewerOverlay() {
                 </li>
                 <li>
                   <strong>Freshness is bounded by the schedule.</strong>
-                  {" Data is only as new as the last successful weekday run, the fallback snapshot is frozen at October 30, 2026 if live fetches fail, and the QQQ forward P/E the chat compares against (21.6x) is a stored constant, refreshed by hand."}
+                  {" Data freshness depends on the last successful weekday run. The fallback snapshot and some market comparisons are maintained separately and can become older than the live data."}
                 </li>
                 <li>
                   <strong>The Simulation is only as uniform as its sources.</strong>
-                  {" Tracked tickers use the baked dividend-adjusted weekly series; tickers fetched through the Worker use whichever series the source returns — Yahoo’s adjusted close when available, Stooq’s split-adjusted close otherwise."}
+                  {" Tracked tickers use the bundled dividend-adjusted weekly series; custom tickers use the history returned by the Worker’s market-data sources."}
                 </li>
               </ul>
               <h4>Roadmap, in the order I would do it</h4>
@@ -288,7 +285,7 @@ export default function PdfViewerOverlay() {
                 </li>
                 <li>
                   <strong>A freshness check on the stored constants.</strong>
-                  {" The QQQ comparison multiple and the baked fallback snapshot should flag themselves when they age past a set window, instead of relying on me remembering."}
+                  {" The QQQ comparison multiple and fallback snapshot could flag themselves when they age past a set window."}
                 </li>
               </ol>
               <p>None of that changes the shape of the system, and that is the point. The design bet — filings as the source of truth, a scheduled job instead of a server, static files a page can read live — has held up through every fix above. The remaining work is widening the parts that are still manual.</p>
@@ -296,18 +293,17 @@ export default function PdfViewerOverlay() {
             <article className="wu-doc-page wu-doc-article" id="wuDoc-musicplayer" hidden>
               <div className="wu-doc-kicker">Neil Gandhi · Technical Writeup · Personal Project</div>
               <h2 className="wu-doc-title">Music Player</h2>
-              <p className="wu-doc-lede">A slowed-and-reverb music player with a 310-track library, streaming from object storage and running with no server and no database.</p>
-              <div className="wu-doc-byline">Live Site: neilg.ca</div>
+              <p className="wu-doc-lede">A slowed-and-reverb music player streaming its library directly from object storage, with no application server or database.</p>
               <h3>1. Executive Summary</h3>
-              <p>Most music players are built around a catalogue someone else owns. I built this one around my own library — slowed-and-reverb versions of songs I already listen to, streamed from a Cloudflare R2 bucket I control. The player lives in the Music view of neilg.ca. There is no backend or database: the audio comes from R2, the track catalog and album art are deployed with the site, and playlists live in the browser’s localStorage.</p>
-              <p>The hard part is not playback. Play, pause, and seek are solved problems. The hard part is the library: 761 MP3s migrated from an archive.org backup, a metadata sheet that decides what appears where, and a set of rules for artists, albums, and removals that have to hold for every track or the library falls apart. It is also a design exercise: one phone screen, no scroll, dark mode only, and a visualizer that reacts to the actual audio through the Web Audio API rather than a canned animation.</p>
+              <p>Most music players are built around a catalogue someone else owns. I built this one around my own library — slowed-and-reverb versions of songs I already listen to, streamed from a Cloudflare R2 bucket I control. There is no backend or database: the audio comes from R2, the track catalog and album art are deployed with the site, and playlists live in the browser’s localStorage.</p>
+              <p>The hard part is not playback. It is keeping filenames, metadata, album routing, covers, and artist credits consistent as the library grows. The player is designed for phone screens and includes visualizers driven by the actual audio through the Web Audio API.</p>
               <p>This writeup explains the player, its audio and metadata flow, the engineering decisions behind it, and the simple folder-based workflow for adding tracks.</p>
               <p>
                 <strong>The short version:</strong>
                 {" public MP3s in R2, a catalog in the site repository, and a folder watcher that imports and publishes new tracks."}
               </p>
               <h3>{"2. Architecture & System Design"}</h3>
-              <p>The player has no application server or database. Cloudflare R2 serves public audio files, the site repository contains the catalog and album art, and the browser stores personal playlists. Vercel hosts the Next.js site. A local importer watches a folder, reads MP3 metadata, uploads audio, updates the catalog and art, then pushes the changes to the production branches.</p>
+              <p>The player has no application server or database. Cloudflare R2 serves public audio files, the site repository contains the catalog and album art, and the browser stores personal playlists. Vercel hosts the Next.js site. A local importer reads MP3 metadata, uploads audio, updates the catalog and art, then pushes the changes to the production branches.</p>
               <div className="wu-doc-flow">
                 <span>MP3 import folder</span>
                 <i>→</i>
@@ -317,7 +313,7 @@ export default function PdfViewerOverlay() {
                 <i>→</i>
                 <span>Browser localStorage</span>
               </div>
-              <p className="wu-doc-flownote">Audio streams from public R2 URLs built from the original MP3 filename. The importer writes track metadata and local album art into the site repository. The player fetches audio directly from R2.</p>
+              <p className="wu-doc-flownote">Audio streams directly from public object storage using the original MP3 filename. The importer writes catalog metadata and local album art into the site repository.</p>
               <h4>How a track gets from the sheet to the speaker</h4>
               <ol>
                 <li>
@@ -326,11 +322,11 @@ export default function PdfViewerOverlay() {
                 </li>
                 <li>
                   <strong>The importer uploads audio and prepares its cover.</strong>
-                  {" Audio is uploaded to the neil-music bucket under the exact MP3 filename. Existing album art is reused; otherwise the importer uses embedded art or looks up a matching release. Missing or ambiguous metadata can be supplied through overrides.json."}
+                  {" Audio is uploaded under the exact MP3 filename. Existing album art is reused; otherwise the importer uses embedded art or looks up a matching release. Missing or ambiguous metadata can be supplied in the importer’s overrides file or through its review interface."}
                 </li>
                 <li>
                   <strong>The catalog and cover are published with the site.</strong>
-                  {" The importer updates data/music-tracks.json and adds album art under public/assets/. It commits the music changes and pushes them to main and neil-origin, which triggers the Vercel production deployment."}
+                  {" The importer updates the music catalog and local album art. It commits the music changes and pushes them to main and neil-origin, which triggers the Vercel production deployment."}
                 </li>
                 <li>
                   <strong>Playback runs entirely in the browser.</strong>
@@ -378,7 +374,7 @@ export default function PdfViewerOverlay() {
                   </tbody>
                 </table>
               </div>
-              <p>The library came from a migration, not from uploads one at a time. On November 3, 2026 I moved 761 MP3s from an archive.org item, music-folder1, into R2; the archive.org item stays as the offline backup. A cleanup on November 7 deleted 102 bass-boosted files; 659 objects remain in the bucket and zero files match “bass”.</p>
+              <p>The library has grown through both an initial migration and ongoing imports. The importer preserves each original MP3 filename as the storage key; it does not rename the audio to normalize naming inconsistencies.</p>
               <h4>Tech stack</h4>
               <div className="wu-doc-tablewrap">
                 <table>
@@ -389,23 +385,21 @@ export default function PdfViewerOverlay() {
                     </tr>
                     <tr>
                       <td>Audio storage / delivery</td>
-                      <td>Cloudflare R2 bucket neil-music; public base https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/; CORS open for GET/HEAD</td>
+                      <td>Public Cloudflare R2 object storage, streamed directly by the browser with cross-origin read access</td>
                     </tr>
                     <tr>
                       <td>Metadata</td>
                       <td>
-                        {"Google Sheet “Slowed tracks - metadata” (ID "}
-                        <code>1TXWWBgSEkZZx42WyvkkvuumoFjQS-VtTfinBeXOqLNw</code>
-                        ); local CSV mirror, 330 data rows
+                        Metadata sheet mirrored locally for imports; seven fields per track
                       </td>
                     </tr>
                     <tr>
                       <td>Hosting</td>
-                      <td>GitHub Pages, repo Quert-Z.github.io, domain neilg.ca</td>
+                      <td>Vercel deployment from the production branch</td>
                     </tr>
                     <tr>
                       <td>Frontend</td>
-                      <td>One self-contained index.html (HTML, CSS, vanilla JavaScript) in a phone frame; dark mode only; no build step</td>
+                      <td>Next.js and React application with shared site styling and responsive music-player views</td>
                     </tr>
                     <tr>
                       <td>Playlists / picks</td>
@@ -418,15 +412,16 @@ export default function PdfViewerOverlay() {
                 </table>
               </div>
               <p>{"On open, the splash shows a robot mascot, “My Slowed & Reverb Collection”, and a Headphone Advisory; after Continue, a welcome tour walks through Albums, Neil’s Picks, and All Songs, one short screen each, skippable throughout. The Albums grid is A–Z with Singles pinned and Leaks at the bottom."}</p>
+              <p>Singles and Leaks use shared collection artwork; opening a single shows its official release cover. Leak collections reuse existing artist covers or generate collection artwork. Recently Added sorts tracks by the importer’s recorded creation time, and the newest fifteen tracks carry a “New” badge.</p>
               <h3>{"3. Core Features & Implementation"}</h3>
-              <h4>Challenge 1: a library that stays consistent across 310 tracks</h4>
-              <p>{"The Sheet looks simple until two artists share an album. The rules below are the whole consistency model — every track passes through them, and there is no manual fix-up step after. Combo credits are split on “&” or “,” so each artist gets their own tile and a shared album appears under EACH artist. JACKBOYS is the one exception: it is never split, and its album is not shared with Travis Scott. Album routing is by value: “single” becomes a per-artist Singles album, “Leaks” becomes a per-artist Leaks album, and “remove” drops the track; “remove this” or “delete this” appended to the filename cell does the same. Titles are stored bare and rendered with “ (S + R)” appended, under the subtitle “Mixed & Prod by Neil”."}</p>
+              <h4>Challenge 1: a library that stays consistent as it grows</h4>
+              <p>{"The metadata rules keep shared albums consistent. Combo credits separated by “&” or “,” create a tile under each credited artist, and the shared album appears under each one. JACKBOYS is never split, and its album is not shared with Travis Scott. “single” routes a track into that artist’s Singles collection; “Leaks” routes it into the Leaks collection; removal values exclude the row. Titles are stored bare and the player appends “(S + R)” only when the effect field marks the track as slowed and reverbed."}</p>
               <pre>
-                <code>{"# every track passes through these rules - no manual fix-up after\nartists = split_credit(sheet.artist)      # on \"&\" or \",\"\nif artist == \"JACKBOYS\":                  # never split, never shared\n    artists = [\"JACKBOYS\"]\nfor a in artists:\n    place(album, under=a)\n\nalbum == \"single\" -> per-artist \"Singles\"\nalbum == \"Leaks\"   -> per-artist \"Leaks\"\nalbum == \"remove\" -> drop the track\n\"remove this\" / \"delete this\" in filename -> drop the track\ntitle stored bare -> rendered as title + \" (S + R)\""}</code>
+                <code>{"# JACKBOYS remains one artist credit\nartists = [\"JACKBOYS\"] if is_jackboys(artist) else split_credit(artist)\nfor credited_artist in artists:\n    place(album, under=credited_artist)\n\n\"single\" -> artist's Singles collection\n\"Leaks\" -> artist's Leaks collection\nremoval value -> exclude track\neffect == \"slowed+reverb\" -> append \" (S + R)\" at display time"}</code>
               </pre>
-              <p>The filename rule is the one that protects the whole system. Stream URLs are built from filenames, so renaming a kept track would break its stream and orphan its row in the Sheet. That is why the cleanup deleted files by name rather than renaming anything, and why the one row with a blank filename is a decision, not a typo to quietly fix.</p>
+              <p>The filename rule protects the whole system. Stream object keys and catalog entries use the original filenames, so renaming a kept track would break its stream reference. This is why the importer preserves the filename exactly.</p>
               <h4>Challenge 2: playback that feels instant without preloading</h4>
-              <p>Preloading was deliberately rejected. With 310 tracks, preloading burns bandwidth and memory for songs the listener may never play, and on a phone that cost is real. So the player starts streaming on tap and has to feel fast anyway. The queue is the mechanism that makes that work: a mini-bar queue button sits first in the transport row, play/pause last, so the queue control is where the thumb already is. Tapping it queues the current song; a queue sheet shows what is up next with per-row remove and Clear, a badge counts the queue, and every song row has its own queue button. The transport row also carries like, shuffle, repeat, and speed pills.</p>
+              <p>Preloading was deliberately rejected. Loading only the selected audio avoids spending bandwidth on songs the listener may never play, especially on a phone. Queue controls are available in the player and beside each track, with a queue sheet for removing items or clearing the list. The transport also includes like, shuffle, repeat, and playback-speed controls.</p>
               <p>Neil’s Picks is the curated side of the same idea: a read-only section whose order I set (create and add were removed), stored in localStorage alongside custom playlists, which the listener can create, fill, rename, and delete. The distinction is deliberate — picks are mine, playlists are theirs — and both live in the browser, not on a server.</p>
               <p>All Songs sorts by Title A–Z by default or Artist A–Z; album and pick screens stay in playlist order, because an album is a sequence, not a sort key.</p>
               <h4>Challenge 3: a visualizer that listens to the music</h4>
@@ -442,7 +437,7 @@ export default function PdfViewerOverlay() {
               <h3>{"4. Setup & Usage Guide"}</h3>
               <h4>Prerequisites</h4>
               <ul>
-                <li>A Cloudflare account (free) with an R2 bucket; the bucket needs a public URL and CORS allowing GET and HEAD.</li>
+                <li>A Cloudflare account with a public R2 bucket configured for browser playback.</li>
                 <li>Node.js 24, pnpm, and GitHub push access on the computer running the watcher.</li>
                 <li>A local <code>.env.music.local</code> file with R2 account ID, access key ID, and secret access key.</li>
                 <li>A public R2 bucket and a GitHub repository connected to Vercel for production deployments.</li>
@@ -450,9 +445,10 @@ export default function PdfViewerOverlay() {
               <h4>Set up automatic imports</h4>
               <p>Install the project dependencies, add an R2 S3 API token with Object Read &amp; Write access scoped to neil-music, and save its values in <code>.env.music.local</code> at the project root. Authenticate Git for pushes to the repository. Start the watcher from PowerShell in the project folder with:</p>
               <pre><code>{"pnpm music:watch"}</code></pre>
-              <p>Leave the watcher running. Drop each MP3 into <code>music-import/</code>. It waits until the file stops changing, reads its metadata, uploads the audio, updates the catalog and album art, then commits and pushes the music changes to <code>main</code> and <code>neil-origin</code>. Vercel deploys from <code>main</code>. If metadata is missing or a release match is ambiguous, add the exact filename and the needed fields to <code>music-import/overrides.json</code>, then drop the MP3 in again. The watcher needs to be started again after signing in to Windows or restarting the computer.</p>
+              <p>Leave the watcher running and drop each MP3 into <code>music-import/</code>. It waits until the file stops changing, reads its metadata, uploads the audio, updates the catalog and album art, then commits and pushes the music changes to <code>main</code> and <code>neil-origin</code>. Vercel deploys from <code>main</code>. If metadata is missing or a release match is ambiguous, use the importer’s override file or desktop review interface. The watcher needs to be started again after signing in to Windows or restarting the computer.</p>
+              <p>The Electron Music Importer offers a desktop workflow for selecting MP3s, reviewing metadata and artwork, choosing Released Song, Leak, or Single, resolving multiple album matches, and publishing the batch. A selected source file is read and uploaded; it is not moved or renamed on the computer.</p>
               <h4>Using the player</h4>
-              <p>{"Open neilg.ca and enter the Music view. The splash shows the robot mascot, “My Slowed & Reverb Collection”, and the Headphone Advisory; tap Continue, then the welcome tour walks through Albums, Neil’s Picks, and All Songs (Skip tour any time). Browse Artist → album → song, or open All Songs (Title A–Z by default, or Artist A–Z). Tap a song to open Playing Now. Queue with the queue button in the transport row or the per-row queue button on any song; open the queue sheet to remove a row or Clear. Like, shuffle, repeat, and speed are in the transport row. Neil’s Picks is the curated read-only section; custom playlists (create, pick songs, rename, delete) are stored in localStorage on your device."}</p>
+              <p>{"Enter the Music view. The splash shows the robot mascot, “My Slowed & Reverb Collection”, and the Headphone Advisory; tap Continue, then the welcome tour walks through Albums, Neil’s Picks, and All Songs (Skip tour any time). Browse Artist → album → song, or open All Songs (Title A–Z by default, or Artist A–Z). Tap a song to open Playing Now. Queue with the queue button in the transport row or the per-row queue button on any song; open the queue sheet to remove a row or Clear. Like, shuffle, repeat, and speed are in the transport row. Neil’s Picks is the curated read-only section; custom playlists (create, pick songs, rename, delete) are stored in localStorage on your device."}</p>
             </article>
             <article className="wu-doc-page wu-doc-article" id="wuDoc-tempmonitor" hidden>
               <div className="wu-doc-kicker">Neil Gandhi · Technical Writeup · Mini-Project</div>
