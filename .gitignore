@@ -3,3 +3,6 @@
 /out/
 /.migration/
 /.vercel/
+/.env.music.local
+/music-import/*
+!/music-import/.gitkeep

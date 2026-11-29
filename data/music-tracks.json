@@ -1,0 +1,2686 @@
+[
+  {
+    "title": "4X4",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/4X4%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Attitude ft. Cash Cobain & Charlie Wilson",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Attitude%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "BROTHER STONE ft. KODAK BLACK",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/BROTHER%20STONE%20SR.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "ASTROTHUNDER",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
+    "art": "assets/art-astroworld.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Astrothunder%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Jaded",
+    "artist": "Drake",
+    "album": "Scorpion",
+    "art": "assets/art-scorpion.jpg",
+    "tn": 15,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Jaded%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "8 to 4",
+    "artist": "NAV",
+    "album": "Bad Habits",
+    "art": "assets/art-bad-habits.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/8%20to%204%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Dior Runners",
+    "artist": "NAV",
+    "album": "Bad Habits",
+    "art": "assets/art-bad-habits.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Dior%20Runners%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "15",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/15%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "2AM",
+    "artist": "SSGKobe",
+    "album": "Leaks",
+    "art": "assets/art-leaks-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/2%20am%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "2000 EXCURSION",
+    "artist": "JACKBOYS & TRAVIS SCOTT",
+    "album": "JACKBOYS 2",
+    "art": "assets/art-jackboys-2.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/2000%20excursion%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "2AM",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 9,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/2AM%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "30 Rock",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/30%20rock%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "3am",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/3am%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "4 AM Freestyle",
+    "artist": "SSGKobe",
+    "album": "Leaks",
+    "art": "assets/art-leaks-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/4%20AM%20Freestyle%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "5X",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/5x%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "712PM",
+    "artist": "Future",
+    "album": "I NEVER LIKED YOU",
+    "art": "assets/art-i-never-liked-you.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/712pm%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Again",
+    "artist": "SSGKobe",
+    "album": "KO.",
+    "art": "assets/art-ko.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Again%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Alone Again",
+    "artist": "The Weeknd",
+    "album": "After Hours",
+    "art": "assets/art-after-hours.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Alone%20again%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Away From Home",
+    "artist": "Drake",
+    "album": "For All The Dogs",
+    "art": "assets/art-for-all-the-dogs.jpg",
+    "tn": 22,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Away%20from%20home%20new%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Aye ft. Travis Scott",
+    "artist": "Lil Uzi Vert",
+    "album": "Pink Tape",
+    "art": "assets/art-pink-tape.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Aye%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "BANGAZ ft. Don Toliver",
+    "artist": "Destroy Lonely",
+    "album": "LOVE LASTS FOREVER",
+    "art": "assets/art-love-lasts-forever.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/BANGAZ%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "BOGUS",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 16,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/BOGUS%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "BACKSTREETS",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Backstreets%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Bandit",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 5,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Bandit%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Better Than",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Better%20Than%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Bird Chest",
+    "artist": "Cochise",
+    "album": "NO ONE'S NICE TO ME",
+    "art": "assets/art-no-ones-nice-to-me.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Bird%20Chest.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Black & Chinese",
+    "artist": "Travis Scott, Quavo",
+    "album": "Huncho Jack",
+    "art": "assets/art-huncho-jack.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Black%20%26%20Chinese%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Brand New Draco",
+    "artist": "21 Savage",
+    "album": "Savage Mode II",
+    "art": "assets/art-savage-mode-ii.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Brand%20New%20Draco%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Bubbly ft. Travis Scott, Drake",
+    "artist": "Young Thug",
+    "album": "PUNK",
+    "art": "assets/art-punk.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Bubbly%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "CELIBACY",
+    "artist": "PARTYNEXTDOOR",
+    "album": "$ome $exy $ongs 4 U",
+    "art": "assets/art-some-sexy-songs.jpg",
+    "tn": 17,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/CELIBACY%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Calling For You ft. 21 Savage",
+    "artist": "Drake",
+    "album": "For All The Dogs",
+    "art": "assets/art-for-all-the-dogs.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Calling%20For%20You%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Came to the Party",
+    "artist": "Future, Metro Boomin",
+    "album": "We Still Don't Trust You",
+    "art": "assets/art-we-still-dont-trust-you.jpg",
+    "tn": 10,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Came%20to%20the%20party%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Can't Feel My Legs",
+    "artist": "Don Toliver",
+    "album": "Heaven or Hell",
+    "art": "assets/art-heaven-or-hell.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Can%27t%20feel%20my%20legs%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Candles",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Candles%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "AMG",
+    "artist": "Don Toliver",
+    "album": "Donny Womack",
+    "art": "assets/art-donny-womack.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/amg%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Around",
+    "artist": "Don Toliver",
+    "album": "Donny Womack",
+    "art": "assets/art-donny-womack.jpg",
+    "tn": 10,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/around.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Run Up",
+    "artist": "Don Toliver",
+    "album": "Donny Womack",
+    "art": "assets/art-donny-womack.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/run%20up%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "DEEP IN THE WATER",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Deep%20in%20the%20water%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "DONNY DARKO",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/DONNY%20DARKO%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "GEEKED UP ft. YEAT",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/GEEKED%20UP%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "ICE AGE ft. TRAVIS SCOTT",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 7,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/ICE%20AGE%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "INSIDE ft. TRAVIS SCOTT",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/INSIDE%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "KRYPTONITE",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/KRYPTONITE%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "LAST LAUGH",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 15,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/LAST%20LAUGH%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "LOVE IS A DRUG",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/LOVE%20IS%20A%20DRUG%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "NEW DROP",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 10,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/NEW%20DROP%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "PURPLE RAIN ft. FUTURE",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 9,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/PURPLE%20RAIN%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "ROCKSTAR GIRL",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/ROCKSTAR%20GIRL%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "TORE UP",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
+    "art": "assets/art-hardstone.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/TORE%20UP%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Cardigan",
+    "artist": "Don Toliver",
+    "album": "Heaven or Hell",
+    "art": "assets/art-heaven-or-hell.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Cardigan%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Euphoria",
+    "artist": "Don Toliver",
+    "album": "Heaven or Hell",
+    "art": "assets/art-heaven-or-hell.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Euphoria%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Heaven or Hell",
+    "artist": "Don Toliver",
+    "album": "Heaven or Hell",
+    "art": "assets/art-heaven-or-hell.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Heaven%20or%20Hell%20new%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "No Idea",
+    "artist": "Don Toliver",
+    "album": "Heaven or Hell",
+    "art": "assets/art-heaven-or-hell.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/No%20Idea%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "No Photos",
+    "artist": "Don Toliver",
+    "album": "Heaven or Hell",
+    "art": "assets/art-heaven-or-hell.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/No%20Photos%20new%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Spaceship",
+    "artist": "Don Toliver",
+    "album": "Heaven or Hell",
+    "art": "assets/art-heaven-or-hell.jpg",
+    "tn": 10,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Spaceship%20S%20R.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Wasted",
+    "artist": "Don Toliver",
+    "album": "Heaven or Hell",
+    "art": "assets/art-heaven-or-hell.jpg",
+    "tn": 5,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Wasted%20sr%20NEW.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Metro Spider",
+    "artist": "Young Thug",
+    "album": "HEROES & VILLAINS",
+    "art": "assets/art-heroes-and-villains.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/metro%20spider%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Too Many Nights",
+    "artist": "Don Toliver",
+    "album": "HEROES & VILLAINS",
+    "art": "assets/art-heroes-and-villains.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Too%20Many%20Nights%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "WHAT TO DO?",
+    "artist": "Don Toliver",
+    "album": "JACKBOYS",
+    "art": "assets/art-jackboys.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/WHAT%20TO%20DO%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "CANT STOP",
+    "artist": "Don Toliver",
+    "album": "JACKBOYS 2",
+    "art": "assets/art-jackboys-2.jpg",
+    "tn": 16,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Cant%20stop.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "NO COMMENTS",
+    "artist": "Don Toliver",
+    "album": "JACKBOYS 2",
+    "art": "assets/art-jackboys-2.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/No%20comments%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Addin Up",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/addin%20up%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Balling",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/balling%20s%20%2B%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Bla Bla Bla",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/bla%20bla%20bla%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Blue Skies",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/blue%20skies%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Blurred Lines",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/blurred%20lines%20sr2.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Drunk On A Boat",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Drunk%20on%20a%20boat%20SRSR.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Emotionless",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Emotionless%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Favors",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Favors%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Feeling",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/feeling%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Forget You",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/forget%20you%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Get Ready",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Get%20Ready%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Guapo",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Guapo%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Heartbreak Hotel",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Heartbreak%20hotel%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "High",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/high%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "I Just Need Time",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/i%20just%20need%20time%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "I Need To Leave",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/I%20Need%20To%20Leave%20new%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "I NEED U",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/i%20need%20u%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "I Tried",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/I%20tried%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "In & Out",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/In%20%26%20Out%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "In The Mix",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/In%20The%20Mix%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Is U Gang?",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Is%20U%20Gang%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Is You Okay?",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/is%20you%20okay%20new%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Jetty",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Jetty%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Landing",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Landing%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Let's Get High",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Let%27s%20Get%20High%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Like This",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/like%20this%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Lil Shawty",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/lil%20shawty%20new%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Lost",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/lost%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Main Attraction",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Main%20Attraction%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Mimosa",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/mimosa%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Modest",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Modest%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Night Scene",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Night%20scene%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Nirvana",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/nirvana%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "On Fire",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/on%20fire%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Perfect Timing 2",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Perfect%20Timing%202%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Plans ft. 6LACK",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/plans%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Poker Face",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Poker%20face%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Real High",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Real%20High%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Replace Me",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/replace%20me%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Ride or Die",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/ride%20or%20die%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Shackin Her",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Shackin%20Up%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Special",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Special%20new%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Story Of My Life",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/story%20of%20my%20life%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Tacoma",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Tacoma%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Talk In Code",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Talk%20In%20Code%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Tango",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Tango%20new%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Texaco",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/texaco%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "The Ladder",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/The%20Ladder%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Top Two",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/top%20two%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "UPS",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/ups%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Worried About",
+    "artist": "Don Toliver",
+    "album": "Leaks",
+    "art": "assets/art-leaks-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/worried%20about%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Company Pt. 2",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Company%20p2%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Drugs n Hella Melodies",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Drugs%20n%20hella%20melodies%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Flocky Flocky",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/flocky%20flocky.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Get Throwed",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 10,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Get%20Throwed%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "OUTERSPACE ft. Baby Keem",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/OUTERSPACE%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Smoke ft. HVN, SoFaygo",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Smoke%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Swangin' On Westheimer",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 7,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/swangin%20on%20heimer%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Way Bigger",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/way%20bigger%20new%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "What You Need",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 5,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/what%20you%20need%20sr%20neww.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "XSCAPE",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/xscape%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "You",
+    "artist": "Don Toliver",
+    "album": "Life of a Don",
+    "art": "assets/art-life-of-a-don.jpg",
+    "tn": 14,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/You%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Embarrassed",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Embarrassed%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Geronimo",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Geronimo%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Cinderella",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "tn": 15,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/cinderella%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Company Pt. 3",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Company%20Pt%203%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "If I Had",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/If%20I%20had%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Leather Coat",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "tn": 7,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Leather%20Coat%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Leave The Club",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/leave%20the%20club%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Let Her Go",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/let%20her%20go%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "LoveSickness",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Lovesickness%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "No Pole",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/No%20pole%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Private Landing",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "tn": 9,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/private%20landing%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Slow Motion",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "tn": 10,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/slow%20motion%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Time Heals All",
+    "artist": "Don Toliver",
+    "album": "Love Sick (Deluxe)",
+    "art": "assets/art-love-sick.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Time%20Heals%20All%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "ATM",
+    "artist": "Don Toliver",
+    "album": "OCTANE",
+    "art": "assets/art-octane.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/atm%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Body",
+    "artist": "Don Toliver",
+    "album": "OCTANE",
+    "art": "assets/art-octane.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/body%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "E85",
+    "artist": "Don Toliver",
+    "album": "OCTANE",
+    "art": "assets/art-octane.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/E85%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Gemstone",
+    "artist": "Don Toliver",
+    "album": "OCTANE",
+    "art": "assets/art-octane.jpg",
+    "tn": 14,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/gemstone%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "OPPOSITE",
+    "artist": "Don Toliver",
+    "album": "OCTANE",
+    "art": "assets/art-octane.jpg",
+    "tn": 15,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/opposite%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Rendezvous",
+    "artist": "Don Toliver",
+    "album": "OCTANE",
+    "art": "assets/art-octane.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Rendezvous%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Secondhand",
+    "artist": "Don Toliver",
+    "album": "OCTANE",
+    "art": "assets/art-octane.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Secondhand%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Tiramisu",
+    "artist": "Don Toliver",
+    "album": "OCTANE",
+    "art": "assets/art-octane.jpg",
+    "tn": 5,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Tiramisu%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Tuition",
+    "artist": "Don Toliver",
+    "album": "OCTANE",
+    "art": "assets/art-octane.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/tuition%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Back Up",
+    "artist": "Don Toliver",
+    "album": "Singles",
+    "art": "assets/art-singles-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Back%20up%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Best You Had",
+    "artist": "Don Toliver",
+    "album": "Singles",
+    "art": "assets/art-singles-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Best%20You%20Had%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Cafeteria",
+    "artist": "Don Toliver",
+    "album": "Singles",
+    "art": "assets/art-singles-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/cafeteria%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Clap",
+    "artist": "Don Toliver",
+    "album": "Singles",
+    "art": "assets/art-singles-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/clap%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Coming Home",
+    "artist": "Don Toliver",
+    "album": "Singles",
+    "art": "assets/art-singles-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Coming%20Home%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Party with the Boys",
+    "artist": "Don Toliver",
+    "album": "Singles",
+    "art": "assets/art-singles-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/party%20with%20the%20boys%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Something Wrong",
+    "artist": "Don Toliver",
+    "album": "Singles",
+    "art": "assets/art-singles-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Something%20Wrong%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Won't Stop",
+    "artist": "Don Toliver",
+    "album": "Singles",
+    "art": "assets/art-singles-don-toliver.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/wont%20stop%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Can't Leave Without It ft. Gunna, Lil Baby",
+    "artist": "21 Savage",
+    "album": "i am > i was",
+    "art": "assets/art-i-am-i-was.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/can%27t%20leave%20without%20it%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Don't Come Out The House",
+    "artist": "21 Savage",
+    "album": "NOT ALL HEROS WEAR CAPES",
+    "art": "assets/art-not-all-heroes-wear-capes.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Don%27t%20Come%20Out%20the%20House%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Glock In My Lap",
+    "artist": "21 Savage",
+    "album": "Savage Mode II",
+    "art": "assets/art-savage-mode-ii.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Glock%20In%20My%20Lap%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Slidin",
+    "artist": "21 Savage",
+    "album": "Savage Mode II",
+    "art": "assets/art-savage-mode-ii.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Slidin%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "a minute",
+    "artist": "Destroy Lonely",
+    "album": "Leaks",
+    "art": "assets/art-leaks-destroy-lonely.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/a%20minute%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Been Through",
+    "artist": "Destroy Lonely",
+    "album": "Leaks",
+    "art": "assets/art-leaks-destroy-lonely.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/been%20through%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "N 2 Deep ft. Future",
+    "artist": "Drake",
+    "album": "Certified Lover Boy",
+    "art": "assets/art-certified-lover-boy.jpg",
+    "tn": 9,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/N%202%20Deep%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Daylight",
+    "artist": "Drake",
+    "album": "For All The Dogs",
+    "art": "assets/art-for-all-the-dogs.jpg",
+    "tn": 5,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Daylight%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Fear Of Heights",
+    "artist": "Drake",
+    "album": "For All The Dogs",
+    "art": "assets/art-for-all-the-dogs.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Fear%20Of%20Heights%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Rich Baby Daddy Outro",
+    "artist": "Drake",
+    "album": "For All The Dogs",
+    "art": "assets/art-for-all-the-dogs.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Rich%20Baby%20Daddy%20Outro%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Choosin' Texas",
+    "artist": "Drake",
+    "album": "HABIBTI (FOMO)",
+    "art": "assets/art-habibti.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Choosin%27%20Texas%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Classic PT2",
+    "artist": "Drake",
+    "album": "HABIBTI (FOMO)",
+    "art": "assets/art-habibti.jpg",
+    "tn": 15,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/classic%20pt2.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Cold Shoulder ft. Don Toliver & Yebba",
+    "artist": "Drake",
+    "album": "HABIBTI (FOMO)",
+    "art": "assets/art-habibti.jpg",
+    "tn": 14,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/cold%20shoulder%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Gen 5",
+    "artist": "Drake",
+    "album": "HABIBTI (FOMO)",
+    "art": "assets/art-habibti.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/gen%205%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "WNBA",
+    "artist": "Drake",
+    "album": "HABIBTI (FOMO)",
+    "art": "assets/art-habibti.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/wnba%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Hurrr Nor Thurr ft. Sexyy Red",
+    "artist": "Drake",
+    "album": "HABIBTI (FOMO)",
+    "art": "assets/art-habibti.jpg",
+    "tn": 5,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Hurrr%20nor%20thurr%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Quebec",
+    "artist": "Drake",
+    "album": "HABIBTI (FOMO)",
+    "art": "assets/art-habibti.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Quebec%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "White Bone",
+    "artist": "Drake",
+    "album": "HABIBTI (FOMO)",
+    "art": "assets/art-habibti.jpg",
+    "tn": 9,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/white%20bone%20srnew.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "I'm The Problem",
+    "artist": "Drake",
+    "album": "Leaks",
+    "art": "assets/art-leaks-drake.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/I%27m%20the%20problem%20fix%20mix%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Finesse",
+    "artist": "Drake",
+    "album": "Scorpion",
+    "art": "assets/art-scorpion.jpg",
+    "tn": 17,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Finesse%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "GREECE",
+    "artist": "Drake",
+    "album": "Singles",
+    "art": "assets/art-singles-drake.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/greece%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "WE JUS WANNA GET HIGH",
+    "artist": "Future",
+    "album": "I NEVER LIKED YOU",
+    "art": "assets/art-i-never-liked-you.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/WE%20JUS%20WANNA%20GET%20HIGH.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Vintage Celine ft. Gunna",
+    "artist": "Future",
+    "album": "Leaks",
+    "art": "assets/art-leaks-future.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/vintage%20celine%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "TEFLON DON",
+    "artist": "Future",
+    "album": "MIXTAPE PLUTO",
+    "art": "assets/art-mixtape-pluto.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/TEFLON%20DON%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "TOLD MY",
+    "artist": "Future",
+    "album": "MIXTAPE PLUTO",
+    "art": "assets/art-mixtape-pluto.jpg",
+    "tn": 14,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/TOLD%20MY%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Ice Attack",
+    "artist": "Future, Metro Boomin",
+    "album": "We Don't Trust You",
+    "art": "assets/art-we-dont-trust-you.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Ice%20Attack%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Out of My Hands",
+    "artist": "Future, Metro Boomin",
+    "album": "We Still Don't Trust You",
+    "art": "assets/art-we-still-dont-trust-you.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Out%20Of%20My%20Hands%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "idk that bitch",
+    "artist": "Gunna",
+    "album": "DS4EVER",
+    "art": "assets/art-ds4ever.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/idk%20that%20bitch%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "poochie gown",
+    "artist": "Gunna",
+    "album": "DS4EVER",
+    "art": "assets/art-ds4ever.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/poochie%20gown%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Flatline",
+    "artist": "Justin Bieber",
+    "album": "Journals",
+    "art": "assets/art-journals.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Flatline%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "No Sense ft. Travis Scott",
+    "artist": "Justin Bieber",
+    "album": "Purpose",
+    "art": "assets/art-purpose.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/No%20sense%20srrrrr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Honest ft. Don Toliver",
+    "artist": "Justin Bieber",
+    "album": "Singles",
+    "art": "assets/art-singles-justin-bieber.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Honest%20s%20%2B%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Self Esteem",
+    "artist": "Kaash Paige",
+    "album": "S2ML",
+    "art": "assets/art-s2ml.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Self%20Esteem%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Not Nice",
+    "artist": "Kaash Paige",
+    "album": "S2ML",
+    "art": "assets/art-s2ml.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Not%20Nice%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Sexy Freestyle",
+    "artist": "Kaash Paige",
+    "album": "2 Late To Be Toxic",
+    "art": "assets/art-2-late-to-be-toxic.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/sexy%20freestyle%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "ISSUES",
+    "artist": "Kaash Paige",
+    "album": "Catch Me While I Care",
+    "art": "assets/art-catch-me-while-i-care.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/ISSUES%20srr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Fake Friends",
+    "artist": "Kaash Paige",
+    "album": "Parked Car Convos",
+    "art": "assets/art-parked-car-convos.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/fake%20friends%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Soul Ties ft. SSGKobe",
+    "artist": "Kaash Paige",
+    "album": "Teenage Forever",
+    "art": "assets/art-teenage-forever.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/soul%20ties%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "On Your Own",
+    "artist": "Lil Tecca",
+    "album": "DOPAMINE",
+    "art": "assets/art-dopamine.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/on%20your%20own%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "I CAN'T LET GO ft. Don Toliver",
+    "artist": "Lil Tecca",
+    "album": "PLAN A",
+    "art": "assets/art-plan-a.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/I%20can%27t%20let%20go%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "TIME & A PLACE",
+    "artist": "Lil Tecca",
+    "album": "PLAN A",
+    "art": "assets/art-plan-a.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/TIME%20and%20A%20PLACE%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Faster",
+    "artist": "Lil Tecca",
+    "album": "Singles",
+    "art": "assets/art-singles-lil-tecca.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/faster%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Patience ft. Don Toliver",
+    "artist": "Lil Uzi Vert",
+    "album": "Pink Tape",
+    "art": "assets/art-pink-tape.jpg",
+    "tn": 20,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Patience%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "All The Money",
+    "artist": "Metro Boomin",
+    "album": "HEROES & VILLAINS",
+    "art": "assets/art-heroes-and-villains.jpg",
+    "tn": 15,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/all%20the%20money%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Around Me",
+    "artist": "Metro Boomin",
+    "album": "HEROES & VILLAINS",
+    "art": "assets/art-heroes-and-villains.jpg",
+    "tn": 7,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/around%20me%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "I Can't Save You ft. Don Toliver",
+    "artist": "Metro Boomin",
+    "album": "HEROES & VILLAINS",
+    "art": "assets/art-heroes-and-villains.jpg",
+    "tn": 9,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/I%20cant%20save%20you%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Type Shit",
+    "artist": "Metro Boomin",
+    "album": "We Don't Trust You",
+    "art": "assets/art-we-dont-trust-you.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Type%20shit%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Price On My Head ft. The Weeknd",
+    "artist": "NAV",
+    "album": "Bad Habits",
+    "art": "assets/art-bad-habits.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/price%20on%20my%20head%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Ralo",
+    "artist": "NAV",
+    "album": "Bad Habits",
+    "art": "assets/art-bad-habits.jpg",
+    "tn": 7,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Ralo%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Snap",
+    "artist": "NAV",
+    "album": "Bad Habits",
+    "art": "assets/art-bad-habits.jpg",
+    "tn": 9,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Snap%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Taking Chances",
+    "artist": "NAV",
+    "album": "Bad Habits",
+    "art": "assets/art-bad-habits.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/taking%20chances%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Vicodin",
+    "artist": "NAV",
+    "album": "Bad Habits",
+    "art": "assets/art-bad-habits.jpg",
+    "tn": 14,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Vicodin%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Why You Crying Mama",
+    "artist": "NAV",
+    "album": "Bad Habits",
+    "art": "assets/art-bad-habits.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Why%20You%20Crying%20Mama%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Demons in my Cup",
+    "artist": "NAV",
+    "album": "Demons Protected by Angels",
+    "art": "assets/art-demons-protected-by-angels.jpg",
+    "tn": 7,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/demons%20in%20my%20cup%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Did You Wrong",
+    "artist": "NAV",
+    "album": "Good Intentions",
+    "art": "assets/art-good-intentions.jpg",
+    "tn": 15,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/did%20you%20wrong%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "No Debate ft. Young Thug",
+    "artist": "NAV",
+    "album": "Good Intentions",
+    "art": "assets/art-good-intentions.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/No%20Debate%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Recap ft. Don Toliver",
+    "artist": "NAV",
+    "album": "Good Intentions",
+    "art": "assets/art-good-intentions.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Recap%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Yessir",
+    "artist": "NAV",
+    "album": "Good Intentions",
+    "art": "assets/art-good-intentions.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Yessir%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "ONE OF NONE",
+    "artist": "NAV",
+    "album": "OMW2 REXDALE",
+    "art": "assets/art-omw2-rexdale.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/One%20of%20none%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "SINKING",
+    "artist": "NAV",
+    "album": "OMW2 REXDALE",
+    "art": "assets/art-omw2-rexdale.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/SINKING%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "U.N.I.",
+    "artist": "NAV",
+    "album": "OMW2 REXDALE",
+    "art": "assets/art-omw2-rexdale.jpg",
+    "tn": 7,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/U.N.I%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Hit",
+    "artist": "NAV",
+    "album": "Perfect Timing",
+    "art": "assets/art-perfect-timing.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Hit%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "I Am",
+    "artist": "NAV",
+    "album": "Perfect Timing",
+    "art": "assets/art-perfect-timing.jpg",
+    "tn": 14,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/I%20Am%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Perfect Timing",
+    "artist": "NAV",
+    "album": "Perfect Timing",
+    "art": "assets/art-perfect-timing.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Perfect%20Timing%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Wanted You (feat. Lil Uzi Vert)",
+    "artist": "NAV",
+    "album": "Reckless",
+    "art": "assets/art-reckless.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/wanted%20you%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Baller",
+    "artist": "NAV",
+    "album": "Singles",
+    "art": "assets/art-singles-nav.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Baller%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "I'm On",
+    "artist": "Offset",
+    "album": "SET IT OFF",
+    "art": "assets/art-set-it-off.jpg",
+    "tn": 9,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/I%27m%20On%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Swing My Way",
+    "artist": "Offset",
+    "album": "Singles",
+    "art": "assets/art-singles-offset.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Swing%20My%20Way%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "DEEPER",
+    "artist": "PARTYNEXTDOOR",
+    "album": "$ome $exy $ongs 4 U",
+    "art": "assets/art-some-sexy-songs.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/DEEPER%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Come And See Me ft. Drake",
+    "artist": "PARTYNEXTDOOR",
+    "album": "PARTYNEXTDOOR 2",
+    "art": "assets/art-partynextdoor-2.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Her%20Way%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "For Certain",
+    "artist": "PARTYNEXTDOOR",
+    "album": "PARTYNEXTDOOR 4",
+    "art": "assets/art-partynextdoor-4.jpg",
+    "tn": 9,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/For%20Certain%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "GREEDY",
+    "artist": "PARTYNEXTDOOR, Drake",
+    "album": "$ome $exy $ongs 4 U",
+    "art": "assets/art-some-sexy-songs.jpg",
+    "tn": 21,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Greedy%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Illegal",
+    "artist": "PinkPantheress",
+    "album": "Fancy That",
+    "art": "assets/art-fancy-that.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/illegal%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "MM3",
+    "artist": "SoFaygo",
+    "album": "JACKBOYS 2",
+    "art": "assets/art-jackboys-2.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/MM3%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "AFTER DARK",
+    "artist": "SoFaygo",
+    "album": "Leaks",
+    "art": "assets/art-leaks-sofaygo.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/after%20dark%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Look Extended Outro (Prod. Quert-Z)",
+    "artist": "SoFaygo",
+    "album": "Leaks",
+    "art": "assets/art-leaks-sofaygo.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Look%20extended%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "MONSTER",
+    "artist": "SoFaygo",
+    "album": "MANIA",
+    "art": "assets/art-mania.jpg",
+    "tn": 10,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/monster%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Open It Up ft. Kaash Paige",
+    "artist": "SoFaygo",
+    "album": "MANIA",
+    "art": "assets/art-mania.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Open%20it%20up%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "OUTSIDE",
+    "artist": "SoFaygo",
+    "album": "MANIA",
+    "art": "assets/art-mania.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/outside%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Fasho",
+    "artist": "SoFaygo",
+    "album": "Pink Heartz",
+    "art": "assets/art-pink-heartz.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Fasho%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Price",
+    "artist": "SoFaygo",
+    "album": "Pink Heartz",
+    "art": "assets/art-pink-heartz.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Price%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Condo",
+    "artist": "SSGKobe",
+    "album": "KO.",
+    "art": "assets/art-ko.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Condo%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Brand New",
+    "artist": "SSGKobe",
+    "album": "Leaks",
+    "art": "assets/art-leaks-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Brand%20New%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "deceased (prod. nine9)",
+    "artist": "SSGKobe",
+    "album": "Leaks",
+    "art": "assets/art-leaks-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/deceased%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Making My Mark",
+    "artist": "SSGKobe",
+    "album": "Leaks",
+    "art": "assets/art-leaks-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Making%20My%20Mark%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "metgala",
+    "artist": "SSGKobe",
+    "album": "Leaks",
+    "art": "assets/art-leaks-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/metgala%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Ride or Die",
+    "artist": "SSGKobe",
+    "album": "Leaks",
+    "art": "assets/art-leaks-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/ride%20or%20die%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Snatch My Soul",
+    "artist": "SSGKobe",
+    "album": "Leaks",
+    "art": "assets/art-leaks-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Snatch%20My%20Soul%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Treat You Better",
+    "artist": "SSGKobe",
+    "album": "Leaks",
+    "art": "assets/art-leaks-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/treat%20you%20better%20new%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "What You Got",
+    "artist": "SSGKobe",
+    "album": "Leaks",
+    "art": "assets/art-leaks-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/What%20You%20Got%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Homicide",
+    "artist": "SSGKobe",
+    "album": "No Place Like Home",
+    "art": "assets/art-no-place-like-home.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/homicide%20sr%20new.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Escape Your Love",
+    "artist": "SSGKobe",
+    "album": "Singles",
+    "art": "assets/art-singles-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Escape%20Your%20Love%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "FNF",
+    "artist": "SSGKobe",
+    "album": "Singles",
+    "art": "assets/art-singles-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/fnf%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Fuk Em ft. Lil Yachty",
+    "artist": "SSGKobe",
+    "album": "Singles",
+    "art": "assets/art-singles-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/fuk%20em%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Full House",
+    "artist": "SSGKobe",
+    "album": "Singles",
+    "art": "assets/art-singles-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Full%20House%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Hellcat Freestyle",
+    "artist": "SSGKobe",
+    "album": "Singles",
+    "art": "assets/art-singles-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Hellcat%20Freestyle%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Luv You Back",
+    "artist": "SSGKobe",
+    "album": "Singles",
+    "art": "assets/art-singles-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/luv%20u%20back%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "MIA",
+    "artist": "SSGKobe",
+    "album": "Singles",
+    "art": "assets/art-singles-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/MIA%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Proud",
+    "artist": "SSGKobe",
+    "album": "Singles",
+    "art": "assets/art-singles-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/r%20u%20proud%20daddy.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "RUNNING OUT OF TIME",
+    "artist": "SSGKobe",
+    "album": "Singles",
+    "art": "assets/art-singles-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Running%20out%20of%20time.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "see u!",
+    "artist": "SSGKobe",
+    "album": "Singles",
+    "art": "assets/art-singles-ssgkobe.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/see%20u%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "One Time (short)",
+    "artist": "SSGKobe",
+    "album": "Willows",
+    "art": "assets/art-willows.jpg",
+    "tn": 5,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/One%20Time%20%28S%20%2B%20R%29%28short%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Open Arms ft. Travis Scott",
+    "artist": "SZA",
+    "album": "SOS",
+    "art": "assets/art-sos.jpg",
+    "tn": 20,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Open%20Arms%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Used",
+    "artist": "SZA",
+    "album": "SOS",
+    "art": "assets/art-sos.jpg",
+    "tn": 7,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/used%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Escape From LA",
+    "artist": "The Weeknd",
+    "album": "After Hours",
+    "art": "assets/art-after-hours.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Escape%20from%20LA%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Heartless",
+    "artist": "The Weeknd",
+    "album": "After Hours",
+    "art": "assets/art-after-hours.jpg",
+    "tn": 7,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/heartless%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "album": "After Hours",
+    "art": "assets/art-after-hours.jpg",
+    "tn": 9,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/bliding%20light%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "After Hours",
+    "artist": "The Weeknd",
+    "album": "After Hours",
+    "art": "assets/art-after-hours.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/After%20hours%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "The Abyss",
+    "artist": "The Weeknd",
+    "album": "Hurry Up Tomorrow",
+    "art": "assets/art-hurry-up-tomorrow.jpg",
+    "tn": 19,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/The%20Abyss%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Timeless ft. Playboi Carti",
+    "artist": "The Weeknd",
+    "album": "Hurry Up Tomorrow",
+    "art": "assets/art-hurry-up-tomorrow.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Timeless%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Call Out My Name",
+    "artist": "The Weeknd",
+    "album": "My Dear Melancholy,",
+    "art": "assets/art-my-dear-melancholy.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/call%20out%20my%20name%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Try Me",
+    "artist": "The Weeknd",
+    "album": "My Dear Melancholy,",
+    "art": "assets/art-my-dear-melancholy.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Try%20me%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Wasted Times",
+    "artist": "The Weeknd",
+    "album": "My Dear Melancholy,",
+    "art": "assets/art-my-dear-melancholy.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/wasted%20times%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Hurt You",
+    "artist": "The Weeknd",
+    "album": "My Dear Melancholy,",
+    "art": "assets/art-my-dear-melancholy.jpg",
+    "tn": 5,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Hurt%20you%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "CANT SAY",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
+    "art": "assets/art-astroworld.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/cant%20say%20new%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "HOUSTONFORNICATION",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
+    "art": "assets/art-astroworld.jpg",
+    "tn": 16,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/HOUSTONFORNICATION%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "R.I.P SCREW",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
+    "art": "assets/art-astroworld.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/RIP%20SCREW.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "STARGAZING",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
+    "art": "assets/art-astroworld.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/STARGAZING%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "WHO? WHAT!",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
+    "art": "assets/art-astroworld.jpg",
+    "tn": 14,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/WHO%20WHAT%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "KICK OUT",
+    "artist": "Travis Scott",
+    "album": "JACKBOYS 2",
+    "art": "assets/art-jackboys-2.jpg",
+    "tn": 4,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Kick%20Out%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Back of my Benz",
+    "artist": "Travis Scott",
+    "album": "Leaks",
+    "art": "assets/art-leaks-travis-scott.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/back%20of%20my%20benz%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Green n Purple ft. Playboi Carti",
+    "artist": "Travis Scott",
+    "album": "Leaks",
+    "art": "assets/art-leaks-travis-scott.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/green%20and%20purple%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "HEARTBEAT",
+    "artist": "Travis Scott",
+    "album": "Leaks",
+    "art": "assets/art-leaks-travis-scott.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Heartbeat%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "No Vacancy",
+    "artist": "Travis Scott",
+    "album": "Leaks",
+    "art": "assets/art-leaks-travis-scott.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/No%20Vacancy%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Maria I'm Drunk ft. Justin Bieber, Young Thug",
+    "artist": "Travis Scott",
+    "album": "Rodeo",
+    "art": "assets/art-rodeo.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/maria%20im%20drunk%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "ESCAPE PLAN",
+    "artist": "Travis Scott",
+    "album": "Singles",
+    "art": "assets/art-singles-travis-scott.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/ESCAPE%20PLAN%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Highest In the Room",
+    "artist": "Travis Scott",
+    "album": "Singles",
+    "art": "assets/art-singles-travis-scott.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/highest%20in%20da%20room%20s%20%2B%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "FE!N",
+    "artist": "Travis Scott",
+    "album": "Utopia",
+    "art": "assets/art-utopia.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/FE%21N%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "GOD'S COUNTRY",
+    "artist": "Travis Scott",
+    "album": "Utopia",
+    "art": "assets/art-utopia.jpg",
+    "tn": 5,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/GOD%27S%20COUNTRY%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "I KNOW",
+    "artist": "Travis Scott",
+    "album": "Utopia",
+    "art": "assets/art-utopia.jpg",
+    "tn": 10,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/I%20KNOW%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "MELTDOWN",
+    "artist": "Travis Scott",
+    "album": "Utopia",
+    "art": "assets/art-utopia.jpg",
+    "tn": 7,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/MELTDOWN%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "SKITZO",
+    "artist": "Travis Scott",
+    "album": "Utopia",
+    "art": "assets/art-utopia.jpg",
+    "tn": 14,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/SKITZO%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "TELEKINESIS",
+    "artist": "Travis Scott",
+    "album": "Utopia",
+    "art": "assets/art-utopia.jpg",
+    "tn": 18,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/TELEKINESIS%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "THANK GOD",
+    "artist": "Travis Scott",
+    "album": "Utopia",
+    "art": "assets/art-utopia.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/THANK%20GOD%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "TIL FURTHER NOTICE ft. James Blake, 21 Savage",
+    "artist": "Travis Scott",
+    "album": "Utopia",
+    "art": "assets/art-utopia.jpg",
+    "tn": 19,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/TIL%20FURTHER%20NOTICE%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "TOPIA TWINS",
+    "artist": "Travis Scott",
+    "album": "Utopia",
+    "art": "assets/art-utopia.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/TOPIA%20TWINS%20%28S%20%2B%20R%29.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "CHAMPAIN & VACAY",
+    "artist": "Travis Scott, Don Toliver",
+    "album": "JACKBOYS 2",
+    "art": "assets/art-jackboys-2.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Champian%20%26%20vacay%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "The Grinch",
+    "artist": "Trippie Redd",
+    "album": "A Love Letter To You 4",
+    "art": "assets/art-a-love-letter-to-you-4.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/the%20grinch%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Killionaire",
+    "artist": "Trippie Redd",
+    "album": "MANSION MUSIK",
+    "art": "assets/art-mansion-musik.jpg",
+    "tn": 12,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Killionaire%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Knight Crawler",
+    "artist": "Trippie Redd",
+    "album": "MANSION MUSIK",
+    "art": "assets/art-mansion-musik.jpg",
+    "tn": 5,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Knight%20Crawler%20s%20r.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Yebba’s Heartbreak",
+    "artist": "Yebba",
+    "album": "Certified Lover Boy",
+    "art": "assets/art-certified-lover-boy.jpg",
+    "tn": 11,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Yebba%E2%80%99s%20Heartbreak%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "64'",
+    "artist": "Kaash Paige",
+    "album": "Parked Car Convos",
+    "art": "assets/art-parked-car-convos.jpg",
+    "tn": 3,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/64%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "All The Parties",
+    "artist": "Drake",
+    "album": "For All The Dogs",
+    "art": "assets/art-for-all-the-dogs.jpg",
+    "tn": 16,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/All%20the%20parties%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Bahamas Promises",
+    "artist": "Drake",
+    "album": "For All The Dogs",
+    "art": "assets/art-for-all-the-dogs.jpg",
+    "tn": 10,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Bahamas%20Promises%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Borrowed Love ft. Swae Lee & WizKid",
+    "artist": "Metro Boomin",
+    "album": "NOT ALL HEROS WEAR CAPES",
+    "art": "assets/art-not-all-heroes-wear-capes.jpg",
+    "tn": 10,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/borrowed%20love%20srnew.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Drew A Picasso",
+    "artist": "Drake",
+    "album": "For All The Dogs",
+    "art": "assets/art-for-all-the-dogs.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Drew%20A%20Picasso%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Fair Trade ft. Travis Scott",
+    "artist": "Drake",
+    "album": "Certified Lover Boy",
+    "art": "assets/art-certified-lover-boy.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/fair%20trade%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Kaash's Interlude",
+    "artist": "Kaash Paige",
+    "album": "Parked Car Convos",
+    "art": "assets/art-parked-car-convos.jpg",
+    "tn": 6,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/kaash%27s%20interlude%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Knife Talk ft. 21 Savage",
+    "artist": "Drake",
+    "album": "Certified Lover Boy",
+    "art": "assets/art-certified-lover-boy.jpg",
+    "tn": 13,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Knife%20talk%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Lesbian ft. Gunna & Young Thug",
+    "artist": "Metro Boomin",
+    "album": "NOT ALL HEROS WEAR CAPES",
+    "art": "assets/art-not-all-heroes-wear-capes.jpg",
+    "tn": 9,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/lesbian%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Love All",
+    "artist": "Drake",
+    "album": "Certified Lover Boy",
+    "art": "assets/art-certified-lover-boy.jpg",
+    "tn": 5,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Love%20All%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "out for the night - part 2",
+    "artist": "21 Savage",
+    "album": "i am > i was",
+    "art": "assets/art-i-am-i-was.jpg",
+    "tn": 16,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/out%20for%20the%20night%20-%20part%202%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Overdue ft. Travis Scott",
+    "artist": "Metro Boomin",
+    "album": "NOT ALL HEROS WEAR CAPES",
+    "art": "assets/art-not-all-heroes-wear-capes.jpg",
+    "tn": 2,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/overdue%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Peak",
+    "artist": "Drake",
+    "album": "Scorpion",
+    "art": "assets/art-scorpion.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/peak%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Polar Opposites",
+    "artist": "Drake",
+    "album": "For All The Dogs",
+    "art": "assets/art-for-all-the-dogs.jpg",
+    "tn": 23,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/polar%20opposites%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Space Cadet ft. Gunna",
+    "artist": "Metro Boomin",
+    "album": "NOT ALL HEROS WEAR CAPES",
+    "art": "assets/art-not-all-heroes-wear-capes.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/space%20cadet%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Survival",
+    "artist": "Drake",
+    "album": "Scorpion",
+    "art": "assets/art-scorpion.jpg",
+    "tn": 1,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/survival%20sr.mp3",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "TSU",
+    "artist": "Drake",
+    "album": "Certified Lover Boy",
+    "art": "assets/art-certified-lover-boy.jpg",
+    "tn": 8,
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/TSU%20sr.mp3",
+    "effect": "slowed+reverb"
+  }
+]
