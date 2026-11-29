@@ -6137,24 +6137,18 @@ export default function initializeSite() {
 
     var WRITEUPS = [{
       title: "Stock Dashboard",
-      file: "stock-dashboard-technical-writeup.pdf",
-      src: "assets/stock-dashboard-technical-writeup.pdf?v=20261116",
       doc: "wuDoc-stockdash",
       meta: "Projects · Technical writeup",
       detail: "",
       tags: "stock dashboard technical writeup python sec edgar filings core operational p/e enterprise value github actions cloudflare workers simulation json pipeline"
     }, {
       title: "Music Player",
-      file: "music-player-technical-writeup.pdf",
-      src: "assets/music-player-technical-writeup.pdf?v=20261109",
       doc: "wuDoc-musicplayer",
       meta: "Projects · Technical writeup",
       detail: "",
       tags: "music player technical writeup audio slowed reverb collection streaming"
     }, {
       title: "Temperature & Humidity Monitor",
-      file: "temperature-humidity-monitor-technical-writeup.pdf",
-      src: "assets/temperature-humidity-monitor-technical-writeup.pdf?v=20261111",
       doc: "wuDoc-tempmonitor",
       meta: "Mini-Project · Technical writeup",
       detail: "",
@@ -6173,7 +6167,6 @@ export default function initializeSite() {
     var tocList = document.getElementById("wuDocTocList");
     var tocInner = document.getElementById("wuDocTocInner");
     var vTitle = document.getElementById("pdfViewerTitle");
-    var linkFallback = document.getElementById("pdfFallbackLink");
     if (!overlay || !viewer || !input || !list || !openBtn) return;
     var sel = 0,
       visible = [],
@@ -6182,7 +6175,7 @@ export default function initializeSite() {
       var q = input.value.trim().toLowerCase();
       visible = WRITEUPS.filter(function (w) {
         if (!q) return true;
-        return (w.title + " " + w.meta + " " + w.file + " " + w.tags).toLowerCase().indexOf(q) !== -1;
+        return (w.title + " " + w.meta + " " + w.tags).toLowerCase().indexOf(q) !== -1;
       });
       if (sel >= visible.length) sel = Math.max(0, visible.length - 1);
       setMarkup(list, "");
@@ -6288,7 +6281,6 @@ export default function initializeSite() {
       for (var i = 0; i < articles.length; i++) {
         articles[i].hidden = articles[i].id !== w.doc;
       }
-      if (linkFallback) setAttribute(linkFallback, "href", w.src);
       viewer.classList.add("open");
       setAttribute(viewer, "aria-hidden", "false");
       document.body.classList.add("wu-open");

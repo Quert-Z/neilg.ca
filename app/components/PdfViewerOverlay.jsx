@@ -2,7 +2,7 @@ export default function PdfViewerOverlay() {
   return (
     <div className="wu-overlay wu-viewer-overlay" id="pdfViewerOverlay" aria-hidden="true">
       <div className="wu-backdrop" data-pdf-close="" />
-      <div className="wu-viewer-panel" role="dialog" aria-modal="true" aria-label="PDF viewer">
+      <div className="wu-viewer-panel" role="dialog" aria-modal="true" aria-label="Writeup viewer">
         <div className="wu-viewer-head">
           <button className="wu-vbtn" id="pdfBack" type="button" aria-label="Back to writeups">
             <svg viewBox="0 0 24 24" aria-hidden="true">
