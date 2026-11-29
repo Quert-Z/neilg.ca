@@ -4656,6 +4656,17 @@ export default function initializeSite() {
         }
       }
       var audio = document.getElementById("audio");
+      var userAgent = navigator.userAgent;
+      var inInstagram = /\bInstagram\b/i.test(userAgent);
+      var useNativeAudio = inInstagram || /Android|iPhone|iPad|iPod/i.test(userAgent) ||
+        (/Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1);
+      if (inInstagram) {
+        var browserTip = $("instagramBrowserTip");
+        browserTip.hidden = false;
+        $("dismissInstagramBrowserTip").addEventListener("click", function () {
+          browserTip.hidden = true;
+        });
+      }
       var durations = {};
       var current = -1;
       var shuffle = false;
@@ -5294,6 +5305,14 @@ export default function initializeSite() {
         renderMini();
         syncChrome();
       }
+      function requestAudioPlayback() {
+        if (useNativeAudio && navigator.audioSession) {
+          try {
+            navigator.audioSession.type = "playback";
+          } catch (e) {}
+        }
+        audio.play().catch(function () {});
+      }
       function loadAndPlay(ti) {
         current = ti;
         ensureVizGraph();
@@ -5308,7 +5327,7 @@ export default function initializeSite() {
         if (playBlobURL && playBlobURL !== blobURL) URL.revokeObjectURL(playBlobURL);
         playBlobURL = blobURL;
         audio.playbackRate = currentRate;
-        audio.play().catch(function () {});
+        requestAudioPlayback();
         if ("mediaSession" in navigator && window.MediaMetadata) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
@@ -5316,7 +5335,7 @@ export default function initializeSite() {
               artist: t.artist,
               album: t.album,
               artwork: [{
-                src: albumArtSrc(albumOf(ti)),
+                src: new URL(albumArtSrc(albumOf(ti)), document.baseURI).href,
                 sizes: "600x600"
               }]
             });
@@ -5336,7 +5355,7 @@ export default function initializeSite() {
           return;
         }
         ensureVizGraph();
-        if (audio.paused) audio.play().catch(function () {});else audio.pause();
+        if (audio.paused) requestAudioPlayback();else audio.pause();
       }
       function step(dir) {
         if (dir > 0 && upNext.length) {
@@ -5403,6 +5422,7 @@ export default function initializeSite() {
         preIdx = -1;
       }
       function schedulePreload() {
+        if (useNativeAudio) return;
         var ni = peekNext();
         if (ni < 0) {
           dropPreload();
@@ -5468,12 +5488,14 @@ export default function initializeSite() {
       });
       audio.addEventListener("play", function () {
         ensureVizGraph();
+        if (navigator.mediaSession) navigator.mediaSession.playbackState = "playing";
         setAttribute(playIcon.querySelector("path"), "d", ICON_PAUSE);
         setAttribute(playBtn, "aria-label", "Pause");
         renderTracks();
         renderMini();
       });
       audio.addEventListener("pause", function () {
+        if (navigator.mediaSession) navigator.mediaSession.playbackState = "paused";
         setAttribute(playIcon.querySelector("path"), "d", ICON_PLAY);
         setAttribute(playBtn, "aria-label", "Play");
         renderTracks();
@@ -5500,6 +5522,8 @@ export default function initializeSite() {
         vizFreq = null,
         vizTime = null;
       function ensureVizGraph() {
+        // A suspended Web Audio context can silence background playback on phones.
+        if (useNativeAudio) return;
         if (vizAC) {
           if (vizAC.state === "suspended") vizAC.resume();
           return;
@@ -5945,9 +5969,7 @@ export default function initializeSite() {
       });
       if ("mediaSession" in navigator) {
         try {
-          navigator.mediaSession.setActionHandler("play", function () {
-            audio.play().catch(function () {});
-          });
+          navigator.mediaSession.setActionHandler("play", requestAudioPlayback);
           navigator.mediaSession.setActionHandler("pause", function () {
             audio.pause();
           });

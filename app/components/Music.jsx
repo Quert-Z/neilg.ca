@@ -128,6 +128,13 @@ export default function Music() {
               <canvas id="headerViz" className="phone-viz" width="88" height="24" aria-hidden="true" />
             </div>
           </header>
+          <aside className="instagram-browser-tip" id="instagramBrowserTip" hidden aria-label="Instagram browser tip">
+            <div>
+              <strong>Listening with your screen locked?</strong>
+              <p>Tap Instagram’s menu (⋯) and choose “Open in browser” to listen in your phone’s browser.</p>
+            </div>
+            <button id="dismissInstagramBrowserTip" type="button" aria-label="Dismiss browser tip">×</button>
+          </aside>
           <div className="phone-scroll">
             <section className="screen show browse-all-mode" id="view-albums" aria-label="Albums">
               <h1 className="screen-h center">Albums</h1>

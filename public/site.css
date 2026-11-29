@@ -2403,6 +2403,18 @@ body.music-open #top,body.music-open > footer,body.music-open .bg-fx,body.music-
   #musicView .phone-head-btn:hover{border-color:var(--ink3)}
   #musicView .phone-head-btn svg{width:18px;height:18px}
   #musicView .phone-head-btn.dim{opacity:.4}
+  #musicView .instagram-browser-tip:not([hidden]){
+    position:relative;z-index:3;flex:0 0 auto;
+    display:flex;align-items:center;gap:8px;
+    margin:6px 20px;padding:8px 8px 8px 12px;
+    border:1px solid rgba(255,255,255,.18);border-radius:12px;
+    background:#17171c;color:#f4f4f5;font-size:.8rem;line-height:1.35;
+  }
+  #musicView .instagram-browser-tip p{margin:2px 0 0;color:#d1d1da}
+  #musicView .instagram-browser-tip button{
+    flex:none;margin-left:auto;width:44px;height:44px;
+    border:0;background:none;color:inherit;font-size:1.4rem;cursor:pointer;
+  }
   #musicView .phone-scroll{
     position:relative;z-index:2;flex:1 1 auto;min-height:0;
     overflow-y:auto;overscroll-behavior:contain;
