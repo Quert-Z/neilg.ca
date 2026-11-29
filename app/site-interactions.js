@@ -182,25 +182,6 @@ export default function initializeSite() {
       box.appendChild(frag);
     }
     makeStars("starsHero", 340);
-    makeStars("starsPage", 280);
-    if (!RM && window.matchMedia("(pointer: fine)").matches) {
-      var sx = null,
-        sy = null,
-        spotQueued = false;
-      document.addEventListener("pointermove", function (e) {
-        sx = e.clientX;
-        sy = e.clientY;
-        if (spotQueued) return;
-        spotQueued = true;
-        requestAnimationFrame(function () {
-          setStyle(document.documentElement, "--sx", sx + "px");
-          setStyle(document.documentElement, "--sy", sy + "px");
-          spotQueued = false;
-        });
-      }, {
-        passive: true
-      });
-    }
     var rvEls = $$(".rv");
     if (RM || !("IntersectionObserver" in window)) {
       rvEls.forEach(function (el) {
@@ -499,7 +480,7 @@ export default function initializeSite() {
       var clone = document.documentElement.cloneNode(true);
       var cDownload = clone.querySelector(".corner-download");
       if (cDownload) cDownload.remove();
-      $$("#starsHero, #starsPage", clone).forEach(function (el) {
+      $$("#starsHero", clone).forEach(function (el) {
         setMarkup(el, "");
       });
       var cTrack = clone.querySelector("#track");
@@ -578,6 +559,11 @@ export default function initializeSite() {
       if (cLoader) cLoader.classList.remove("hide", "gone");
       var cMini = clone.querySelector("#mini");
       if (cMini) cMini.classList.remove("show");
+      var cHomeMini = clone.querySelector("#homeNowPlaying");
+      if (cHomeMini) {
+        cHomeMini.hidden = true;
+        cHomeMini.removeAttribute("inert");
+      }
       var cMpRoot = clone.querySelector("#mpRoot");
       if (cMpRoot) {
         cMpRoot.classList.remove("has-mini");
@@ -4349,13 +4335,15 @@ export default function initializeSite() {
         busy = false;
       }, 500);
     }
+    function focusMusicOpener() {
+      var target = opener && !opener.closest("[hidden]") ? opener : document.querySelector("[data-music-open]");
+      if (target) target.focus({ preventScroll: true });
+    }
     function closeMusic() {
       if (!view || busy || !document.body.classList.contains("music-open")) return;
       if (RM) {
         hideMusic();
-        if (opener) opener.focus({
-          preventScroll: true
-        });
+        focusMusicOpener();
         return;
       }
       busy = true;
@@ -4370,9 +4358,7 @@ export default function initializeSite() {
         document.title = savedTitle;
         window.scrollTo(0, 0);
         busy = false;
-        if (opener) opener.focus({
-          preventScroll: true
-        });
+        focusMusicOpener();
       }, 500);
     }
     Array.prototype.forEach.call(document.querySelectorAll("[data-music-open]"), function (b) {
@@ -4720,6 +4706,14 @@ export default function initializeSite() {
         miniTitle = $("miniTitle"),
         miniSub = $("miniSub"),
         miniPlayIcon = $("miniPlayIcon");
+      var homeMini = $("homeNowPlaying"),
+        homeMiniOpen = $("homeNowPlayingOpen"),
+        homeMiniArt = $("homeNowPlayingArt"),
+        homeMiniTitle = $("homeNowPlayingTitle"),
+        homeMiniArtist = $("homeNowPlayingArtist"),
+        homeMiniProgress = $("homeNowPlayingProgress");
+      var homeMiniFade = null;
+      var homeMiniReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       var RING_C = 2 * Math.PI * 146;
       setStyle(ringFg, "strokeDasharray", RING_C);
       setStyle(ringFg, "strokeDashoffset", RING_C);
@@ -5214,6 +5208,7 @@ export default function initializeSite() {
         var dur = audio.duration,
           frac = 0;
         if (isFinite(dur) && dur > 0) frac = Math.min(1, Math.max(0, audio.currentTime / dur));
+        setStyle(homeMiniProgress, "transform", "scaleX(" + frac + ")");
         var played = Math.round(frac * WAVE_BARS);
         barEls.forEach(function (b, i) {
           b.classList.toggle("played", i < played);
@@ -5286,15 +5281,51 @@ export default function initializeSite() {
         paintWaveHeights();
         paintProgress();
       }
+      function updateHomeMiniVisibility(hidden) {
+        if (!hidden) {
+          if (homeMiniFade) homeMiniFade.cancel();
+          homeMiniFade = null;
+          homeMini.inert = false;
+          homeMini.hidden = false;
+          return;
+        }
+        if (homeMini.hidden || homeMiniFade) return;
+        if (homeMini.contains(document.activeElement)) {
+          document.querySelector("a[data-music-open]").focus({ preventScroll: true });
+        }
+        if (homeMiniReducedMotion.matches || !homeMini.animate || !homeMini.getClientRects().length) {
+          homeMini.hidden = true;
+          return;
+        }
+        homeMini.inert = true;
+        var fade = homeMini.animate(
+          [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(5px)" }],
+          { duration: 240, easing: "ease-out", fill: "forwards" }
+        );
+        homeMiniFade = fade;
+        fade.onfinish = function () {
+          if (homeMiniFade !== fade) return;
+          homeMini.hidden = true;
+          homeMini.inert = false;
+          homeMiniFade = null;
+          fade.cancel();
+        };
+      }
       function renderMini() {
         var showMini = current >= 0 && view !== "player" && view !== "deploy";
         mini.classList.toggle("show", showMini);
         mpRootEl.classList.toggle("has-mini", showMini);
+        updateHomeMiniVisibility(current < 0 || audio.paused || audio.ended || !!audio.error);
         if (current < 0) return;
         var t = TRACKS[current];
+        var art = albumArtSrc(albumOf(current));
+        homeMiniTitle.textContent = t.title;
+        homeMiniArtist.textContent = t.artist;
+        setAttribute(homeMiniArt, "src", art);
+        setAttribute(homeMiniOpen, "aria-label", "Open now playing: " + t.title + " by " + t.artist);
         miniTitle.textContent = t.title;
         miniSub.textContent = t.artist + " · " + t.album;
-        setAttribute(miniImg, "src", albumArtSrc(albumOf(current)));
+        setAttribute(miniImg, "src", art);
         setAttribute(miniPlayIcon.querySelector("path"), "d", audio.paused ? ICON_PLAY : ICON_PAUSE);
       }
       function renderAll() {
@@ -5511,9 +5542,11 @@ export default function initializeSite() {
       audio.addEventListener("ended", function () {
         if (repeatMode === 2) return;
         step(1);
+        renderMini();
       });
       audio.addEventListener("error", function () {
         if (current >= 0) nowNote.textContent = "That track couldn't load — check the file is in place, then pick another.";
+        renderMini();
       });
       var vizCanvas = $("vizCanvas");
       var viz2d = vizCanvas.getContext("2d");
@@ -5877,6 +5910,15 @@ export default function initializeSite() {
       mini.addEventListener("click", function (e) {
         if (e.target.closest("#miniPlayBtn") || e.target.closest("#miniQueueBtn")) return;
         show("player");
+      });
+      homeMiniOpen.addEventListener("click", function () {
+        show("player");
+      });
+      $("homeNowPlayingPause").addEventListener("click", function () {
+        audio.pause();
+      });
+      $("homeNowPlayingNext").addEventListener("click", function () {
+        step(1);
       });
       $("miniQueueBtn").addEventListener("click", function (e) {
         e.stopPropagation();

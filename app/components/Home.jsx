@@ -49,6 +49,28 @@ export default function Home() {
               {"\n          Technical Writeups\n        "}
             </span>
           </button>
+          <div className="home-now-playing-slot">
+            <section className="home-now-playing" id="homeNowPlaying" aria-label="Now playing" hidden>
+              <button className="home-now-playing-track" id="homeNowPlayingOpen" type="button" data-music-open="">
+                <img id="homeNowPlayingArt" alt="" />
+                <span className="home-now-playing-text">
+                  <span id="homeNowPlayingTitle" className="home-now-playing-title" />
+                  <span id="homeNowPlayingArtist" className="home-now-playing-artist" />
+                </span>
+              </button>
+              <button className="home-now-playing-control" id="homeNowPlayingPause" type="button" aria-label="Pause music">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+                </svg>
+              </button>
+              <button className="home-now-playing-control" id="homeNowPlayingNext" type="button" aria-label="Next track">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M5 4.5v15L16 12zM17 5h2v14h-2z" />
+                </svg>
+              </button>
+              <span className="home-now-playing-progress" id="homeNowPlayingProgress" aria-hidden="true" />
+            </section>
+          </div>
         </div>
         <div className="hero-bottom">
           <div className="fab" id="socialFab">

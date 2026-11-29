@@ -1,6 +1,4 @@
 import SiteInteractions from './SiteInteractions';
-import BackgroundEffects from './components/BackgroundEffects';
-import PointerSpotlight from './components/PointerSpotlight';
 import SharedSvgDefinitions from './components/SharedSvgDefinitions';
 import Home from './components/Home';
 import Stocks from './components/Stocks';
@@ -39,8 +37,6 @@ export default function Page() {
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" precedence="site" />
       <link rel="stylesheet" href="/site.css" precedence="site" />
-      <BackgroundEffects />
-      <PointerSpotlight />
       <SharedSvgDefinitions />
       <Home />
       <Stocks />
