@@ -25,7 +25,7 @@ const timeout = () => ({ signal: AbortSignal.timeout(20000) });
 
 function runGit(args) {
   return new Promise((resolveRun, rejectRun) => {
-    const child = spawn("git", args, { cwd: root, stdio: "inherit", shell: process.platform === "win32" });
+    const child = spawn("git", args, { cwd: root, stdio: "inherit" });
     child.once("error", rejectRun);
     child.once("close", (code) => {
       if (code === 0) resolveRun();
@@ -37,7 +37,7 @@ function runGit(args) {
 async function publishCatalog() {
   await runGit(["add", "--", "data/music-tracks.json", "public/assets"]);
   const staged = await new Promise((resolveDiff, rejectDiff) => {
-    const child = spawn("git", ["diff", "--cached", "--name-only"], { cwd: root, stdio: ["ignore", "pipe", "inherit"], shell: process.platform === "win32" });
+    const child = spawn("git", ["diff", "--cached", "--name-only"], { cwd: root, stdio: ["ignore", "pipe", "inherit"] });
     let output = "";
     child.stdout.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
     child.once("error", rejectDiff);
@@ -255,9 +255,14 @@ async function watchInbox() {
       if (second && first.size === second.size && first.mtimeMs === second.mtimeMs) ready.push(filename);
     }
     if (ready.length) {
-      await importMusic(ready);
-      for (const filename of ready) await rm(join(inbox, filename));
-      console.log("Import complete. Drop another MP3 whenever you’re ready.");
+      try {
+        await importMusic(ready);
+        for (const filename of ready) await rm(join(inbox, filename));
+        console.log("Import complete. Drop another MP3 whenever you’re ready.");
+      } catch (error) {
+        console.error(`Import or publish failed: ${error.message}. The MP3s are still in the folder. Will retry shortly.`);
+        await new Promise((resolveWait) => setTimeout(resolveWait, 30000));
+      }
     }
     await new Promise((resolveWait) => setTimeout(resolveWait, 5000));
   }
