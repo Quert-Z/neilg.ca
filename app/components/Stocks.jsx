@@ -49,7 +49,7 @@ export default function Stocks() {
                     </svg>
                   </div>
                   <h2 className="tour-title">Graph Analysis</h2>
-                  <p className="tour-sub">Price vs the 50 and 200-day averages, with BUY and HOLD signals.</p>
+                  <p className="tour-sub">Compare prices with the 50-day and 200-day averages, and view BUY or HOLD signals.</p>
                 </div>
               </div>
               <div className="tour-page" data-tour-page="">

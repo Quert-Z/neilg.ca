@@ -4667,8 +4667,10 @@ export default function initializeSite() {
       var albumSearchEl = $("albumSearch"),
         clearAlbumSearchBtn = $("clearAlbumSearch");
       var albumGrid = $("albumGrid"),
+        recentGrid = $("recentGrid"),
         albumCountLabel = $("albumCountLabel"),
         albumEmpty = $("albumEmpty");
+      var albumBrowseMode = "albums";
       var playlistList = $("playlistList"),
         playlistCountLabel = $("playlistCountLabel"),
         playlistEmpty = $("playlistEmpty");
@@ -4831,6 +4833,54 @@ export default function initializeSite() {
         return merged;
       }
       function renderAlbums() {
+        var albumsMode = albumBrowseMode === "albums";
+        albumGrid.hidden = !albumsMode;
+        recentGrid.hidden = albumsMode;
+        $("albumsTab").classList.toggle("active", albumsMode);
+        $("recentlyAddedTab").classList.toggle("active", !albumsMode);
+        $("albumsTab").setAttribute("aria-selected", String(albumsMode));
+        $("recentlyAddedTab").setAttribute("aria-selected", String(!albumsMode));
+        if (!albumsMode) {
+          var albumCount = visibleAlbums().length;
+          var recent = visibleAlbums().map(function (album) {
+            var newest = album.trackIdx.reduce(function (best, index) {
+              var addedAt = Date.parse(TRACKS[index].addedAt || "");
+              return addedAt > best.addedAt ? { addedAt: addedAt, index: index } : best;
+            }, { addedAt: 0, index: Math.max.apply(null, album.trackIdx) });
+            return { album: album, addedAt: newest.addedAt, index: newest.index };
+          });
+          recent.sort(function (a, b) { return b.addedAt - a.addedAt || b.index - a.index; });
+          var qRecent = albumSearchEl.value.trim().toLowerCase();
+          if (qRecent) recent = recent.filter(function (item) {
+            return (item.album.name + " " + item.album.artist).toLowerCase().includes(qRecent);
+          });
+          setMarkup(recentGrid, "");
+          recent.forEach(function (item) {
+            var card = document.createElement("button");
+            card.type = "button";
+            card.className = "album-card recent-card";
+            setAttribute(card, "aria-label", "Open " + item.album.name + " by " + item.album.artist);
+            var img = document.createElement("img");
+            setAttribute(img, "src", albumArtSrc(item.album));
+            img.alt = "";
+            var shade = document.createElement("span");
+            shade.className = "album-shade";
+            var info = document.createElement("span");
+            info.className = "album-card-info";
+            setMarkup(info, '<span class="album-card-text"><span class="album-card-title" style="display:block"></span><span class="album-card-sub" style="display:block"></span></span>');
+            info.querySelector(".album-card-title").textContent = item.album.name;
+            info.querySelector(".album-card-sub").textContent = item.album.artist + " · " + item.album.trackIdx.length + (item.album.trackIdx.length === 1 ? " song" : " songs");
+            card.appendChild(img);
+            card.appendChild(shade);
+            card.appendChild(info);
+            card.addEventListener("click", function () { openTracks(item.album.trackIdx.slice(), item.album.name, item.album); });
+            recentGrid.appendChild(card);
+          });
+          albumCountLabel.textContent = albumCount + (albumCount === 1 ? " Album" : " Albums");
+          albumEmpty.hidden = recent.length > 0;
+          $("albumEmptyText").textContent = qRecent ? "Nothing matches that search. Try a shorter word, or clear the search." : "New imports will appear here.";
+          return;
+        }
         screens.albums.classList.toggle("browse-all-mode", albumsFromBrowseAll);
         var list = visibleAlbums();
         var q = albumSearchEl.value.trim().toLowerCase();
@@ -4841,7 +4891,6 @@ export default function initializeSite() {
           }));
         });
         albumCountLabel.textContent = list.length + (list.length === 1 ? " Album" : " Albums");
-        $("albumSortLabel").textContent = selArtist ? "Newest first" : albumSortAZ ? "A–Z" : "Library";
         setMarkup(albumGrid, "");
         list.forEach(function (al) {
           var card = document.createElement("button");
@@ -4876,6 +4925,7 @@ export default function initializeSite() {
       function openAlbums(artistName, fromBrowseAll) {
         selArtist = artistName || null;
         albumsFromBrowseAll = !!fromBrowseAll;
+        albumBrowseMode = "albums";
         currentTab = "albums";
         show("albums");
       }
@@ -5895,9 +5945,12 @@ export default function initializeSite() {
       $("deployBackBtn").addEventListener("click", function () {
         goBack();
       });
-      $("albumSortBtn").addEventListener("click", function () {
-        if (selArtist) return;
-        albumSortAZ = !albumSortAZ;
+      $("albumsTab").addEventListener("click", function () {
+        albumBrowseMode = "albums";
+        renderAlbums();
+      });
+      $("recentlyAddedTab").addEventListener("click", function () {
+        albumBrowseMode = "recent";
         renderAlbums();
       });
       mini.addEventListener("click", function (e) {

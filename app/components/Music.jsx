@@ -62,7 +62,7 @@ export default function Music() {
                   </svg>
                 </div>
                 <h2 className="mp-tour-title">Albums</h2>
-                <p className="mp-tour-sub">Browse the collection by album — search or sort, then tap a cover to open it.</p>
+                <p className="mp-tour-sub">Browse albums, search or sort the collection, and tap a cover to open it.</p>
               </div>
             </div>
             <div className="mp-tour-page" data-mp-tour-page="">
@@ -75,8 +75,8 @@ export default function Music() {
                     <circle cx="4.5" cy="18" r="1.1" />
                   </svg>
                 </div>
-                <h2 className="mp-tour-title">Neil's Picks</h2>
-                <p className="mp-tour-sub">Neil's hand-picked albums, all in one place — tap one to open it.</p>
+                <h2 className="mp-tour-title">Top Picks</h2>
+                <p className="mp-tour-sub">Explore Neil's favorite albums and tap one to see its songs.</p>
               </div>
             </div>
             <div className="mp-tour-page" data-mp-tour-page="">
@@ -89,7 +89,7 @@ export default function Music() {
                   </svg>
                 </div>
                 <h2 className="mp-tour-title">All Songs</h2>
-                <p className="mp-tour-sub">Every track in the library in one list — search and sort to find anything.</p>
+                <p className="mp-tour-sub">Browse every track in one list, then search or sort to find a song.</p>
               </div>
             </div>
             <div className="mp-tour-foot">
@@ -137,7 +137,6 @@ export default function Music() {
           </aside>
           <div className="phone-scroll">
             <section className="screen show browse-all-mode" id="view-albums" aria-label="Albums">
-              <h1 className="screen-h center">Albums</h1>
               <div className="search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <circle cx="11" cy="11" r="7" />
@@ -150,27 +149,22 @@ export default function Music() {
                   </svg>
                 </button>
               </div>
+              <div className="album-view-tabs" role="tablist" aria-label="Browse music">
+                <button className="album-view-tab active" type="button" role="tab" id="albumsTab" aria-selected="true" aria-controls="albumGrid">Albums</button>
+                <button className="album-view-tab" type="button" role="tab" id="recentlyAddedTab" aria-selected="false" aria-controls="recentGrid">Recently Added</button>
+              </div>
               <div className="count-row">
                 <span className="count-label" id="albumCountLabel">74 Albums</span>
-                {" "}
-                <button className="sort-btn" id="albumSortBtn" type="button" aria-label="Toggle album sort order">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m7 4 3 3-3 3" />
-                    <path d="M10 7H4" />
-                    <path d="m17 20-3-3 3-3" />
-                    <path d="M14 17h6" />
-                  </svg>
-                  <span id="albumSortLabel">Library</span>
-                </button>
               </div>
               <div className="album-grid" id="albumGrid" />
+              <div className="album-grid recent-grid" id="recentGrid" hidden />
               <div className="empty" id="albumEmpty" hidden>
                 <b>No albums</b>
                 <span id="albumEmptyText">Nothing here yet.</span>
               </div>
             </section>
-            <section className="screen" id="view-playlists" aria-label="Neil's Picks">
-              <h1 className="screen-h center">Neil's Picks</h1>
+            <section className="screen" id="view-playlists" aria-label="Top Picks">
+              <h1 className="screen-h center">Top Picks</h1>
               <div className="count-row">
                 <span className="count-label" id="playlistCountLabel">4 Albums</span>
               </div>
@@ -452,14 +446,14 @@ export default function Music() {
               <span>ALBUMS</span>
             </button>
             {" "}
-            <button className="phone-tab" type="button" data-tab="playlists" aria-label="Neil's Picks">
+            <button className="phone-tab" type="button" data-tab="playlists" aria-label="Top Picks">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 6h11M9 12h11M9 18h11" />
                 <circle cx="4.5" cy="6" r="1.1" fill="currentColor" stroke="none" />
                 <circle cx="4.5" cy="12" r="1.1" fill="currentColor" stroke="none" />
                 <circle cx="4.5" cy="18" r="1.1" fill="currentColor" stroke="none" />
               </svg>
-              <span>NEIL'S PICKS</span>
+              <span>TOP PICKS</span>
             </button>
             {" "}
             <button className="phone-tab" type="button" data-tab="songs" aria-label="All Songs">

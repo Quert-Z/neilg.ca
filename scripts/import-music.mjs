@@ -162,7 +162,7 @@ async function prepare(filename, bytes, override, catalog) {
   }
   const trackNo = override.track_no ?? common.track?.no ?? release?.trackNumber;
   if (trackNo != null && (!Number.isInteger(trackNo) || trackNo < 1)) throw new Error("track_no must be a positive integer.");
-  const track = { title, artist, album, art, src };
+  const track = { title, artist, album, art, src, addedAt: new Date().toISOString() };
   if (effect) track.effect = effect;
   if (!special && trackNo != null) track.tn = trackNo;
   return { track, cover };

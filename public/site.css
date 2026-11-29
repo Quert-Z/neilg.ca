@@ -235,7 +235,7 @@ html img,html video,html canvas{height:revert-layer}
                linear-gradient(180deg,rgba(4,4,4,.36),transparent 26%,transparent 72%,rgba(4,4,4,.3));
   }
 
-  .hero-inner{position:relative;z-index:2;text-align:center;padding:158px 24px 0;flex:1;display:flex;flex-direction:column;align-items:center}
+  .hero-inner{position:relative;z-index:2;text-align:center;padding:158px 24px 0;flex:1;display:flex;flex-direction:column;align-items:center;-webkit-user-select:none;user-select:none}
   .badge{
     display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
     background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
@@ -355,6 +355,7 @@ html img,html video,html canvas{height:revert-layer}
      and the moving logo bar now sits where the icon circles were */
   .hero-bottom{
     position:relative;z-index:2;margin-top:auto;
+    -webkit-user-select:none;user-select:none;
     display:flex;flex-direction:column;align-items:center;
     padding:40px 0 38px;width:100%;
   }
@@ -2307,7 +2308,8 @@ html img,html video,html canvas{height:revert-layer}
 
 /* ============ music view: the embedded player (shell) ============ */
 #musicView[hidden]{display:none !important}
-#musicView{display:flex;flex-direction:column;height:100svh;background:#050505}
+#musicView{display:flex;flex-direction:column;height:100svh;background:#050505;-webkit-user-select:none;user-select:none}
+#musicView input,#musicView textarea{ -webkit-user-select:text;user-select:text }
 body.music-open #top,body.music-open > footer{display:none !important}
 #musicView .mp-root{position:relative;flex:1;min-height:0;overflow:hidden}
 /* isolation from the landing page's global styles: the bare
@@ -2510,6 +2512,11 @@ body.music-open #top,body.music-open > footer{display:none !important}
   #musicView h1.screen-h{font-size:25px;line-height:1.18;margin:14px 0 0;letter-spacing:-.02em;font-weight:800}
   #musicView h1.screen-h.center{text-align:center}
   #musicView .all-songs-sub{margin:6px 0 0;text-align:center;color:var(--ink2);font-size:13.5px;font-weight:600}
+  #musicView .album-view-tabs{display:flex;width:100%;margin:14px auto 0;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
+  #musicView .album-view-tab{flex:1;min-width:0;padding:7px 12px;border-radius:999px;color:var(--ink2);font-size:13px;font-weight:650;white-space:nowrap}
+  #musicView .album-view-tab.active{background:var(--ink);color:#101010;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  #musicView .recent-grid{margin-top:14px}
+  #musicView .recent-card .album-card-info{padding:10px}
   /* ---------- search ---------- */
   #musicView .search{position:relative;margin-top:18px}
   #musicView .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink3);pointer-events:none}
@@ -2541,12 +2548,15 @@ body.music-open #top,body.music-open > footer{display:none !important}
   #musicView .cat-tab[aria-selected="true"]{color:var(--ink);font-weight:800;border-bottom-color:var(--ink)}
   #musicView .cat-tab:hover{color:var(--ink)}
   #musicView .count-row{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+  #musicView #view-albums .count-row{justify-content:center}
+  #musicView #view-albums .count-label{text-align:center}
   #musicView .count-label{font-size:14.5px;color:var(--ink2);font-weight:600}
   #musicView .sort-btn{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px;font-weight:600;padding:6px 8px;border-radius:8px}
   #musicView .sort-btn:hover{color:var(--ink);background:var(--row-hover)}
   #musicView .sort-btn svg{width:15px;height:15px}
   /* ---------- album grid ---------- */
   #musicView .album-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  #musicView .album-grid[hidden]{display:none}
   #musicView .album-card{
     position:relative;border-radius:18px;overflow:hidden;text-align:left;padding:0;
     aspect-ratio:1/1;background:var(--panel2);border:1px solid var(--line);display:block;width:100%;
