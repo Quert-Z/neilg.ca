@@ -2617,6 +2617,23 @@ body.music-open #top,body.music-open > footer{display:none !important}
   #musicView .row-main{min-width:0}
   #musicView .row-line1{display:flex;align-items:baseline;gap:10px}
   #musicView .row-title{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+  #musicView .row-new-badge{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;
+    overflow:hidden;isolation:isolate;padding:3px 9px;border:1px solid rgba(255,255,255,.72);border-radius:999px;
+    background:linear-gradient(145deg,#f7f7f7 0%,#bdbdbd 48%,#fff 100%);color:#080808;
+    font-size:9px;font-weight:850;letter-spacing:.1em;line-height:1.2;text-transform:uppercase;
+    box-shadow:0 0 8px rgba(255,255,255,.32),0 0 16px rgba(255,255,255,.14);
+    animation:newPillGlow 2.8s ease-in-out infinite;
+  }
+  #musicView .row-new-badge::after{
+    position:absolute;z-index:-1;inset:-50% auto -50% -55%;width:38%;content:"";
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.88),transparent);
+    transform:skewX(-22deg);animation:newPillShine 3.8s ease-in-out infinite;
+  }
+  #musicView .row-new-badge[hidden]{display:none}
+  @keyframes newPillGlow{0%,100%{box-shadow:0 0 7px rgba(255,255,255,.24),0 0 14px rgba(255,255,255,.1)}50%{box-shadow:0 0 10px rgba(255,255,255,.48),0 0 21px rgba(255,255,255,.22)}}
+  @keyframes newPillShine{0%,68%,100%{left:-55%;opacity:0}75%{opacity:.9}92%{left:125%;opacity:0}}
+  @media (prefers-reduced-motion:reduce){#musicView .row-new-badge,#musicView .row-new-badge::after{animation:none}}
   #musicView .row.active .row-title{color:var(--red2)}
   #musicView .row-dur{font-size:13px;color:var(--ink3);font-variant-numeric:tabular-nums;flex-shrink:0}
   #musicView .row.active .row-dur{color:var(--ink2)}

@@ -4377,6 +4377,15 @@ export default function initializeSite() {
     var TRACKS = musicCatalog.map(function (track) {
       return { ...track, title: track.title + (track.effect === "slowed+reverb" ? " (S + R)" : "") };
     });
+    var newestTrackIndices = new Set(TRACKS.map(function (track, index) {
+      return { index: index, addedAt: Date.parse(track.addedAt || "") };
+    }).filter(function (item) {
+      return Number.isFinite(item.addedAt);
+    }).sort(function (a, b) {
+      return b.addedAt - a.addedAt;
+    }).slice(0, 10).map(function (item) {
+      return item.index;
+    }));
     var ART_ACCENT = {
       "assets/art-2-late-to-be-toxic.jpg": "#915a24",
       "assets/art-a-love-letter-to-you-4.jpg": "#ffffff",
@@ -5090,8 +5099,9 @@ export default function initializeSite() {
           btn.type = "button";
           btn.className = "row" + (ti === current ? " active" : "");
           setAttribute(btn, "aria-label", "Play " + t.title + " by " + t.artist);
-          setMarkup(btn, '<span class="row-num"><span>' + String(pos + 1).padStart(2, "0") + '</span>' + '<span class="eq' + (ti === current && !audio.paused ? " playing" : "") + '"><i></i><i></i><i></i></span></span>' + '<span class="row-main"><span class="row-line1"><span class="row-title"></span>' + '<span class="row-queue" role="button" tabindex="0" title="Add to queue">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h13M4 12h13M4 18h9"/><path d="M18.5 15.5v6M15.5 18.5h6"/></svg></span>' + '<span class="row-dur">' + fmt(durations[ti]) + '</span></span>' + '<span class="row-sub" style="display:block"></span></span>');
+          setMarkup(btn, '<span class="row-num"><span>' + String(pos + 1).padStart(2, "0") + '</span>' + '<span class="eq' + (ti === current && !audio.paused ? " playing" : "") + '"><i></i><i></i><i></i></span></span>' + '<span class="row-main"><span class="row-line1"><span class="row-title"></span><span class="row-new-badge" hidden>New</span>' + '<span class="row-queue" role="button" tabindex="0" title="Add to queue">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h13M4 12h13M4 18h9"/><path d="M18.5 15.5v6M15.5 18.5h6"/></svg></span>' + '<span class="row-dur">' + fmt(durations[ti]) + '</span></span>' + '<span class="row-sub" style="display:block"></span></span>');
           btn.querySelector(".row-title").textContent = t.title;
+          btn.querySelector(".row-new-badge").hidden = !newestTrackIndices.has(ti);
           btn.querySelector(".row-sub").textContent = t.artist + " · " + t.album;
           var rowQueueBtn = btn.querySelector(".row-queue");
           setAttribute(rowQueueBtn, "aria-label", "Add " + t.title + " to queue");
