@@ -106,12 +106,9 @@ export default function Home() {
                   {" "}
                   <span className="wordmark">
                     <svg viewBox="0 0 24 24">
-                      <rect x="3" y="3" width="8.5" height="8.5" rx="2.5" />
-                      <rect x="12.5" y="12.5" width="8.5" height="8.5" rx="2.5" />
-                      <circle cx="7.25" cy="7.25" r=".4" />
-                      <circle cx="16.75" cy="16.75" r=".4" />
+                      <path d="M12 3 23 22H1Z" fill="currentColor" stroke="none" />
                     </svg>
-                    Python
+                    Vercel
                   </span>
                   {" "}
                   <span className="wordmark">

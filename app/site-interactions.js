@@ -110,8 +110,24 @@ export default function initializeSite() {
       });
     }
     var track = $("#track");
-    if (track) {
-      track.appendChild(track.children[0].cloneNode(true));
+    var group = track?.firstElementChild;
+    if (group) {
+      var marquee = track.parentElement;
+      function fillMarquee() {
+        var groupWidth = group.getBoundingClientRect().width;
+        var viewportWidth = marquee.getBoundingClientRect().width;
+        if (!groupWidth || !viewportWidth) return;
+
+        // Cover the viewport even after the track has moved one full group.
+        var copies = Math.ceil(viewportWidth / groupWidth) + 1;
+        while (track.children.length < copies) track.appendChild(group.cloneNode(true));
+        while (track.children.length > copies) track.lastElementChild.remove();
+        track.style.setProperty("--marquee-offset", -groupWidth + "px");
+      }
+      fillMarquee();
+      var marqueeObserver = new ResizeObserver(fillMarquee);
+      marqueeObserver.observe(marquee);
+      marqueeObserver.observe(group);
     }
     function makeStars(id, count) {
       var box = document.getElementById(id);
@@ -487,7 +503,10 @@ export default function initializeSite() {
         setMarkup(el, "");
       });
       var cTrack = clone.querySelector("#track");
-      if (cTrack) while (cTrack.children.length > 1) cTrack.removeChild(cTrack.lastElementChild);
+      if (cTrack) {
+        while (cTrack.children.length > 1) cTrack.lastElementChild.remove();
+        cTrack.style.removeProperty("--marquee-offset");
+      }
       $$("[data-count]", clone).forEach(function (el) {
         el.removeAttribute("data-done");
         el.textContent = "0";
