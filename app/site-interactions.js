@@ -4505,6 +4505,7 @@ export default function initializeSite() {
             al = {
               name: t.album,
               artist: name,
+              albumArtist: t.albumArtist || "",
               art: albums.length % 9,
               artUrl: null,
               trackIdx: []
@@ -4512,6 +4513,7 @@ export default function initializeSite() {
             albumByKey[key] = al;
             albums.push(al);
           }
+          if (!al.albumArtist && t.albumArtist) al.albumArtist = t.albumArtist;
           if (t.collectionArt && Object.hasOwn(t.collectionArt, name)) {
             al.artUrl = t.collectionArt[name];
           } else if (t.art && !al.artUrl) {
@@ -4556,6 +4558,7 @@ export default function initializeSite() {
           m = {
             name: al.name,
             artist: al.artist,
+            albumArtist: al.albumArtist || "",
             artists: [],
             art: al.art,
             artUrl: null,
@@ -4565,11 +4568,12 @@ export default function initializeSite() {
           mergedByKey[key] = m;
           mergedAlbums.push(m);
         }
+        if (!m.albumArtist && al.albumArtist) m.albumArtist = al.albumArtist;
         if (m.artists.indexOf(al.artist) < 0) m.artists.push(al.artist);
         if (al.artUrl && !m.artUrl) m.artUrl = al.artUrl;
       });
       mergedAlbums.forEach(function (m) {
-        m.artist = m.artists.join(", ");
+        m.artist = m.albumArtist || m.artists.join(", ");
         m.isMerged = m.artists.length > 1;
         if (isPerArtistCompilation(m.name)) {
           for (var i = 0; i < albums.length; i++) {
