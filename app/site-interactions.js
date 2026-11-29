@@ -6204,12 +6204,6 @@ export default function initializeSite() {
             setMarkup(b, DOC_ICON + '<span class="wu-item-text"><span class="wu-item-title"></span>' + '<span class="wu-item-meta"></span></span>' + '<span class="wu-item-status">' + statusLabel + '</span>');
             b.querySelector(".wu-item-title").textContent = w.title;
             b.querySelector(".wu-item-meta").textContent = w.detail ? w.meta + " — " + w.detail : w.meta;
-            b.addEventListener("mousemove", function () {
-              if (sel !== i) {
-                sel = i;
-                markSel();
-              }
-            });
           } else {
             b = document.createElement("button");
             b.type = "button";
@@ -6222,26 +6216,26 @@ export default function initializeSite() {
             b.addEventListener("click", function () {
               openDoc(w);
             });
-            b.addEventListener("mousemove", function () {
-              if (sel !== i) {
-                sel = i;
-                markSel();
-              }
-            });
           }
+          b.addEventListener("mousemove", function () {
+            if (sel !== i) {
+              sel = i;
+              markSel(false);
+            }
+          });
           list.appendChild(b);
         });
       }
       empty.hidden = visible.length > 0;
       if (!visible.length) emptyQ.textContent = "“" + input.value.trim() + "”";
     }
-    function markSel() {
+    function markSel(scrollToSelection) {
       var items = list.querySelectorAll(".wu-item");
       for (var i = 0; i < items.length; i++) {
         var on = i === sel;
         items[i].classList.toggle("sel", on);
         setAttribute(items[i], "aria-selected", on ? "true" : "false");
-        if (on && items[i].scrollIntoView) items[i].scrollIntoView({
+        if (on && scrollToSelection && items[i].scrollIntoView) items[i].scrollIntoView({
           block: "nearest"
         });
       }
@@ -6325,11 +6319,18 @@ export default function initializeSite() {
     var WU_RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var tocSections = [],
       tocActive = -1,
+      tocMarker = null,
       tocQueued = false;
     function buildToc(article) {
       tocSections = [];
       tocActive = -1;
       if (!tocList || !tocInner) return;
+      if (tocMarker) tocMarker.remove();
+      tocMarker = document.createElement("span");
+      tocMarker.className = "wu-doc-toc-marker";
+      setAttribute(tocMarker, "aria-hidden", "true");
+      tocMarker.hidden = true;
+      tocInner.insertBefore(tocMarker, tocList);
       setMarkup(tocList, "");
       var heads = article.querySelectorAll("h3");
       for (var i = 0; i < heads.length; i++) {
@@ -6359,7 +6360,7 @@ export default function initializeSite() {
       setTimeout(updateToc, 420);
     }
     function updateToc() {
-      if (!tocSections.length || !tocInner) return;
+      if (!tocSections.length || !tocInner || !viewer.classList.contains("open")) return;
       var st = pagesEl.scrollTop;
       setStyle(tocInner, "transform", WU_RM ? "" : "translateY(" + Math.max(0, TOC_START - st) + "px)");
       var paneTop = pagesEl.getBoundingClientRect().top;
@@ -6368,13 +6369,20 @@ export default function initializeSite() {
         var rectTop = tocSections[i].heading.getBoundingClientRect().top - paneTop;
         if (rectTop <= TOC_TRIGGER + 2) idx = i;
       }
-      if (st >= pagesEl.scrollHeight - pagesEl.clientHeight - 2) idx = tocSections.length - 1;
+      var scrollRange = pagesEl.scrollHeight - pagesEl.clientHeight;
+      if (scrollRange > 2 && st >= scrollRange - 2) idx = tocSections.length - 1;
       if (idx !== tocActive) {
         tocActive = idx;
         tocSections.forEach(function (s, i) {
           s.item.classList.toggle("active", i === idx);
           if (i === idx) setAttribute(s.item, "aria-current", "true");else s.item.removeAttribute("aria-current");
         });
+      }
+      var item = tocSections[idx].item;
+      if (item.offsetHeight) {
+        var markerPosition = item.offsetTop + item.offsetHeight / 2 - 8.5;
+        setStyle(tocMarker, "transform", "translateY(" + markerPosition + "px)");
+        tocMarker.hidden = false;
       }
     }
     if (pagesEl) pagesEl.addEventListener("scroll", function () {
@@ -6387,6 +6395,9 @@ export default function initializeSite() {
     }, {
       passive: true
     });
+    if (pagesEl && typeof ResizeObserver === "function") {
+      new ResizeObserver(updateToc).observe(pagesEl);
+    }
     openBtn.addEventListener("click", openPalette);
     input.addEventListener("input", function () {
       sel = 0;
@@ -6397,13 +6408,13 @@ export default function initializeSite() {
         e.preventDefault();
         if (visible.length) {
           sel = Math.min(sel + 1, visible.length - 1);
-          markSel();
+          markSel(true);
         }
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         if (visible.length) {
           sel = Math.max(sel - 1, 0);
-          markSel();
+          markSel(true);
         }
       } else if (e.key === "Enter") {
         e.preventDefault();

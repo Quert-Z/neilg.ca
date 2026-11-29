@@ -26,7 +26,7 @@ export default function PdfViewerOverlay() {
               <ul className="wu-doc-toc-list" id="wuDocTocList" />
             </div>
           </nav>
-          <div className="wu-doc-scroll" id="pdfPages" aria-label="Document">
+          <div className="wu-doc-scroll" id="pdfPages" role="region" aria-label="Document" tabIndex={0}>
             <article className="wu-doc-page wu-doc-article" id="wuDoc-stockdash">
               <div className="wu-doc-kicker">Neil Gandhi · Technical Writeup · Personal Project</div>
               <h2 className="wu-doc-title">Stock Dashboard</h2>

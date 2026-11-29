@@ -1,3 +1,5 @@
+import StocksStatusButton from "./StocksStatusButton";
+
 export default function Home() {
   return (
     <main id="top">
@@ -20,15 +22,7 @@ export default function Home() {
           <p className="hero-role">SWE @ YorkU</p>
           <div className="hero-cta">
             <span className="cta-in">
-              <a className="btn btn-sky" href="#stocks" data-stocks-open="" aria-label="Stocks — open the stock dashboard">
-                <span className="plus">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M4 4v16h16" />
-                    <path d="M7 14.5 11 10l3 3 4.5-5.5" />
-                  </svg>
-                </span>
-                Stocks
-              </a>
+              <StocksStatusButton />
               <a className="btn btn-sky" href="#music" data-music-open="" aria-label="Music — open the music player">
                 <span className="plus">
                   <svg viewBox="0 0 24 24">

@@ -295,6 +295,26 @@ html img,html video,html canvas{height:revert-layer}
     opacity:0;filter:blur(8px);transform:translateY(14px);animation:blurIn .9s var(--ease) 1.85s forwards;
   }
   .hero-cta{margin-top:52px;display:flex;justify-content:center}
+  .stocks-cta{position:relative;display:inline-flex}
+  .stocks-cta-button,.stocks-cta-button:hover{
+    background:#333;color:#d0d0d0;box-shadow:inset 0 0 0 1px #575757;transform:none;
+  }
+  .stocks-cta-button:active{transform:scale(.96);transition-duration:.12s}
+  .stocks-cta-button::after{content:none}
+  .stocks-cta-button .plus{background:#505050;box-shadow:none}
+  .stocks-cta-button .plus svg{stroke:currentColor}
+  .stocks-cta-status{
+    position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,5px);
+    white-space:nowrap;pointer-events:none;opacity:0;
+    padding:4px 10px;border:1px solid #555;border-radius:999px;
+    background:#222;color:#eee;font-size:.8rem;
+    transition:opacity .22s ease,transform .22s ease;
+  }
+  .stocks-cta-status[data-visible="true"]{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){
+    .stocks-cta-button:active{transform:none}
+    .stocks-cta-status,.stocks-cta-status[data-visible="true"]{transform:translateX(-50%)}
+  }
   /* CTA: a faint ghost of the buttons fades in early (so they are never dead,
      invisible controls on touch devices) and only sharpens into focus last,
      at the same moment the old 2.6s blur-in used to land. Both trial buttons
@@ -816,13 +836,14 @@ html img,html video,html canvas{height:revert-layer}
   .wu-list-head{padding:8px 12px 6px;font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#8b9096}
   .wu-item{
     display:flex;align-items:center;gap:14px;width:100%;padding:11px 12px;
-    background:none;border:0;border-radius:10px;color:var(--text);text-align:left;
-    font:inherit;transition:background .15s ease;
+    background-color:transparent;border:0;border-radius:10px;color:var(--text);text-align:left;
+    font:inherit;transition:background-color .12s ease-out;
   }
-  .wu-item:hover,.wu-item.sel{background:rgba(255,255,255,.09)}
+  .wu-item.sel{background-color:rgba(255,255,255,.09)}
+  .wu-item:not(.wu-item-disabled):active{background-color:rgba(255,255,255,.13)}
   .wu-doc{
     width:42px;height:42px;flex:none;border-radius:10px;display:grid;place-items:center;
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    background-color:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
   }
   .wu-doc svg{width:20px;height:20px;stroke:#e6e8ea;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .wu-item-text{min-width:0;flex:1}
@@ -831,9 +852,9 @@ html img,html video,html canvas{height:revert-layer}
   .wu-item-open{
     flex:none;display:inline-flex;align-items:center;gap:6px;
     font-size:.8rem;font-weight:650;color:#c9ccd1;
-    opacity:0;transition:opacity .15s ease;
+    opacity:0;transition:opacity .12s ease-out;
   }
-  .wu-item:hover .wu-item-open,.wu-item.sel .wu-item-open{opacity:1}
+  .wu-item.sel .wu-item-open{opacity:1}
   .wu-item-open svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   /* in-progress writeups: listed alongside the finished ones but not
      clickable — no pointer cursor, a muted treatment, and an
@@ -841,16 +862,16 @@ html img,html video,html canvas{height:revert-layer}
      selection). On touch widths, where there is no hover, the pill
      stays visible so the state still reads. */
   .wu-item-disabled{cursor:default;color:#c9ccd1}
-  .wu-item-disabled:hover,.wu-item-disabled.sel{background:rgba(255,255,255,.05)}
+  .wu-item-disabled.sel{background-color:rgba(255,255,255,.05)}
   .wu-item-disabled .wu-item-title{color:#d6d8db}
   .wu-item-disabled .wu-doc{opacity:.6}
   .wu-item-status{
     flex:none;display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;
     border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
     font-size:.78rem;font-weight:650;letter-spacing:.02em;color:#c9ccd1;white-space:nowrap;
-    opacity:0;transform:translateY(1px);transition:opacity .15s ease,transform .15s ease;
+    opacity:0;transition:opacity .12s ease-out;
   }
-  .wu-item-disabled:hover .wu-item-status,.wu-item-disabled.sel .wu-item-status{opacity:1;transform:translateY(0)}
+  .wu-item-disabled.sel .wu-item-status{opacity:1}
   .wu-empty{border-top:1px solid rgba(255,255,255,.10);padding:30px 22px 36px;text-align:center;color:#9aa0a6;font-size:.95rem;line-height:1.55}
   .wu-empty b{color:#e6e8ea}
   /* the viewer window sits one layer above its palette */
@@ -902,8 +923,10 @@ html img,html video,html canvas{height:revert-layer}
   }
   .wu-doc-scroll{
     flex:1;min-width:0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
-    background:#0e0e0e;color-scheme:dark;padding:56px 20px 72px;
+    background:#0e0e0e;color-scheme:dark;padding:56px 20px 72px;scrollbar-width:none;
   }
+  .wu-doc-scroll::-webkit-scrollbar{display:none}
+  .wu-doc-scroll:focus-visible{outline-offset:-3px}
   .wu-doc-article[hidden]{display:none}
   .wu-doc-page{
     width:100%;max-width:780px;margin:0 auto;color:#f4f4f4;
@@ -914,28 +937,27 @@ html img,html video,html canvas{height:revert-layer}
      gutter. It starts in flow below the document's title block (the
      script translates it down at scroll 0) and pins near the top of
      the reading pane once scrolled to; the list itself never
-     scrolls, so every item stays visible at once. Exactly one item
-     is bright at a time, marked by a short thick tick on its left
-     edge; the rest sit in dim grey. The active item flips
-     discretely — no sliding tick, no colour transition. */
+     scrolls. A shared marker glides between the active section labels. */
   .wu-doc-toc{
     width:212px;flex:none;overflow:hidden;background:#0e0e0e;
     padding:30px 4px 30px 26px;
   }
   .wu-doc-toc-list{list-style:none;margin:0;padding:0}
+  .wu-doc-toc-inner{position:relative}
+  .wu-doc-toc-marker{
+    position:absolute;left:0;top:0;width:3px;height:17px;pointer-events:none;
+    border-radius:999px;background:linear-gradient(#fff,#aaa);
+    box-shadow:0 0 8px rgba(255,255,255,.45);
+    transition:transform .36s cubic-bezier(.22,1,.36,1);
+  }
   .wu-doc-toc-item{
     position:relative;display:block;width:100%;padding:7px 10px 7px 17px;
     background:none;border:0;cursor:pointer;text-align:left;
     font:inherit;font-size:.86rem;line-height:1.38;letter-spacing:-.005em;
-    color:#5b6067;
-  }
-  .wu-doc-toc-item::before{
-    content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
-    width:3px;height:17px;border-radius:2px;background:#ffffff;opacity:0;
+    color:#5b6067;transition:color .22s ease;
   }
   .wu-doc-toc-item:hover{color:#9aa0a6}
   .wu-doc-toc-item.active{color:#ffffff;font-weight:650}
-  .wu-doc-toc-item.active::before{opacity:1}
   .wu-doc-toc-item:focus-visible{outline:2px solid rgba(255,255,255,.65);outline-offset:1px;border-radius:4px}
   @media (max-width:920px){
     .wu-doc-toc{display:none}
@@ -1227,7 +1249,7 @@ html img,html video,html canvas{height:revert-layer}
     .wu-search input{font-size:1.15rem}
     .wu-viewer-panel{width:calc(100% - 12px);height:calc(100svh - 12px);border-radius:14px}
     .wu-item-open{display:none}
-    .wu-item-disabled .wu-item-status{opacity:1;transform:none}
+    .wu-item-disabled .wu-item-status{opacity:1}
   }
 
   /* ---------- fade transitions for the Stocks / Music views ----------
@@ -3153,15 +3175,6 @@ body.music-open #top,body.music-open > footer{display:none !important}
     #stocksView.is-closing .sdemo .phone{animation:mpPhoneOut .45s var(--mp-ease) both}
     @keyframes mpPhoneIn{from{transform:translateY(16px) scale(.965)}to{transform:none}}
     @keyframes mpPhoneOut{from{transform:none}to{transform:translateY(10px) scale(.975)}}
-
-    /* ---------- Writeups palette + reader ---------- */
-    .wu-item{transition:background-color .2s var(--mp-ease),transform .3s var(--mp-ease)}
-    @media (hover:hover){
-      .wu-item:not(.wu-item-disabled):hover{transform:translateX(3px)}
-    }
-    .wu-item:not(.wu-item-disabled):active{transform:scale(.985)}
-    .wu-doc-toc-item{transition:color .3s var(--mp-ease)}
-    .wu-doc-toc-item::before{transition:opacity .35s var(--mp-ease)}
 
     /* ---------- Landing: small leftovers ---------- */
     .mobile-menu a{transition:background-color .25s var(--mp-ease),color .25s var(--mp-ease)}
