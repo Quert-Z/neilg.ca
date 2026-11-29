@@ -23,7 +23,7 @@ Import the existing GitHub repository into Vercel using the Next.js framework an
    R2_SECRET_ACCESS_KEY=your_r2_secret_access_key
    ```
 
-4. Run `pnpm music:import`. It uploads the MP3s, checks that the public URLs support byte ranges, and updates `data/music-tracks.json` and any new covers in `public/assets/`. Launch the local site to preview the catalog. Commit the catalog and new covers to the Vercel deployment branch to publish them.
+4. Run `pnpm music:import`. It uploads the MP3s, checks that the public URLs support byte ranges, updates `data/music-tracks.json` and any new covers in `public/assets/`, then commits and pushes only those music changes to `nextjs-vercel`. Vercel deploys the update to the live site. The import must run in a Git checkout of `nextjs-vercel` with GitHub push access configured. If any track fails, it reports the error and skips the commit and push so you can fix the issue and retry.
 
 The importer reads the MP3 tags and reuses art for existing albums. For a new album it uses matching embedded art or looks up the release and cover. It reports ambiguous matches and continues with the other files. Use `music-import/overrides.json` to supply missing fields or select a release explicitly. All fields are optional, and the keys must be the exact MP3 filenames:
 

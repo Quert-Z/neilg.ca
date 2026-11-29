@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
@@ -12,6 +13,8 @@ const catalogPath = join(root, "data/music-tracks.json");
 const bucket = "neil-music";
 const publicBase = "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/";
 const dryRun = process.argv.includes("--dry-run");
+const branch = "nextjs-vercel";
+const deployChanged = process.argv.includes("--deploy");
 const compare = (value = "") => value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
 const bareTitle = (value = "") => value.replace(/\s*\(\s*s\s*\+\s*r\s*\)\s*$/i, "").trim();
 const excluded = (value = "") => /\bbass[\s_-]*boost(?:ed)?\b/i.test(value);
@@ -19,6 +22,53 @@ const artists = (value) => /\bjackboys\b/i.test(value) ? ["JACKBOYS"] : value.sp
 const albumKey = (value) => compare(value).replace(/\s+-\s+single$/, "");
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 const timeout = () => ({ signal: AbortSignal.timeout(20000) });
+
+function runGit(args) {
+  return new Promise((resolveRun, rejectRun) => {
+    const child = spawn("git", args, { cwd: root, stdio: "inherit", shell: process.platform === "win32" });
+    child.once("error", rejectRun);
+    child.once("close", (code) => {
+      if (code === 0) resolveRun();
+      else rejectRun(new Error(`git ${args[0]} failed with exit code ${code}`));
+    });
+  });
+}
+
+async function publishCatalog() {
+  const currentBranch = await new Promise((resolveBranch, rejectBranch) => {
+    const child = spawn("git", ["branch", "--show-current"], { cwd: root, stdio: ["ignore", "pipe", "inherit"], shell: process.platform === "win32" });
+    let output = "";
+    child.stdout.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
+    child.once("error", rejectBranch);
+    child.once("close", (code) => {
+      if (code === 0) resolveBranch(output.trim());
+      else rejectBranch(new Error("Unable to read the current Git branch."));
+    });
+  });
+  if (currentBranch !== branch) throw new Error(`Switch this repo to ${branch} before importing and deploying music (current branch: ${currentBranch || "detached"}).`);
+
+  await runGit(["add", "--", "data/music-tracks.json", "public/assets"]);
+  const staged = await new Promise((resolveDiff, rejectDiff) => {
+    const child = spawn("git", ["diff", "--cached", "--name-only"], { cwd: root, stdio: ["ignore", "pipe", "inherit"], shell: process.platform === "win32" });
+    let output = "";
+    child.stdout.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
+    child.once("error", rejectDiff);
+    child.once("close", (code) => {
+      if (code === 0) resolveDiff(output.trim());
+      else rejectDiff(new Error("Unable to inspect staged Git changes."));
+    });
+  });
+  const allowed = staged.split(/\r?\n/).filter(Boolean);
+  if (allowed.some((file) => file !== "data/music-tracks.json" && !/^public\/assets\/art-[^/]+\.jpg$/.test(file))) {
+    throw new Error("The Git index contains staged changes outside the music catalog and album art. Commit or unstage them, then rerun the importer.");
+  }
+  if (allowed.length) {
+    await runGit(["commit", "-m", "Add imported music tracks"]);
+  } else {
+    console.log("No catalog or cover changes to commit.");
+  }
+  await runGit(["push", "origin", `HEAD:refs/heads/${branch}`]);
+}
 
 function storageClient() {
   const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY } = process.env;
@@ -168,6 +218,7 @@ async function importMusic() {
       if (error.code === "ENOENT") return "{}";
       throw error;
     }));
+    let importFailed = false;
     for (const filename of files) {
       try {
         const bytes = await readFile(join(inbox, filename));
@@ -191,9 +242,12 @@ async function importMusic() {
         console.log(`${dryRun ? "Preview" : "Ready"}: ${track.artist} / ${track.album} / ${track.title}${track.effect ? " (S + R)" : ""}${track.tn ? ` (#${track.tn})` : ""} [${track.art ?? "no cover"}]`);
       } catch (error) {
         console.error(`${filename}: ${error.message}`);
+        importFailed = true;
         process.exitCode = 1;
       }
     }
+    if (importFailed) throw new Error("Some tracks did not finish. Fix the reported errors and rerun the importer before publishing.");
+    if (!dryRun && deployChanged) await publishCatalog();
   } finally {
     storage?.destroy();
     if (!dryRun) await rm(lock);

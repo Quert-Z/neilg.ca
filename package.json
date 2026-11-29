@@ -10,7 +10,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "music:import": "node --env-file-if-exists=.env.music.local scripts/import-music.mjs"
+    "music:import": "node --env-file-if-exists=.env.music.local scripts/import-music.mjs --deploy"
   },
   "dependencies": {
     "next": "16.4.6",
