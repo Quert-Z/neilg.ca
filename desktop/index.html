@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music Importer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Music Importer</h1>
+      <p>Add tracks to the neilg.ca music player.</p>
+    </div>
+    <button type="button" id="site">Open live site ↗</button>
+  </header>
+  <main>
+    <section id="drop" aria-label="Add MP3 files">
+      <span class="note" aria-hidden="true">♪</span>
+      <div><h2>Drop MP3s here</h2><p>Review track details and artwork before publishing.</p></div>
+      <button type="button" id="choose">Choose MP3s</button>
+    </section>
+    <section id="tracks" aria-label="Tracks to review"></section>
+  </main>
+  <footer>
+    <p id="status" role="status">Choose files to get started.</p>
+    <button type="button" class="primary" id="publish" disabled>Upload &amp; Publish</button>
+  </footer>
+  <template id="card">
+    <article>
+      <div class="art"><img alt="Album cover" hidden><span aria-hidden="true">♪</span></div>
+      <form>
+        <div class="file"><h2></h2><button type="button" class="remove">Remove</button></div>
+        <div class="fields">
+          <label>Title<input name="title"></label>
+          <label>Artist<input name="artist"></label>
+          <label>Album<input name="album"></label>
+          <label>Track number<input name="track_no" type="number" min="1" step="1"></label>
+          <label>Effect<select name="effect"><option value="">None</option><option value="slowed+reverb">Slowed + Reverb</option></select></label>
+        </div>
+        <div class="actions">
+          <button type="button" class="cover">Choose cover</button>
+          <button type="submit" class="review">Refresh preview</button>
+        </div>
+        <p class="message" role="status"></p>
+      </form>
+    </article>
+  </template>
+</body>
+</html>

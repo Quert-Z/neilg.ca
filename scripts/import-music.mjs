@@ -34,8 +34,7 @@ function runGit(args) {
   });
 }
 
-async function publishCatalog() {
-  await runGit(["add", "--", "data/music-tracks.json", "public/assets"]);
+async function publishCatalog(artPaths) {
   const staged = await new Promise((resolveDiff, rejectDiff) => {
     const child = spawn("git", ["diff", "--cached", "--name-only"], { cwd: root, stdio: ["ignore", "pipe", "inherit"] });
     let output = "";
@@ -50,7 +49,21 @@ async function publishCatalog() {
   if (allowed.some((file) => file !== "data/music-tracks.json" && !/^public\/assets\/art-[^/]+\.jpg$/.test(file))) {
     throw new Error("The Git index contains staged changes outside the music catalog and album art. Commit or unstage them, then rerun the importer.");
   }
-  if (allowed.length) {
+  const paths = ["data/music-tracks.json", ...(artPaths ?? [])];
+  if (artPaths && allowed.some((file) => !paths.includes(file))) {
+    throw new Error("Other artwork is staged. Commit or unstage it before publishing this batch.");
+  }
+  await runGit(["add", "--", ...paths]);
+  if (!artPaths) {
+    await runGit(["add", "--", ":(glob)public/assets/art-*.jpg"]);
+  }
+  const changed = await new Promise((done, fail) => {
+    const child = spawn("git", ["diff", "--cached", "--quiet"], { cwd: root });
+    child.once("error", fail);
+    child.once("close", (code) => code === 0 || code === 1
+      ? done(code === 1) : fail(new Error("Unable to check staged music changes.")));
+  });
+  if (changed) {
     await runGit([
       "-c", `user.name=${process.env.MUSIC_GIT_NAME || "Quert-Z"}`,
       "-c", `user.email=${process.env.MUSIC_GIT_EMAIL || "350913682+Quert-Z@users.noreply.github.com"}`,
@@ -109,8 +122,8 @@ async function coverBytes(cover, picture, release) {
   return Buffer.from(await response.arrayBuffer());
 }
 
-async function prepare(filename, bytes, override, catalog) {
-  const { common, format } = await parseBuffer(bytes, "audio/mpeg");
+async function prepare(filename, bytes, override, catalog, metadata) {
+  const { common, format } = metadata ?? await parseBuffer(bytes, "audio/mpeg");
   if (!/^MPEG/i.test(format.container ?? "")) throw new Error("The file is not MPEG audio.");
   const baseTitle = override.title ?? common.title;
   const albumArtist = compare(common.albumartist) === "various artists" ? null : common.albumartist;
@@ -148,14 +161,14 @@ async function prepare(filename, bytes, override, catalog) {
   const picture = common.picture?.find((item) => item.type === "Cover (front)") ?? common.picture?.[0];
   const fromTaggedAlbum = albumKey(album) === albumKey(common.album ?? "");
   const embedded = fromTaggedAlbum ? picture : null;
-  let art = oldAlbum?.art;
+  let art = override.coverPath ? undefined : oldAlbum?.art;
   let cover;
   if (!art) {
-    if (!override.cover && !embedded && !release) {
+    if (!override.coverPath && !override.cover && !embedded && !release) {
       if (album === "Leaks") throw new Error("Add a cover file for this Leaks album and set cover in overrides.json.");
       release = await findRelease({ artist, title, album: album === "Singles" ? common.album : album });
     }
-    const image = await coverBytes(override.cover, embedded, release);
+    const image = override.coverPath ? await readFile(override.coverPath) : await coverBytes(override.cover, embedded, release);
     cover = await sharp(image).rotate().resize(600, 600, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 88 }).toBuffer();
     const slug = compare(`${artist}-${album}`).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     art = `assets/art-${slug || "album"}-${sha256(cover).slice(0, 8)}.jpg`;
@@ -166,6 +179,29 @@ async function prepare(filename, bytes, override, catalog) {
   if (effect) track.effect = effect;
   if (!special && trackNo != null) track.tn = trackNo;
   return { track, cover };
+}
+
+export async function previewDesktopTrack(path, override = {}) {
+  const bytes = await readFile(path);
+  const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
+  const metadata = await parseBuffer(bytes, "audio/mpeg");
+  const { common } = metadata;
+  const suggested = {
+    title: bareTitle(common.title),
+    artist: compare(common.albumartist) === "various artists" ? common.artist : common.albumartist ?? common.artist,
+    album: common.album,
+    track_no: common.track?.no,
+  };
+  try {
+    const prepared = await prepare(basename(path), bytes, override, catalog, metadata);
+    if (!prepared) return { suggested, error: "This track is excluded by the catalog rules." };
+    const { track, cover, existing } = prepared;
+    const pathToArt = resolve(root, "public", track.art ?? "");
+    const image = cover ?? (track.art ? await readFile(pathToArt).catch(() => null) : null);
+    return { track, existing, artwork: image ? "data:image/jpeg;base64," + image.toString("base64") : null };
+  } catch (error) {
+    return { suggested, error: error.message };
+  }
 }
 
 async function upload(storage, filename, bytes, src) {
@@ -187,7 +223,7 @@ async function upload(storage, filename, bytes, src) {
   }
 }
 
-async function importMusic(requestedFiles) {
+async function importMusic(requestedFiles, desktop) {
   const files = requestedFiles ?? (await readdir(inbox, { withFileTypes: true }))
     .filter((file) => file.isFile() && /\.mp3$/i.test(file.name)).map((file) => file.name).sort();
   if (!files.length) {
@@ -195,7 +231,7 @@ async function importMusic(requestedFiles) {
     return;
   }
   const lock = join(inbox, ".import.lock");
-  const storage = dryRun ? null : storageClient();
+  let storage;
   if (!dryRun) {
     try {
       await writeFile(lock, String(process.pid), { flag: "wx" });
@@ -205,24 +241,30 @@ async function importMusic(requestedFiles) {
     }
   }
   try {
+    storage = dryRun ? null : storageClient();
     const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
     const overrides = JSON.parse(await readFile(join(inbox, "overrides.json"), "utf8").catch((error) => {
       if (error.code === "ENOENT") return "{}";
       throw error;
     }));
+    const artPaths = new Set();
     let importFailed = false;
     for (const filename of files) {
       try {
-        const bytes = await readFile(join(inbox, filename));
-        const prepared = await prepare(filename, bytes, overrides[filename] ?? {}, catalog);
+        const source = desktop?.entries.get(filename);
+        const bytes = await readFile(source?.path ?? join(inbox, filename));
+        const prepared = await prepare(filename, bytes, source?.override ?? overrides[filename] ?? {}, catalog);
         if (!prepared) {
+          if (desktop) throw new Error("This track is excluded by the catalog rules.");
           console.log(`Skipped excluded track: ${filename}`);
           continue;
         }
         const { track, cover, existing } = prepared;
         if (!dryRun) {
+          desktop?.progress(`Uploading ${filename} to R2…`);
           await upload(storage, filename, bytes, track.src);
           if (cover) await writeFile(resolve(root, "public", track.art), cover);
+          if (track.art && /^assets\/art-[^/]+\.jpg$/.test(track.art)) artPaths.add("public/" + track.art);
           if (!existing) {
             const next = [...catalog, track];
             const temp = join(inbox, ".music-tracks.next.json");
@@ -233,17 +275,27 @@ async function importMusic(requestedFiles) {
         if (!existing) catalog.push(track);
         console.log(`${dryRun ? "Preview" : "Ready"}: ${track.artist} / ${track.album} / ${track.title}${track.effect ? " (S + R)" : ""}${track.tn ? ` (#${track.tn})` : ""} [${track.art ?? "no cover"}]`);
       } catch (error) {
+        if (desktop) throw new Error(`${filename}: ${error.message}`);
         console.error(`${filename}: ${error.message}`);
         importFailed = true;
         process.exitCode = 1;
       }
     }
     if (importFailed) throw new Error("Some tracks did not finish. Fix the reported errors and rerun the importer before publishing.");
-    if (!dryRun && deployChanged) await publishCatalog();
+    if (!dryRun && (deployChanged || desktop)) {
+      desktop?.progress("Publishing catalog and artwork to GitHub…");
+      await publishCatalog(desktop ? [...artPaths] : undefined);
+    }
   } finally {
     storage?.destroy();
     if (!dryRun) await rm(lock);
   }
+}
+
+export async function publishDesktopTracks(sources, progress) {
+  const entries = new Map(sources.map((source) => [basename(source.path), source]));
+  if (entries.size !== sources.length) throw new Error("Select only one MP3 per filename.");
+  await importMusic([...entries.keys()], { entries, progress });
 }
 
 async function watchInbox() {
@@ -272,8 +324,10 @@ async function watchInbox() {
   }
 }
 
-const run = watch ? watchInbox() : importMusic();
-run.catch((error) => {
-  console.error(error.message);
-  process.exitCode = 1;
-});
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const run = watch ? watchInbox() : importMusic();
+  run.catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}

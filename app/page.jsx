@@ -8,7 +8,7 @@ import Writeups from './components/Writeups';
 import PdfViewerOverlay from './components/PdfViewerOverlay';
 
 const title = 'Neil Gandhi';
-const description = 'Neil Gandhi — personal site: stock dashboard, slowed music, and technical writeups.';
+const description = 'Neil Gandhi — personal site: stock dashboard, slowed music, and stories behind the build.';
 const socialImage = 'https://neilg.ca/assets/apple-touch-icon.png';
 
 export const metadata = {

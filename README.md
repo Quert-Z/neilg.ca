@@ -13,6 +13,8 @@ Import the existing GitHub repository into Vercel using the Next.js framework an
 
 ## Add music
 
+On Windows, double-click **Open Music Importer.vbs** in the project folder to open the desktop app. Choose or drop MP3s, review their details and cover art, then click **Upload & Publish**. The app uses this checkout and its local R2 and Git setup. If the folder watcher is running, stop it before publishing from the app.
+
 1. Create an [R2 S3 API token](https://developers.cloudflare.com/r2/get-started/s3/) with **Object Read & Write** scoped to `neil-music`. Save these values in `.env.music.local` in the project root:
 
    ```dotenv

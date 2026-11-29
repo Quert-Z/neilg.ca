@@ -46,7 +46,7 @@ export default function Home() {
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 1c.7 5.8 2.9 8.6 11 11-8.1 2.4-10.3 5.2-11 11-.7-5.8-2.9-8.6-11-11C9.1 9.6 11.3 6.8 12 1z" />
               </svg>
-              {"\n          Technical Writeups\n        "}
+              {"\n          Behind the Build\n        "}
             </span>
           </button>
           <div className="home-now-playing-slot">
