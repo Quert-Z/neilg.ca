@@ -1,10 +1,12 @@
 const { app, BrowserWindow, dialog, ipcMain, shell } = require("electron");
 const { loadEnvFile } = require("node:process");
 const { randomUUID } = require("node:crypto");
+const { existsSync, mkdirSync, readFileSync, writeFileSync } = require("node:fs");
 const { basename, isAbsolute, join } = require("node:path");
 const { pathToFileURL } = require("node:url");
+const { version } = require("../package.json");
 
-const root = join(__dirname, "..");
+let root = app.isPackaged ? null : join(__dirname, "..");
 const page = pathToFileURL(join(__dirname, "index.html")).href;
 const appId = "ca.neilg.MusicImporter";
 const icon = join(__dirname, "music-importer.ico");
@@ -16,6 +18,38 @@ let window;
 let busy = false;
 const entries = new Map();
 let importer;
+
+function isProjectRoot(path) {
+  return typeof path === "string" && existsSync(join(path, "scripts", "import-music.mjs")) &&
+    existsSync(join(path, "data", "music-tracks.json"));
+}
+
+async function configureProjectRoot() {
+  if (!app.isPackaged) return;
+  const userData = app.getPath("userData");
+  mkdirSync(userData, { recursive: true });
+  const settingsPath = join(userData, "settings.json");
+  try {
+    const saved = JSON.parse(readFileSync(settingsPath, "utf8")).projectRoot;
+    if (isProjectRoot(saved)) {
+      root = saved;
+      return;
+    }
+  } catch {}
+  const result = await dialog.showOpenDialog({
+    title: "Choose your neilg.ca project folder",
+    buttonLabel: "Use this folder",
+    properties: ["openDirectory"],
+  });
+  const selected = result.filePaths[0];
+  if (result.canceled || !isProjectRoot(selected)) {
+    dialog.showErrorBox("Project folder required", "Choose the neilg.ca folder that contains scripts/import-music.mjs and data/music-tracks.json.");
+    app.quit();
+    return;
+  }
+  root = selected;
+  writeFileSync(settingsPath, JSON.stringify({ projectRoot: root }, null, 2));
+}
 
 function handle(channel, callback) {
   ipcMain.handle(channel, async (event, ...args) => {
@@ -45,7 +79,9 @@ if (!app.requestSingleInstanceLock()) {
     if (window?.isMinimized()) window.restore();
     window?.focus();
   });
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
+    await configureProjectRoot();
+    if (!root) return;
     try {
       loadEnvFile(join(root, ".env.music.local"));
     } catch (error) {
@@ -77,12 +113,13 @@ if (!app.requestSingleInstanceLock()) {
       if (!entry) throw new Error("Select a track first.");
       entry.override = null;
       const override = {};
+      if (["released", "leak", "single"].includes(fields.type)) override.type = fields.type;
       for (const key of ["title", "artist", "album", "effect"]) {
         if (typeof fields[key] === "string") override[key] = fields[key].trim();
       }
       if (fields.track_no) override.track_no = Number(fields.track_no);
-      if (entry.coverPath) override.coverPath = entry.coverPath;
-      importer ??= import("../scripts/import-music.mjs");
+      if (entry.coverPath && override.type !== "leak") override.coverPath = entry.coverPath;
+      importer ??= import(pathToFileURL(join(root, "scripts", "import-music.mjs")).href);
       const result = await (await importer).previewDesktopTrack(entry.path, override);
       if (result.track) entry.override = override;
       return result;
@@ -104,6 +141,7 @@ if (!app.requestSingleInstanceLock()) {
     });
     handle("music:remove", (id) => { entries.delete(id); });
     handle("music:site", () => shell.openExternal("https://neilg.ca/"));
+    handle("music:version", () => version);
 
     window = new BrowserWindow({
       title: "Music Importer",

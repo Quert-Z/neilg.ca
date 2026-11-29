@@ -2522,8 +2522,12 @@ body.music-open #top,body.music-open > footer{display:none !important}
   #musicView .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink3);pointer-events:none}
   #musicView .search input{
     width:100%;padding:13px 38px 13px 42px;border-radius:14px;border:1px solid transparent;
-    background:var(--panel2);color:var(--ink);font:inherit;font-size:15px;
+    appearance:none;-webkit-appearance:none;background:var(--panel2);color:var(--ink);font:inherit;font-size:15px;
   }
+  #musicView .search input::-webkit-search-cancel-button,
+  #musicView .search input::-webkit-search-decoration,
+  #musicView .search input::-webkit-search-results-button,
+  #musicView .search input::-webkit-search-results-decoration{-webkit-appearance:none;appearance:none;display:none}
   #musicView .search input::placeholder{color:var(--ink3)}
   #musicView .clear-search{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:none;align-items:center;justify-content:center;color:var(--ink2)}
   #musicView .clear-search.show{display:inline-flex}
@@ -2600,7 +2604,12 @@ body.music-open #top,body.music-open > footer{display:none !important}
     width:100%;text-align:left;padding:11px 10px;border-radius:14px;border:1px solid transparent;
   }
   #musicView .row:hover{background:var(--row-hover)}
+  #musicView .row-with-single-cover{grid-template-columns:22px 40px minmax(0,1fr);gap:8px}
+  #musicView .row-single-cover{display:block;width:40px;height:40px;border-radius:6px;object-fit:cover}
   #musicView .row.active{background:var(--row-active);border-color:var(--red)}
+  #musicView .row.active{grid-template-columns:minmax(0,1fr);gap:0}
+  #musicView .row-with-single-cover.active{grid-template-columns:40px minmax(0,1fr);gap:8px}
+  #musicView .row.active .row-num{display:none}
   #musicView .row-num{color:var(--ink3);font-size:13px;font-variant-numeric:tabular-nums;text-align:center}
   #musicView .row.active .row-num{color:var(--red2)}
   #musicView .eq{display:none;align-items:flex-end;gap:2.5px;height:15px;justify-content:center}

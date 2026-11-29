@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { parseBuffer } from "music-metadata";
 import sharp from "sharp";
+import { collectionCover } from "./collection-art.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const inbox = join(root, "music-import");
@@ -19,9 +20,24 @@ const compare = (value = "") => value.normalize("NFKC").trim().replace(/\s+/g, "
 const bareTitle = (value = "") => value.replace(/\s*\(\s*s\s*\+\s*r\s*\)\s*$/i, "").trim();
 const excluded = (value = "") => /\bbass[\s_-]*boost(?:ed)?\b/i.test(value);
 const artists = (value) => /\bjackboys\b/i.test(value) ? ["JACKBOYS"] : value.split(/\s*[&,]\s*/).filter(Boolean);
-const albumKey = (value) => compare(value).replace(/\s+-\s+single$/, "");
+const albumKey = (value) => compare(value).replace(/\s+-\s+(?:single|ep)$/, "");
+const albumCovers = new Map([
+  ["partynextdoor/partypack", "assets/art-partypack.jpg"],
+]);
+const inferEffect = (filename, title = "") =>
+  /\(\s*s\s*\+\s*r\s*\)\s*$/i.test(title) ||
+  /(?:^|[\s_-])(?:sr|s[\s_+&-]+r)\.mp3$/i.test(filename) ||
+  /\(\s*s\s*\+\s*r\s*\)\.mp3$/i.test(filename)
+    ? "slowed+reverb" : "";
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 const timeout = () => ({ signal: AbortSignal.timeout(20000) });
+
+function trackType(album = "") {
+  if (/^leaks?$/i.test(album.trim())) return "leak";
+  if (/^singles?$/i.test(album.trim()) || /\s+-\s+single$/i.test(album.trim())) return "single";
+  return "released";
+}
+
 
 function runGit(args) {
   return new Promise((resolveRun, rejectRun) => {
@@ -89,20 +105,52 @@ function storageClient() {
   });
 }
 
-async function findRelease({ artist, title, album }) {
-  const query = new URLSearchParams({ term: `${artist} ${title}`, country: "US", media: "music", entity: "song", limit: "50" });
+const withoutFeature = (title) => title.replace(/\s*(?:\((?:feat\.|ft\.)[^)]*\)|\s+(?:feat\.|ft\.)\s.*$)/gi, "").trim();
+
+async function findRelease({ artist, title, album, single = false }) {
+  const searchTitle = single ? withoutFeature(title) : title;
+  const query = new URLSearchParams({ term: `${artist} ${searchTitle}`, country: "US", media: "music", entity: "song", limit: "50" });
   const response = await fetch(`https://itunes.apple.com/search?${query}`, timeout());
   if (!response.ok) throw new Error(`Release lookup returned HTTP ${response.status}`);
   const { results } = await response.json();
+  if (single) {
+    const credits = artists(artist).map(compare);
+    const matches = results.filter((item) => item.trackName && item.artworkUrl100 &&
+      /\s+-\s+single$/i.test(item.collectionName ?? "") &&
+      compare(withoutFeature(item.trackName)) === compare(searchTitle) &&
+      credits.every((credit) => artists(item.artistName ?? "").map(compare).includes(credit)));
+    if (matches.length && new Set(matches.map((item) => item.artworkUrl100)).size === 1) return matches[0];
+    throw new Error("Could not confirm an official single cover. Use Choose cover to select one.");
+  }
   const matches = results.filter((item) =>
     item.collectionName && compare(item.trackName) === compare(title) &&
     compare(item.artistName) === compare(artist) &&
     (!album || albumKey(item.collectionName) === albumKey(album)));
   const releases = new Map(matches.map((item) => [compare(item.collectionName), item]));
+  if (releases.size === 0 && album) {
+    // Tags often contain a valid album name while the track title is a remix,
+    // edit, or otherwise absent from the store's song index. Look up the album
+    // itself so the importer can still find its official artwork.
+    const albumQuery = new URLSearchParams({ term: `${artist} ${album}`, country: "US", media: "music", entity: "album", limit: "50" });
+    const albumResponse = await fetch(`https://itunes.apple.com/search?${albumQuery}`, timeout());
+    if (!albumResponse.ok) throw new Error(`Album artwork lookup returned HTTP ${albumResponse.status}`);
+    const albumResults = await albumResponse.json();
+    const albumMatches = albumResults.results.filter((item) =>
+      item.collectionName && compare(item.artistName) === compare(artist) &&
+      albumKey(item.collectionName) === albumKey(album));
+    const albumReleases = new Map(albumMatches.map((item) => [compare(item.collectionName), item]));
+    if (albumReleases.size === 1) return [...albumReleases.values()][0];
+  }
   if (releases.size !== 1) {
-    const options = [...releases.values()].map(({ collectionName }) => collectionName).join(", ");
-    throw new Error(options ? `Multiple releases found (${options}). Set album in overrides.json.` :
-      "No matching release found. Set album and cover in overrides.json if needed.");
+    const options = [...releases.values()];
+    if (options.length > 1) {
+      const error = new Error(`Multiple releases found (${options.map(({ collectionName }) => collectionName).join(", ")}).`);
+      error.releases = options.map(({ collectionName, artistName, artworkUrl100 }) => ({
+        album: collectionName, artist: artistName, artwork: artworkUrl100,
+      }));
+      throw error;
+    }
+    throw new Error("No matching release found. Set album and cover in overrides.json if needed.");
   }
   return [...releases.values()][0];
 }
@@ -142,43 +190,70 @@ async function prepare(filename, bytes, override, catalog, metadata) {
   });
   if (existing) return { track: existing, existing: true };
 
-  const effect = override.effect ?? (/\(\s*s\s*\+\s*r\s*\)\s*$/i.test(baseTitle) ||
-    /(?:^|[\s_-])(?:sr|s[\s_+&-]+r)\.mp3$/i.test(filename) || /\(\s*s\s*\+\s*r\s*\)\.mp3$/i.test(filename)
-    ? "slowed+reverb" : "");
+  const effect = override.effect ?? inferEffect(filename, baseTitle);
   if (effect !== "" && effect !== "slowed+reverb") throw new Error("Effect must be blank or slowed+reverb.");
   let release;
+  if (override.type === "leak") album = "Leaks";
+  if (override.type === "single") album = "Singles";
   if (!album) {
     release = await findRelease({ artist, title });
     album = release.collectionName;
   }
-  if (/^singles?$/i.test(album) || /\s+-\s+single$/i.test(album)) album = "Singles";
-  if (/^leaks$/i.test(album)) album = "Leaks";
+  const type = override.type ?? trackType(album);
+  if (type === "single") album = "Singles";
+  if (type === "leak") album = "Leaks";
   const special = album === "Singles" || album === "Leaks";
-  const credits = new Set(artists(artist).map(compare));
+  const artistNames = artists(artist);
+  const credits = new Set(artistNames.map(compare));
   const oldAlbum = catalog.find((track) => albumKey(track.album) === albumKey(album) &&
     artists(track.artist).some((name) => credits.has(compare(name))));
   if (oldAlbum) album = oldAlbum.album;
   const picture = common.picture?.find((item) => item.type === "Cover (front)") ?? common.picture?.[0];
   const fromTaggedAlbum = albumKey(album) === albumKey(common.album ?? "");
   const embedded = fromTaggedAlbum ? picture : null;
-  let art = override.coverPath ? undefined : oldAlbum?.art;
+  let art;
+  if (album !== "Singles" && !override.coverPath && !override.cover) {
+    art = oldAlbum?.art;
+    if (!art && !embedded) art = albumCovers.get(`${compare(artist)}/${albumKey(album)}`);
+  }
   let cover;
-  if (!art) {
-    if (!override.coverPath && !override.cover && !embedded && !release) {
-      if (album === "Leaks") throw new Error("Add a cover file for this Leaks album and set cover in overrides.json.");
-      release = await findRelease({ artist, title, album: album === "Singles" ? common.album : album });
+  if (!art && album !== "Leaks") {
+    let image;
+    if (override.coverPath) {
+      image = await readFile(override.coverPath);
+    } else if (album === "Singles" && !override.cover) {
+      const taggedSingle = picture && albumKey(withoutFeature(common.album ?? "")) === compare(withoutFeature(title));
+      if (!taggedSingle) release = await findRelease({ artist, title, single: true });
+      image = await coverBytes(undefined, taggedSingle ? picture : null, release);
+    } else {
+      if (!override.cover && !embedded && !release) release = await findRelease({ artist, title, album });
+      image = await coverBytes(override.cover, embedded, release);
     }
-    const image = override.coverPath ? await readFile(override.coverPath) : await coverBytes(override.cover, embedded, release);
     cover = await sharp(image).rotate().resize(600, 600, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 88 }).toBuffer();
     const slug = compare(`${artist}-${album}`).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     art = `assets/art-${slug || "album"}-${sha256(cover).slice(0, 8)}.jpg`;
   }
   const trackNo = override.track_no ?? common.track?.no ?? release?.trackNumber;
-  if (trackNo != null && (!Number.isInteger(trackNo) || trackNo < 1)) throw new Error("track_no must be a positive integer.");
+  if (!special && trackNo != null && (!Number.isInteger(trackNo) || trackNo < 1)) throw new Error("track_no must be a positive integer.");
   const track = { title, artist, album, art, src, addedAt: new Date().toISOString() };
+  const collectionCovers = [];
+  if (special) {
+    const entries = [];
+    for (const name of artistNames) {
+      const match = catalog.find((item) => item.album === album && Object.hasOwn(item.collectionArt ?? {}, name));
+      if (match) {
+        entries.push([name, match.collectionArt[name]]);
+      } else {
+        const generated = await collectionCover(name, album);
+        entries.push([name, generated.path]);
+        collectionCovers.push(generated);
+      }
+    }
+    track.collectionArt = Object.fromEntries(entries);
+  }
   if (effect) track.effect = effect;
   if (!special && trackNo != null) track.tn = trackNo;
-  return { track, cover };
+  return { track, cover, collectionCovers };
 }
 
 export async function previewDesktopTrack(path, override = {}) {
@@ -190,17 +265,27 @@ export async function previewDesktopTrack(path, override = {}) {
     title: bareTitle(common.title),
     artist: compare(common.albumartist) === "various artists" ? common.artist : common.albumartist ?? common.artist,
     album: common.album,
+    effect: inferEffect(basename(path), common.title),
     track_no: common.track?.no,
   };
   try {
     const prepared = await prepare(basename(path), bytes, override, catalog, metadata);
     if (!prepared) return { suggested, error: "This track is excluded by the catalog rules." };
-    const { track, cover, existing } = prepared;
-    const pathToArt = resolve(root, "public", track.art ?? "");
-    const image = cover ?? (track.art ? await readFile(pathToArt).catch(() => null) : null);
-    return { track, existing, artwork: image ? "data:image/jpeg;base64," + image.toString("base64") : null };
+    const { track, cover, collectionCovers, existing } = prepared;
+    const folderArt = Object.values(track.collectionArt ?? {})[0];
+    const art = (track.album === "Leaks" ? folderArt : track.art) ?? folderArt ?? track.art;
+    const image = cover ?? collectionCovers?.find((item) => item.path === art)?.art ??
+      (art ? await readFile(resolve(root, "public", art)).catch(() => null) : null);
+    const type = existing ? trackType(track.album) : override.type ?? trackType(track.album);
+    return { track, suggested, type, existing, artwork: image ? "data:image/jpeg;base64," + image.toString("base64") : null };
   } catch (error) {
-    return { suggested, error: error.message };
+    return {
+      suggested,
+      type: override.type ?? trackType(common.album),
+      choices: error.releases,
+      error: error.releases ? "Choose the album release to use for this track." : error.message
+        .replace("Set album and cover in overrides.json if needed.", "Check the album name or use Choose cover."),
+    };
   }
 }
 
@@ -259,12 +344,14 @@ async function importMusic(requestedFiles, desktop) {
           console.log(`Skipped excluded track: ${filename}`);
           continue;
         }
-        const { track, cover, existing } = prepared;
+        const { track, cover, collectionCovers, existing } = prepared;
         if (!dryRun) {
           desktop?.progress(`Uploading ${filename} to R2…`);
           await upload(storage, filename, bytes, track.src);
           if (cover) await writeFile(resolve(root, "public", track.art), cover);
+          for (const item of collectionCovers ?? []) await writeFile(resolve(root, "public", item.path), item.art);
           if (track.art && /^assets\/art-[^/]+\.jpg$/.test(track.art)) artPaths.add("public/" + track.art);
+          for (const art of Object.values(track.collectionArt ?? {})) artPaths.add("public/" + art);
           if (!existing) {
             const next = [...catalog, track];
             const temp = join(inbox, ".music-tracks.next.json");

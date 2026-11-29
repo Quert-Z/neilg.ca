@@ -4383,7 +4383,7 @@ export default function initializeSite() {
       return Number.isFinite(item.addedAt);
     }).sort(function (a, b) {
       return b.addedAt - a.addedAt;
-    }).slice(0, 10).map(function (item) {
+    }).slice(0, 15).map(function (item) {
       return item.index;
     }));
     var ART_ACCENT = {
@@ -4469,6 +4469,10 @@ export default function initializeSite() {
       function albumArtSrc(al) {
         return al.artUrl || FALLBACK_ART;
       }
+      function trackArtSrc(ti) {
+        var track = TRACKS[ti];
+        return (track.album === "Singles" && track.art) || albumArtSrc(albumOf(ti));
+      }
       function creditArtists(t) {
         if (/jackboys/i.test(t.artist)) return ["JACKBOYS"];
         return t.artist.split(/\s*(?:&|,)\s*/).map(function (s) {
@@ -4508,7 +4512,11 @@ export default function initializeSite() {
             albumByKey[key] = al;
             albums.push(al);
           }
-          if (t.art && !al.artUrl) al.artUrl = t.art;
+          if (t.collectionArt && Object.hasOwn(t.collectionArt, name)) {
+            al.artUrl = t.collectionArt[name];
+          } else if (t.art && !al.artUrl) {
+            al.artUrl = t.art;
+          }
           al.trackIdx.push(i);
           if (!albumByName[t.album]) albumByName[t.album] = al;
         });
@@ -5100,6 +5108,14 @@ export default function initializeSite() {
           btn.className = "row" + (ti === current ? " active" : "");
           setAttribute(btn, "aria-label", "Play " + t.title + " by " + t.artist);
           setMarkup(btn, '<span class="row-num"><span>' + String(pos + 1).padStart(2, "0") + '</span>' + '<span class="eq' + (ti === current && !audio.paused ? " playing" : "") + '"><i></i><i></i><i></i></span></span>' + '<span class="row-main"><span class="row-line1"><span class="row-title"></span><span class="row-new-badge" hidden>New</span>' + '<span class="row-queue" role="button" tabindex="0" title="Add to queue">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h13M4 12h13M4 18h9"/><path d="M18.5 15.5v6M15.5 18.5h6"/></svg></span>' + '<span class="row-dur">' + fmt(durations[ti]) + '</span></span>' + '<span class="row-sub" style="display:block"></span></span>');
+          if (ctxAlbum && ctxAlbum.name === "Singles") {
+            btn.classList.add("row-with-single-cover");
+            var trackCover = document.createElement("img");
+            trackCover.className = "row-single-cover";
+            trackCover.alt = "";
+            setAttribute(trackCover, "src", trackArtSrc(ti));
+            btn.insertBefore(trackCover, btn.querySelector(".row-main"));
+          }
           btn.querySelector(".row-title").textContent = t.title;
           btn.querySelector(".row-new-badge").hidden = !newestTrackIndices.has(ti);
           btn.querySelector(".row-sub").textContent = t.artist + " · " + t.album;
@@ -5207,7 +5223,7 @@ export default function initializeSite() {
           var li = document.createElement("li");
           li.className = "queue-item";
           var img = document.createElement("img");
-          setAttribute(img, "src", albumArtSrc(albumOf(ti)));
+          setAttribute(img, "src", trackArtSrc(ti));
           img.alt = "";
           var txt = document.createElement("div");
           txt.className = "queue-item-text";
@@ -5286,7 +5302,7 @@ export default function initializeSite() {
         if (!seeking) seekEl.value = Math.round(frac * 1000);
         var sf = seeking ? seekEl.value / 1000 : frac;
         setStyle(seekEl, "background", "linear-gradient(90deg, var(--ink) " + sf * 100 + "%, var(--line2) " + sf * 100 + "%)");
-        tCur.textContent = fmt(audio.currentTime);
+        tCur.textContent = fmt(seeking && isFinite(dur) && dur > 0 ? seekEl.value / 1000 * dur : audio.currentTime);
         if (isFinite(dur)) tDur.textContent = fmt(dur);
       }
       function waveSeek(clientX) {
@@ -5334,7 +5350,7 @@ export default function initializeSite() {
         nowTitle.textContent = t.title;
         nowArtist.textContent = t.artist;
         nowNote.textContent = t.album + " · Mixed & Prod by Neil";
-        var artSrc = albumArtSrc(albumOf(current));
+        var artSrc = trackArtSrc(current);
         setAttribute(ringArt, "src", artSrc);
         applyAccent(artSrc);
         if (mpViewEl && !mpViewEl.hidden) document.title = t.title + " · " + t.artist + " — Music Player";
@@ -5378,7 +5394,7 @@ export default function initializeSite() {
         updateHomeMiniVisibility(current < 0 || audio.paused || audio.ended || !!audio.error);
         if (current < 0) return;
         var t = TRACKS[current];
-        var art = albumArtSrc(albumOf(current));
+        var art = trackArtSrc(current);
         homeMiniTitle.textContent = t.title;
         homeMiniArtist.textContent = t.artist;
         setAttribute(homeMiniArt, "src", art);
@@ -5426,7 +5442,7 @@ export default function initializeSite() {
               artist: t.artist,
               album: t.album,
               artwork: [{
-                src: new URL(albumArtSrc(albumOf(ti)), document.baseURI).href,
+                src: new URL(trackArtSrc(ti), document.baseURI).href,
                 sizes: "600x600"
               }]
             });
@@ -5809,6 +5825,7 @@ export default function initializeSite() {
       seekEl.addEventListener("change", function () {
         if (isFinite(audio.duration) && audio.duration > 0) audio.currentTime = seekEl.value / 1000 * audio.duration;
         seeking = false;
+        paintProgress();
       });
       audio.volume = 0.85;
       volEl.addEventListener("input", function () {

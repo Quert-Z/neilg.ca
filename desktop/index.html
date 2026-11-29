@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: https://*.mzstatic.com; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Music Importer</title>
   <link rel="stylesheet" href="style.css">
@@ -12,7 +12,7 @@
   <header>
     <div>
       <h1>Music Importer</h1>
-      <p>Add tracks to the neilg.ca music player.</p>
+      <p>Add tracks to the neilg.ca music player. <span id="version" aria-label="App version">Checking version…</span></p>
     </div>
     <button type="button" id="site">Open live site ↗</button>
   </header>
@@ -33,11 +33,16 @@
       <div class="art"><img alt="Album cover" hidden><span aria-hidden="true">♪</span></div>
       <form>
         <div class="file"><h2></h2><button type="button" class="remove">Remove</button></div>
+        <fieldset class="track-type" aria-label="Track type">
+          <label><input type="radio" name="type" value="released" checked><span>Released Song</span></label>
+          <label><input type="radio" name="type" value="leak"><span>Leak</span></label>
+          <label><input type="radio" name="type" value="single"><span>Single</span></label>
+        </fieldset>
         <div class="fields">
           <label>Title<input name="title"></label>
           <label>Artist<input name="artist"></label>
-          <label>Album<input name="album"></label>
-          <label>Track number<input name="track_no" type="number" min="1" step="1"></label>
+          <label class="released-field">Album<input name="album"></label>
+          <label class="released-field">Track number<input name="track_no" type="number" min="1" step="1"></label>
           <label>Effect<select name="effect"><option value="">None</option><option value="slowed+reverb">Slowed + Reverb</option></select></label>
         </div>
         <div class="actions">
@@ -48,5 +53,13 @@
       </form>
     </article>
   </template>
+  <dialog id="releaseChooser" aria-labelledby="releaseChooserTitle">
+    <div class="dialog-content">
+      <h2 id="releaseChooserTitle">Choose the album cover</h2>
+      <p>We found this song on more than one release. Choose the artwork that matches your track.</p>
+      <div id="releaseChoices" class="release-choices"></div>
+      <form method="dialog" class="dialog-actions"><button type="submit">Cancel</button></form>
+    </div>
+  </dialog>
 </body>
 </html>

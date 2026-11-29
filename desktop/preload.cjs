@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld("music", {
   publish: (ids) => ipcRenderer.invoke("music:publish", ids),
   remove: (id) => ipcRenderer.invoke("music:remove", id),
   site: () => ipcRenderer.invoke("music:site"),
+  version: () => ipcRenderer.invoke("music:version"),
   onProgress: (callback) => {
     ipcRenderer.on("music:progress", (_event, message) => callback(message));
   },
