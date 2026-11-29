@@ -3061,5 +3061,23 @@
       "Don Toliver": "assets/art-chrome-leaks-don-toliver-493f4718.jpg"
     },
     "effect": "slowed+reverb"
+  },
+  {
+    "title": "Huncho Jack",
+    "artist": "Travis Scott & Quavo",
+    "album": "Huncho Jack",
+    "art": "assets/art-huncho-jack.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Huncho%20Jack%20sr.mp3",
+    "addedAt": "2026-11-29T21:45:51.197Z",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Eye 2 Eye",
+    "artist": "Travis Scott & Quavo & Takeoff",
+    "album": "Huncho Jack",
+    "art": "assets/art-huncho-jack.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Eye%202%20Eye%20sr.mp3",
+    "addedAt": "2026-11-29T21:45:52.220Z",
+    "effect": "slowed+reverb"
   }
 ]
