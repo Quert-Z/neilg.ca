@@ -2701,5 +2701,14 @@
     "effect": "slowed+reverb",
     "tn": 13,
     "addedAt": "2026-11-28T23:59:59-05:00"
+  },
+  {
+    "title": "WEST DISTRICT",
+    "artist": "PARTYNEXTDOOR",
+    "album": "PARTYPACK",
+    "art": "assets/art-partypack.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/WEST%20DISTRICT%20sr.mp3",
+    "addedAt": "2026-11-29T16:40:26.215Z",
+    "effect": "slowed+reverb"
   }
 ]
