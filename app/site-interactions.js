@@ -5993,11 +5993,11 @@ export default function initializeSite() {
         } else mpTourDone();
       });
       if (mpTourSkip) mpTourSkip.addEventListener("click", mpTourDone);
-      $("splashContinue").addEventListener("click", function () {
+      function leaveHeadphoneAdvisory(showTour) {
         if (!splash2El || splash2El.classList.contains("hide")) return;
         splash2El.classList.remove("show");
         splash2El.classList.add("hide");
-        mpTourShow();
+        if (showTour) mpTourShow();
         mpRootEl.classList.remove("splash-open");
         var appEl = mpRootEl.querySelector(".phone");
         if (appEl) {
@@ -6010,6 +6010,12 @@ export default function initializeSite() {
           splash2El.classList.add("gone");
           splash2El.classList.remove("open");
         }, 700);
+      }
+      $("splashTakeTour").addEventListener("click", function () {
+        leaveHeadphoneAdvisory(true);
+      });
+      $("splashContinue").addEventListener("click", function () {
+        leaveHeadphoneAdvisory(false);
       });
       $("tracksBackBtn").addEventListener("click", function () {
         goBack();

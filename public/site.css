@@ -3006,6 +3006,18 @@ body.music-open #top,body.music-open > footer{display:none !important}
     color:#000000;background:#ffffff;
     transition:background .2s ease,transform .15s ease;
   }
+  #musicView .splash-actions{
+    width:100%;max-width:400px;margin-top:auto;display:flex;flex-direction:column;
+    align-items:center;gap:12px;flex:none;
+  }
+  #musicView .splash-actions .splash-btn{margin-top:0}
+  #musicView .splash-tour-option{
+    padding:10px 22px;border:1px solid rgba(255,255,255,.22);border-radius:999px;
+    color:#f4f4f5;background:rgba(255,255,255,.055);font-size:14px;font-weight:600;
+    transition:background .2s ease,border-color .2s ease,transform .15s ease;
+  }
+  #musicView .splash-tour-option:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.42)}
+  #musicView .splash-tour-option:active{transform:scale(.985)}
   #musicView .splash-btn:hover{background:#e8e8e8}
   #musicView .splash-btn:active{transform:scale(.985)}
   /* subtle shine sweep — Continue only */

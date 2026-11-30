@@ -31,7 +31,10 @@ export default function Music() {
               <h1 className="splash-title splash-title--sm s-in" style={{ "--d": ".35s" }}>Headphone Advisory</h1>
               <p className="splash-sub s-in" style={{ "--d": ".55s" }}>For the best experience, I highly recommend listening with headphones or earbuds.</p>
             </div>
-            <button className="splash-btn splash-btn--shine s-in" style={{ "--d": ".9s" }} id="splashContinue" type="button">Continue</button>
+            <div className="splash-actions">
+              <button className="splash-tour-option s-in" style={{ "--d": ".8s" }} id="splashTakeTour" type="button">Take a Tour</button>
+              <button className="splash-btn splash-btn--shine s-in" style={{ "--d": ".9s" }} id="splashContinue" type="button">Continue</button>
+            </div>
           </div>
         </div>
         <div className="phone">
