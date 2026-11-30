@@ -129,11 +129,19 @@ export default function Home() {
                   {" "}
                   <span className="wordmark">
                     <svg viewBox="0 0 24 24">
-                      <path d="M3 3v18h18" />
-                      <path d="M7 15l4-5 3.5 3L19 7" />
-                      <path d="M15.5 7H19v3.5" />
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M8 17V7l8 10V7" />
                     </svg>
-                    StockAnalysis
+                    Next.js
+                  </span>
+                  {" "}
+                  <span className="wordmark">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M3 20V4M3 20h18" />
+                      <path d="m6 15 4-4 3 2 5-7" />
+                      <path d="M15 6h3v3" />
+                    </svg>
+                    Marketstack
                   </span>
                   {" "}
                   <span className="wordmark">
