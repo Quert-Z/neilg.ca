@@ -438,6 +438,11 @@ export default function Music() {
               </div>
             </section>
           </div>
+          <button className="music-scroll-top" id="musicScrollTop" type="button" aria-label="Back to top" title="Back to top" aria-hidden="true" tabIndex={-1}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m6 14 6-6 6 6" />
+            </svg>
+          </button>
           <nav className="phone-tabs" aria-label="Music sections">
             <button className="phone-tab active" type="button" data-tab="albums" aria-label="Albums">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -492,6 +497,12 @@ export default function Music() {
                 <span className="queue-sheet-title">Queue</span>
                 {" "}
                 <span className="queue-sheet-actions">
+                  <button className="queue-shuffle" id="queueShuffleBtn" type="button" hidden aria-label="Shuffle queued songs" title="Shuffle queue">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m18 14 4 4-4 4M18 2l4 4-4 4M2 18h2.5a5 5 0 0 0 4-2l7-10a5 5 0 0 1 4-2H22M2 6h2.5a5 5 0 0 1 4 2l1.5 2M14 14l1.5 2a5 5 0 0 0 4 2H22" />
+                    </svg>
+                    Shuffle
+                  </button>
                   <button className="queue-clear" id="queueClearBtn" type="button" hidden>Clear</button>
                   {" "}
                   <button className="queue-close" id="queueCloseBtn" type="button" aria-label="Close queue">

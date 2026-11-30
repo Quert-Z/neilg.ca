@@ -4383,7 +4383,7 @@ export default function initializeSite() {
       return Number.isFinite(item.addedAt);
     }).sort(function (a, b) {
       return b.addedAt - a.addedAt;
-    }).slice(0, 15).map(function (item) {
+    }).slice(0, 20).map(function (item) {
       return item.index;
     }));
     var ART_ACCENT = {
@@ -4625,19 +4625,58 @@ export default function initializeSite() {
       var mini = document.getElementById("mini");
       var mpRootEl = document.getElementById("mpRoot");
       var mpViewEl = document.getElementById("musicView");
+      var phoneScrollEl = mpRootEl.querySelector(".phone-scroll");
+      var scrollTopBtn = document.getElementById("musicScrollTop");
+      var scrollPositions = Object.create(null);
+      var activeScrollKey = "albums:all:albums";
+      function scrollKeyFor(name) {
+        if (name === "albums") return "albums:" + (selArtist || "all") + ":" + albumBrowseMode;
+        if (name === "tracks") return "tracks:" + ctxOrigin + ":" + (ctxAlbum ? ctxAlbum.name : ctxTitle);
+        if (name === "playlists") return "playlists";
+        return name;
+      }
+      function syncScrollTopButton() {
+        if (!phoneScrollEl || !scrollTopBtn) return;
+        var visible = view !== "player" && phoneScrollEl.scrollTop > 260 && phoneScrollEl.scrollHeight > phoneScrollEl.clientHeight + 40;
+        scrollTopBtn.classList.toggle("visible", visible);
+        scrollTopBtn.setAttribute("aria-hidden", String(!visible));
+        scrollTopBtn.tabIndex = visible ? 0 : -1;
+      }
+      phoneScrollEl.addEventListener("scroll", function () {
+        if (activeScrollKey) scrollPositions[activeScrollKey] = phoneScrollEl.scrollTop;
+        syncScrollTopButton();
+      }, { passive: true });
+      scrollTopBtn.addEventListener("click", function () {
+        phoneScrollEl.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
       function show(name, push) {
+        var nextScrollKey = scrollKeyFor(name);
+        if (activeScrollKey) scrollPositions[activeScrollKey] = phoneScrollEl.scrollTop;
         if (view === name) {
+          activeScrollKey = nextScrollKey;
           renderAll();
+          requestAnimationFrame(function () {
+            phoneScrollEl.scrollTop = scrollPositions[activeScrollKey] || 0;
+            syncScrollTopButton();
+          });
           return;
         }
         if (push !== false) viewHistory.push(view);
         view = name;
+        activeScrollKey = nextScrollKey;
         for (var k in screens) screens[k].classList.toggle("show", k === name);
-        var scroller = mpRootEl.querySelector(".phone-scroll");
-        if (scroller) scroller.scrollTop = 0;
         renderAll();
+        requestAnimationFrame(function () {
+          phoneScrollEl.scrollTop = scrollPositions[activeScrollKey] || 0;
+          syncScrollTopButton();
+        });
       }
       function goBack() {
+        var previous = viewHistory.pop();
+        if (previous && screens[previous]) {
+          show(previous, false);
+          return;
+        }
         if (view === "player") {
           if (ctxAlbum && ctxAlbum.isUserPlaylist) {
             currentTab = "playlists";
@@ -4719,6 +4758,7 @@ export default function initializeSite() {
         queueEmptyEl = $("queueEmpty"),
         queueCountEl = $("queueCount"),
         queueOverlayEl = $("queueOverlay"),
+        queueShuffleBtn = $("queueShuffleBtn"),
         queueClearBtn = $("queueClearBtn"),
         mpToastEl = $("mpToast");
       var nowTitle = $("nowTitle"),
@@ -5231,6 +5271,7 @@ export default function initializeSite() {
       function syncQueueUI() {
         queueCountEl.hidden = !upNext.length;
         queueCountEl.textContent = upNext.length;
+        queueShuffleBtn.hidden = upNext.length < 2;
         queueClearBtn.hidden = !upNext.length;
         queueEmptyEl.hidden = !!upNext.length;
         setMarkup(queueListEl, "");
@@ -5989,12 +6030,24 @@ export default function initializeSite() {
         goBack();
       });
       $("albumsTab").addEventListener("click", function () {
+        if (activeScrollKey) scrollPositions[activeScrollKey] = phoneScrollEl.scrollTop;
         albumBrowseMode = "albums";
+        activeScrollKey = scrollKeyFor("albums");
         renderAlbums();
+        requestAnimationFrame(function () {
+          phoneScrollEl.scrollTop = scrollPositions[activeScrollKey] || 0;
+          syncScrollTopButton();
+        });
       });
       $("recentlyAddedTab").addEventListener("click", function () {
+        if (activeScrollKey) scrollPositions[activeScrollKey] = phoneScrollEl.scrollTop;
         albumBrowseMode = "recent";
+        activeScrollKey = scrollKeyFor("albums");
         renderAlbums();
+        requestAnimationFrame(function () {
+          phoneScrollEl.scrollTop = scrollPositions[activeScrollKey] || 0;
+          syncScrollTopButton();
+        });
       });
       mini.addEventListener("click", function (e) {
         if (e.target.closest("#miniPlayBtn") || e.target.closest("#miniQueueBtn")) return;
@@ -6022,6 +6075,10 @@ export default function initializeSite() {
       });
       $("queueBtn").addEventListener("click", openQueueMenu);
       $("queueCloseBtn").addEventListener("click", closeQueueMenu);
+      queueShuffleBtn.addEventListener("click", function () {
+        shuffleArray(upNext);
+        syncQueueUI();
+      });
       queueClearBtn.addEventListener("click", function () {
         upNext.length = 0;
         syncQueueUI();

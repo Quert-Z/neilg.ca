@@ -2479,6 +2479,19 @@ body.music-open #top,body.music-open > footer{display:none !important}
   }
   #musicView .phone-scroll::-webkit-scrollbar{display:none}
   #musicView .mp-root.has-mini .phone-scroll{padding-bottom:108px}
+  #musicView .music-scroll-top{
+    position:absolute;top:112px;left:50%;z-index:35;
+    display:flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border:1px solid rgba(255,255,255,.2);border-radius:50%;
+    color:#fff;background:rgba(28,28,28,.92);box-shadow:0 8px 24px rgba(0,0,0,.38);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    opacity:0;pointer-events:none;transform:translate(-50%,8px) scale(.92);
+    transition:opacity .24s ease,transform .24s ease,border-color .24s ease;
+  }
+  #musicView .music-scroll-top.visible{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+  #musicView .music-scroll-top svg{width:19px;height:19px}
+  #musicView .phone:has(#view-player.show) .music-scroll-top{display:none}
+  @media (prefers-reduced-motion:reduce){#musicView .music-scroll-top{transition:none}}
   #musicView .phone-tabs{
     position:relative;z-index:3;flex:0 0 auto;
     display:flex;gap:2px;margin:0 12px 14px;padding:7px 6px;
@@ -2637,15 +2650,11 @@ body.music-open #top,body.music-open > footer{display:none !important}
   #musicView .row-with-single-cover{grid-template-columns:22px 40px minmax(0,1fr);gap:8px}
   #musicView .row-single-cover{display:block;width:40px;height:40px;border-radius:6px;object-fit:cover}
   #musicView .row.active{background:var(--row-active);border-color:var(--red)}
-  #musicView .row.active{grid-template-columns:minmax(0,1fr);gap:0}
-  #musicView .row-with-single-cover.active{grid-template-columns:40px minmax(0,1fr);gap:8px}
-  #musicView .row.active .row-num{display:none}
   #musicView .row-num{color:var(--ink3);font-size:13px;font-variant-numeric:tabular-nums;text-align:center}
   #musicView .row.active .row-num{color:var(--red2)}
   #musicView .eq{display:none;align-items:flex-end;gap:2.5px;height:15px;justify-content:center}
   #musicView .eq i{display:block;width:3.5px;background:var(--red2);border-radius:2px;height:5px}
-  #musicView .row.active .eq{display:flex}
-  #musicView .row.active .row-num span{display:none}
+  #musicView .row.active .eq{display:none}
   #musicView .eq.playing i{animation:eq .9s ease-in-out infinite}
   #musicView .eq i:nth-child(2){animation-delay:.25s}
   #musicView .eq i:nth-child(3){animation-delay:.5s}
@@ -2790,8 +2799,8 @@ body.music-open #top,body.music-open > footer{display:none !important}
   #musicView .queue-sheet-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
   #musicView .queue-sheet-title{font-size:15px;font-weight:700}
   #musicView .queue-sheet-actions{display:inline-flex;align-items:center;gap:8px}
-  #musicView .queue-clear{font-size:12.5px;font-weight:600;color:var(--ink2);padding:6px 10px;border-radius:99px;border:1px solid var(--line2);background:transparent;cursor:pointer}
-  #musicView .queue-clear[hidden]{display:none}
+  #musicView .queue-clear,#musicView .queue-shuffle{font-size:12.5px;font-weight:600;color:var(--ink2);padding:6px 10px;border-radius:99px;border:1px solid var(--line2);background:transparent;cursor:pointer}
+  #musicView .queue-clear[hidden],#musicView .queue-shuffle[hidden]{display:none}
   #musicView .queue-close{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);border:1px solid var(--line2);background:transparent;cursor:pointer}
   #musicView .queue-list{list-style:none;margin:0;padding:2px 8px 10px;overflow-y:auto}
   #musicView .queue-item{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px}
