@@ -2791,10 +2791,23 @@ body.music-open #top,body.music-open > footer{display:none !important}
   }
   #musicView .queue-count[hidden]{display:none}
   #musicView .queue-sheet{background:var(--panel2);border:1px solid var(--line2);border-radius:20px;width:100%;max-height:64%;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow)}
+  @media (prefers-reduced-motion:no-preference){
+    #musicView #queueOverlay:not([hidden]){animation:queue-overlay-fade .24s ease both}
+    #musicView #queueOverlay:not([hidden]) .queue-sheet{animation:queue-sheet-rise .36s cubic-bezier(.22,.8,.28,1) both;transform-origin:bottom center}
+    #musicView #queueOverlay.is-closing{animation:queue-overlay-fade-out .24s ease both;pointer-events:none}
+    #musicView #queueOverlay.is-closing .queue-sheet{animation:queue-sheet-drop .32s cubic-bezier(.4,0,.7,.3) both}
+  }
+  @keyframes queue-overlay-fade{from{opacity:0}to{opacity:1}}
+  @keyframes queue-overlay-fade-out{from{opacity:1}to{opacity:0}}
+  @keyframes queue-sheet-rise{from{opacity:0;transform:translateY(30px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes queue-sheet-drop{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(24px) scale(.99)}}
   #musicView .queue-sheet-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
   #musicView .queue-sheet-title{font-size:15px;font-weight:700}
   #musicView .queue-sheet-actions{display:inline-flex;align-items:center;gap:8px}
-  #musicView .queue-clear,#musicView .queue-shuffle{font-size:12.5px;font-weight:600;color:var(--ink2);padding:6px 10px;border-radius:99px;border:1px solid var(--line2);background:transparent;cursor:pointer}
+  #musicView .queue-clear,#musicView .queue-shuffle{box-sizing:border-box;width:50px;height:30px;font-size:12.5px;font-weight:600;color:var(--ink2);padding:0;border-radius:99px;border:1px solid var(--line2);background:transparent;cursor:pointer}
+  #musicView .queue-clear{display:inline-flex;align-items:center;justify-content:center}
+  #musicView .queue-shuffle{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:auto;padding:0 10px;font-size:12.5px;white-space:nowrap}
+  #musicView .queue-shuffle svg{width:14px;height:14px;flex:0 0 14px}
   #musicView .queue-clear[hidden],#musicView .queue-shuffle[hidden]{display:none}
   #musicView .queue-close{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);border:1px solid var(--line2);background:transparent;cursor:pointer}
   #musicView .queue-list{list-style:none;margin:0;padding:2px 8px 10px;overflow-y:auto}

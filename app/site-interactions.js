@@ -4649,6 +4649,7 @@ export default function initializeSite(navigate) {
         queueShuffleBtn = $("queueShuffleBtn"),
         queueClearBtn = $("queueClearBtn"),
         mpToastEl = $("mpToast");
+      var queueCloseTimer = 0;
       var nowTitle = $("nowTitle"),
         nowArtist = $("nowArtist"),
         nowNote = $("nowNote");
@@ -5197,11 +5198,26 @@ export default function initializeSite(navigate) {
         schedulePreload();
       }
       function openQueueMenu() {
+        if (queueCloseTimer) {
+          window.clearTimeout(queueCloseTimer);
+          queueCloseTimer = 0;
+        }
+        queueOverlayEl.classList.remove("is-closing");
         syncQueueUI();
         queueOverlayEl.hidden = false;
       }
       function closeQueueMenu() {
-        queueOverlayEl.hidden = true;
+        if (queueOverlayEl.hidden || queueOverlayEl.classList.contains("is-closing")) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          queueOverlayEl.hidden = true;
+          return;
+        }
+        queueOverlayEl.classList.add("is-closing");
+        queueCloseTimer = window.setTimeout(function () {
+          queueOverlayEl.hidden = true;
+          queueOverlayEl.classList.remove("is-closing");
+          queueCloseTimer = 0;
+        }, 320);
       }
       var WAVE_BARS = 56;
       var barEls = [];
