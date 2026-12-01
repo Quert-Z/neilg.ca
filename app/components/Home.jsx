@@ -1,3 +1,4 @@
+import Link from "next/link";
 import StocksStatusButton from "./StocksStatusButton";
 
 export default function Home() {
@@ -23,7 +24,7 @@ export default function Home() {
           <div className="hero-cta">
             <span className="cta-in">
               <StocksStatusButton />
-              <a className="btn btn-sky" href="#music" data-music-open="" aria-label="Music — open the music player">
+              <Link className="btn btn-sky" href="/music" data-music-open="" aria-label="Music — open the music player">
                 <span className="plus">
                   <svg viewBox="0 0 24 24">
                     <path d="M9 18V5l12-2v13" />
@@ -32,7 +33,7 @@ export default function Home() {
                   </svg>
                 </span>
                 Music
-              </a>
+              </Link>
             </span>
           </div>
           <button className="badge" id="writeupsOpen" type="button" style={{ marginTop: "26px" }} aria-haspopup="dialog" aria-controls="writeupsOverlay">

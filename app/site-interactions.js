@@ -1,7 +1,8 @@
 import musicCatalog from "../data/music-tracks.json";
 
 // DOM utilities used by the existing stock dashboard, music player, and writeups.
-export default function initializeSite() {
+export default function initializeSite(navigate) {
+  var routeViews = {};
   function setAttribute(element, name, value) {
     if (value == null) element.removeAttribute(name);
     else element.setAttribute(name, value);
@@ -3973,8 +3974,6 @@ export default function initializeSite() {
     var view = document.getElementById("stocksView");
     var homeBtn = document.getElementById("stocksHomeBtn");
     var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var opener = null,
-      busy = false;
     var tour = document.getElementById("stockTour");
     var tourPages = tour ? Array.prototype.slice.call(tour.querySelectorAll("[data-tour-page]")) : [];
     var tourDots = tour ? Array.prototype.slice.call(tour.querySelectorAll(".tour-dot")) : [];
@@ -4207,70 +4206,16 @@ export default function initializeSite() {
       tourReset();
       window.scrollTo(0, 0);
     }
-    function openStocks(e) {
-      if (e) e.preventDefault();
-      if (!view || busy || document.body.classList.contains("stocks-open")) return;
-      opener = e && e.currentTarget || document.querySelector("[data-stocks-open]");
-      if (RM) {
-        showStocks();
-        return;
-      }
-      busy = true;
-      loadStocksData();
-      tourReset();
-      view.hidden = false;
-      view.classList.add("is-opening");
-      setStyle(view, "opacity", "0");
-      window.scrollTo(0, 0);
-      void view.offsetWidth;
-      setStyle(view, "opacity", "1");
-      setTimeout(function () {
-        document.body.classList.add("stocks-open");
-        view.classList.remove("is-opening");
-        setStyle(view, "opacity", "");
-        window.scrollTo(0, 0);
-        if (tourNext) tourNext.focus({
-          preventScroll: true
-        });else if (homeBtn) homeBtn.focus({
-          preventScroll: true
-        });
-        busy = false;
-      }, 500);
-    }
     function closeStocks() {
-      if (!view || busy || !document.body.classList.contains("stocks-open")) return;
-      var cm = document.getElementById("chart-modal");
-      if (cm && !cm.hidden) return;
-      if (RM) {
-        hideStocks();
-        if (opener) opener.focus({
-          preventScroll: true
-        });
-        return;
-      }
-      busy = true;
-      view.classList.add("is-closing");
-      void view.offsetWidth;
-      document.body.classList.remove("stocks-open");
-      setStyle(view, "opacity", "0");
-      setTimeout(function () {
-        view.hidden = true;
-        view.classList.remove("is-closing");
-        setStyle(view, "opacity", "");
-        tourReset();
-        window.scrollTo(0, 0);
-        busy = false;
-        if (opener) opener.focus({
-          preventScroll: true
-        });
-      }, 500);
+      if (view.hidden) return;
+      var chartModal = document.getElementById("chart-modal");
+      if (chartModal && !chartModal.hidden) return;
+      navigate("/");
     }
-    Array.prototype.forEach.call(document.querySelectorAll("[data-stocks-open]"), function (b) {
-      b.addEventListener("click", openStocks);
-    });
-    if (homeBtn) homeBtn.addEventListener("click", closeStocks);
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeStocks();
+    routeViews["/stocks"] = { show: showStocks, hide: hideStocks };
+    homeBtn.addEventListener("click", closeStocks);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeStocks();
     });
   })();
   ;
@@ -4279,95 +4224,38 @@ export default function initializeSite() {
 
     var view = document.getElementById("musicView");
     var homeBtn = document.getElementById("phoneHomeBtn");
-    var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var opener = null,
-      busy = false;
-    var savedTitle = document.title;
+    var splashVideo = document.getElementById("splashVideo");
     function showMusic() {
       view.hidden = false;
       document.body.classList.add("music-open");
       window.scrollTo(0, 0);
       if (window.__musicStartProbe) window.__musicStartProbe();
-      var v = document.getElementById("splashVideo");
-      if (v && v.paused) {
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
+      if (splashVideo && splashVideo.paused && splashVideo.getClientRects().length) {
+        splashVideo.play().catch(function () {});
       }
-      if (homeBtn) homeBtn.focus({
-        preventScroll: true
+      var entryButton = ["splashStart", "splashContinue", "mpTourNext"].map(function (id) {
+        return document.getElementById(id);
+      }).find(function (button) {
+        return button && button.getClientRects().length;
       });
+      (entryButton || homeBtn).focus({ preventScroll: true });
     }
     function hideMusic() {
       document.body.classList.remove("music-open");
       view.hidden = true;
-      document.title = savedTitle;
+      splashVideo?.pause();
       window.scrollTo(0, 0);
-    }
-    function openMusic(e) {
-      if (e) e.preventDefault();
-      if (!view || busy || document.body.classList.contains("music-open")) return;
-      opener = e && e.currentTarget || document.querySelector("[data-music-open]");
-      if (RM) {
-        showMusic();
-        return;
-      }
-      busy = true;
-      view.hidden = false;
-      view.classList.add("is-opening");
-      setStyle(view, "opacity", "0");
-      window.scrollTo(0, 0);
-      if (window.__musicStartProbe) window.__musicStartProbe();
-      var v = document.getElementById("splashVideo");
-      if (v && v.paused) {
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-      }
-      void view.offsetWidth;
-      setStyle(view, "opacity", "1");
-      setTimeout(function () {
-        document.body.classList.add("music-open");
-        view.classList.remove("is-opening");
-        setStyle(view, "opacity", "");
-        window.scrollTo(0, 0);
-        if (homeBtn) homeBtn.focus({
-          preventScroll: true
-        });
-        busy = false;
-      }, 500);
-    }
-    function focusMusicOpener() {
-      var target = opener && !opener.closest("[hidden]") ? opener : document.querySelector("[data-music-open]");
-      if (target) target.focus({ preventScroll: true });
     }
     function closeMusic() {
-      if (!view || busy || !document.body.classList.contains("music-open")) return;
-      if (RM) {
-        hideMusic();
-        focusMusicOpener();
-        return;
-      }
-      busy = true;
-      view.classList.add("is-closing");
-      void view.offsetWidth;
-      document.body.classList.remove("music-open");
-      setStyle(view, "opacity", "0");
-      setTimeout(function () {
-        view.hidden = true;
-        view.classList.remove("is-closing");
-        setStyle(view, "opacity", "");
-        document.title = savedTitle;
-        window.scrollTo(0, 0);
-        busy = false;
-        focusMusicOpener();
-      }, 500);
+      if (!view.hidden) navigate("/");
     }
-    Array.prototype.forEach.call(document.querySelectorAll("[data-music-open]"), function (b) {
-      b.addEventListener("click", openMusic);
+    routeViews["/music"] = { show: showMusic, hide: hideMusic };
+    document.getElementById("homeNowPlayingOpen").addEventListener("click", function () {
+      navigate("/music");
     });
-    if (homeBtn) homeBtn.addEventListener("click", closeMusic);
-    document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape") return;
-      if (!view || view.hidden || !document.body.classList.contains("music-open")) return;
+    homeBtn.addEventListener("click", closeMusic);
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || view.hidden) return;
       var albums = document.getElementById("view-albums");
       if (albums && albums.classList.contains("show")) closeMusic();
     });
@@ -6677,10 +6565,17 @@ export default function initializeSite() {
     requestAnimationFrame(loop);
   })();
 
-  // Honor a landing-page link followed before React attached the browser handlers.
-  const launcher = {
-    '#stocks': '[data-stocks-open]',
-    '#music': '[data-music-open]',
-  }[window.location.hash];
-  if (launcher) document.querySelector(launcher)?.click();
+  var activePath = "/";
+  return function syncRoute(pathname) {
+    var path = pathname.replace(/\/$/, "") || "/";
+    if (path === activePath) return;
+    var previousPath = activePath;
+    routeViews[previousPath]?.hide();
+    activePath = path;
+    routeViews[path]?.show();
+    if (path === "/") {
+      var launcher = previousPath === "/music" ? "a[data-music-open]" : ".stocks-cta-button";
+      document.querySelector(launcher)?.focus({ preventScroll: true });
+    }
+  };
 }

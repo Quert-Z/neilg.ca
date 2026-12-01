@@ -1252,15 +1252,10 @@ html img,html video,html canvas{height:revert-layer}
     .wu-item-disabled .wu-item-status{opacity:1}
   }
 
-  /* ---------- fade transitions for the Stocks / Music views ----------
-     Both entering and exiting are a plain smooth fade — no button
-     morph. On open the view is pinned over the hero as a fixed layer
-     (.is-opening) at opacity 0 and fades in; once opaque it settles
-     into its normal layout. On close (.is-closing) the hero is
-     restored underneath it and the view fades out over the hero. */
-  #stocksView,#musicView{transition:opacity .48s ease}
-  #stocksView.is-opening,#musicView.is-opening,
-  #stocksView.is-closing,#musicView.is-closing{position:fixed;inset:0;width:100%;z-index:180}
+  @media (prefers-reduced-motion:no-preference){
+    body.stocks-open #stocksView,body.music-open #musicView{animation:section-enter .48s ease backwards}
+  }
+  @keyframes section-enter{from{opacity:0}to{opacity:1}}
 
   /* ---------- stocks view: the Stock Chat Demo phone, embedded ----------
      The Stocks button swaps the whole landing page for this view: the
@@ -3198,12 +3193,8 @@ body.music-open #top,body.music-open > footer{display:none !important}
       box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent);
     }
 
-    /* the Stocks phone settles into place as the view fades in/out
-       (the Music phone already has its own entrance) */
-    #stocksView.is-opening .sdemo .phone{animation:mpPhoneIn .6s var(--mp-ease) both}
-    #stocksView.is-closing .sdemo .phone{animation:mpPhoneOut .45s var(--mp-ease) both}
+    body.stocks-open #stocksView .sdemo .phone{animation:mpPhoneIn .6s var(--mp-ease) both}
     @keyframes mpPhoneIn{from{transform:translateY(16px) scale(.965)}to{transform:none}}
-    @keyframes mpPhoneOut{from{transform:none}to{transform:translateY(10px) scale(.975)}}
 
     /* ---------- Landing: small leftovers ---------- */
     .mobile-menu a{transition:background-color .25s var(--mp-ease),color .25s var(--mp-ease)}
