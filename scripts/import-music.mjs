@@ -32,6 +32,38 @@ const inferEffect = (filename, title = "") =>
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 const timeout = () => ({ signal: AbortSignal.timeout(20000) });
 
+function parseTrackNumber(value) {
+  if (value && typeof value === "object") value = value.no ?? value.text ?? value.value;
+  if (typeof value === "number") return Number.isSafeInteger(value) && value > 0 ? value : null;
+  if (typeof value !== "string") return null;
+  const match = value.trim().match(/^(\d+)(?:\s*\/\s*\d+)?$/);
+  if (!match) return null;
+  const number = Number(match[1]);
+  return Number.isSafeInteger(number) && number > 0 ? number : null;
+}
+
+function metadataTrackNumber(metadata) {
+  const candidates = [metadata?.common?.track?.no];
+  const trackTagIds = new Set(["TRCK", "TRK", "TRACK", "TRACKNUMBER", "TRKN", "ITRK", "IPRT", "WM/TRACKNUMBER"]);
+  for (const tags of Object.values(metadata?.native ?? {})) {
+    for (const tag of tags) {
+      const id = String(tag.id ?? "").toUpperCase();
+      const value = tag.value;
+      const description = String(value?.description ?? "").trim().toUpperCase();
+      if (trackTagIds.has(id) ||
+          (id === "TXXX" && ["TRACK", "TRACKNUMBER", "TRACK NUMBER"].includes(description))) {
+        const raw = value && typeof value === "object" ? value.no ?? value.text ?? value.value : value;
+        candidates.push(...(Array.isArray(raw) ? raw : [raw]));
+      }
+    }
+  }
+  for (const candidate of candidates) {
+    const number = parseTrackNumber(candidate);
+    if (number != null) return number;
+  }
+  return null;
+}
+
 function trackType(album = "") {
   if (/^leaks?$/i.test(album.trim())) return "leak";
   if (/^singles?$/i.test(album.trim()) || /\s+-\s+single$/i.test(album.trim())) return "single";
@@ -233,8 +265,11 @@ async function prepare(filename, bytes, override, catalog, metadata) {
     const slug = compare(`${artist}-${album}`).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     art = `assets/art-${slug || "album"}-${sha256(cover).slice(0, 8)}.jpg`;
   }
-  const trackNo = override.track_no ?? common.track?.no ?? release?.trackNumber;
-  if (!special && trackNo != null && (!Number.isInteger(trackNo) || trackNo < 1)) throw new Error("track_no must be a positive integer.");
+  const explicitTrackNo = override.track_no != null && override.track_no !== "";
+  const trackNo = explicitTrackNo
+    ? parseTrackNumber(override.track_no)
+    : metadataTrackNumber(metadata) ?? parseTrackNumber(release?.trackNumber);
+  if (explicitTrackNo && trackNo == null) throw new Error("track_no must be a positive integer.");
   const track = { title, artist, album, art, src, addedAt: new Date().toISOString() };
   const collectionCovers = [];
   if (special) {
@@ -252,7 +287,7 @@ async function prepare(filename, bytes, override, catalog, metadata) {
     track.collectionArt = Object.fromEntries(entries);
   }
   if (effect) track.effect = effect;
-  if (!special && trackNo != null) track.tn = trackNo;
+  if (trackNo != null) track.tn = trackNo;
   return { track, cover, collectionCovers };
 }
 
@@ -266,7 +301,7 @@ export async function previewDesktopTrack(path, override = {}) {
     artist: compare(common.albumartist) === "various artists" ? common.artist : common.albumartist ?? common.artist,
     album: common.album,
     effect: inferEffect(basename(path), common.title),
-    track_no: common.track?.no,
+    track_no: metadataTrackNumber(metadata),
   };
   try {
     const prepared = await prepare(basename(path), bytes, override, catalog, metadata);
