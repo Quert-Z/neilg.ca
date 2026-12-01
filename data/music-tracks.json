@@ -3087,5 +3087,77 @@
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Eye%202%20Eye%20sr.mp3",
     "addedAt": "2026-11-29T21:45:52.220Z",
     "effect": "slowed+reverb"
+  },
+  {
+    "title": "SICKO MODE",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
+    "art": "assets/art-astroworld.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Sicko%20mode%20sr.mp3",
+    "addedAt": "2026-12-01T02:18:57.850Z",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "CAROUSEL",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
+    "art": "assets/art-astroworld.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/CAROUSEL%20sr.mp3",
+    "addedAt": "2026-12-01T02:18:59.504Z",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "SKELETONS",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
+    "art": "assets/art-astroworld.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/SKELETONS%20sr.mp3",
+    "addedAt": "2026-12-01T02:19:00.453Z",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "GOD SAVE ME",
+    "artist": "Kaash Paige",
+    "album": "2 Late To Be Toxic",
+    "art": "assets/art-2-late-to-be-toxic.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/GOD%20SAVE%20ME%20sr.mp3",
+    "addedAt": "2026-12-01T02:19:01.222Z",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Never Getting Back Together",
+    "artist": "Kaash Paige",
+    "album": "2 Late To Be Toxic",
+    "art": "assets/art-2-late-to-be-toxic.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Never%20Getting%20Back%20Together%20sr.mp3",
+    "addedAt": "2026-12-01T02:19:02.266Z",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "305",
+    "artist": "Kaash Paige",
+    "album": "2 Late To Be Toxic",
+    "art": "assets/art-2-late-to-be-toxic.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/305%20sr.mp3",
+    "addedAt": "2026-12-01T02:19:02.977Z",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "STUCK ON STUPID",
+    "artist": "Kaash Paige",
+    "album": "2 Late To Be Toxic",
+    "art": "assets/art-2-late-to-be-toxic.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/STUCK%20ON%20STUPID%20sr.mp3",
+    "addedAt": "2026-12-01T02:19:03.828Z",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "F.U",
+    "artist": "Kaash Paige",
+    "album": "2 Late To Be Toxic",
+    "art": "assets/art-2-late-to-be-toxic.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/F.U%20sr.mp3",
+    "addedAt": "2026-12-01T02:19:04.321Z",
+    "effect": "slowed+reverb"
   }
 ]
