@@ -9,22 +9,29 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Attitude ft. Cash Cobain & Charlie Wilson",
+    "title": "Attitude",
     "artist": "Don Toliver",
     "album": "HARDSTONE PSYCHO",
     "art": "assets/art-hardstone.jpg",
     "tn": 4,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Attitude%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Cash Cobain",
+      "Charlie Wilson"
+    ]
   },
   {
-    "title": "BROTHER STONE ft. KODAK BLACK",
+    "title": "BROTHER STONE",
     "artist": "Don Toliver",
     "album": "HARDSTONE PSYCHO",
     "art": "assets/art-hardstone.jpg",
     "tn": 3,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/BROTHER%20STONE%20SR.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "KODAK BLACK"
+    ]
   },
   {
     "title": "ASTROTHUNDER",
@@ -87,6 +94,8 @@
     "title": "2000 EXCURSION",
     "artist": "JACKBOYS & TRAVIS SCOTT",
     "album": "JACKBOYS 2",
+    "albumArtist": "JACKBOYS",
+    "displayArtists": ["Travis Scott", "Don Toliver", "Sheck Wes"],
     "art": "assets/art-jackboys-2.jpg",
     "tn": 3,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/2000%20excursion%20sr.mp3",
@@ -179,21 +188,27 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Aye ft. Travis Scott",
+    "title": "Aye",
     "artist": "Lil Uzi Vert",
     "album": "Pink Tape",
     "art": "assets/art-pink-tape.jpg",
     "tn": 3,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Aye%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Travis Scott"
+    ]
   },
   {
-    "title": "BANGAZ ft. Don Toliver",
+    "title": "BANGAZ",
     "artist": "Destroy Lonely",
     "album": "LOVE LASTS FOREVER",
     "art": "assets/art-love-lasts-forever.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/BANGAZ%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Don Toliver"
+    ]
   },
   {
     "title": "BOGUS",
@@ -256,19 +271,24 @@
     "title": "Brand New Draco",
     "artist": "21 Savage",
     "album": "Savage Mode II",
+    "albumArtist": "21 Savage, Metro Boomin",
     "art": "assets/art-savage-mode-ii.jpg",
     "tn": 12,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Brand%20New%20Draco%20sr.mp3",
     "effect": "slowed+reverb"
   },
   {
-    "title": "Bubbly ft. Travis Scott, Drake",
+    "title": "Bubbly",
     "artist": "Young Thug",
     "album": "PUNK",
     "art": "assets/art-punk.jpg",
     "tn": 12,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Bubbly%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Travis Scott",
+      "Drake"
+    ]
   },
   {
     "title": "CELIBACY",
@@ -280,13 +300,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Calling For You ft. 21 Savage",
+    "title": "Calling For You",
     "artist": "Drake",
     "album": "For All The Dogs",
     "art": "assets/art-for-all-the-dogs.jpg",
     "tn": 3,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Calling%20For%20You%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "21 Savage"
+    ]
   },
   {
     "title": "Came to the Party",
@@ -362,30 +385,39 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "GEEKED UP ft. YEAT",
+    "title": "GEEKED UP",
     "artist": "Don Toliver",
     "album": "HARDSTONE PSYCHO",
     "art": "assets/art-hardstone.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/GEEKED%20UP%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "YEAT"
+    ]
   },
   {
-    "title": "ICE AGE ft. TRAVIS SCOTT",
+    "title": "ICE AGE",
     "artist": "Don Toliver",
     "album": "HARDSTONE PSYCHO",
     "art": "assets/art-hardstone.jpg",
     "tn": 7,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/ICE%20AGE%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "TRAVIS SCOTT"
+    ]
   },
   {
-    "title": "INSIDE ft. TRAVIS SCOTT",
+    "title": "INSIDE",
     "artist": "Don Toliver",
     "album": "HARDSTONE PSYCHO",
     "art": "assets/art-hardstone.jpg",
     "tn": 13,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/INSIDE%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "TRAVIS SCOTT"
+    ]
   },
   {
     "title": "KRYPTONITE",
@@ -423,13 +455,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "PURPLE RAIN ft. FUTURE",
+    "title": "PURPLE RAIN",
     "artist": "Don Toliver",
     "album": "HARDSTONE PSYCHO",
     "art": "assets/art-hardstone.jpg",
     "tn": 9,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/PURPLE%20RAIN%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "FUTURE"
+    ]
   },
   {
     "title": "ROCKSTAR GIRL",
@@ -461,6 +496,7 @@
     "title": "Euphoria",
     "artist": "Don Toliver",
     "album": "Heaven or Hell",
+    "featuredArtists": ["Kaash Paige", "Travis Scott"],
     "art": "assets/art-heaven-or-hell.jpg",
     "tn": 2,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Euphoria%20sr%20new.mp3",
@@ -497,6 +533,7 @@
     "title": "Spaceship",
     "artist": "Don Toliver",
     "album": "Heaven or Hell",
+    "featuredArtists": ["Sheck Wes"],
     "art": "assets/art-heaven-or-hell.jpg",
     "tn": 10,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Spaceship%20S%20R.mp3",
@@ -516,6 +553,7 @@
     "artist": "Young Thug",
     "album": "HEROES & VILLAINS",
     "albumArtist": "Metro Boomin",
+    "featuredArtists": ["Metro Boomin"],
     "art": "assets/art-heroes-and-villains.jpg",
     "tn": 8,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/metro%20spider%20s%20r.mp3",
@@ -526,6 +564,7 @@
     "artist": "Don Toliver",
     "album": "HEROES & VILLAINS",
     "albumArtist": "Metro Boomin",
+    "featuredArtists": ["Metro Boomin"],
     "art": "assets/art-heroes-and-villains.jpg",
     "tn": 3,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Too%20Many%20Nights%20sr%20new.mp3",
@@ -533,8 +572,9 @@
   },
   {
     "title": "WHAT TO DO?",
-    "artist": "Don Toliver",
+    "artist": "Don Toliver & Travis Scott",
     "album": "JACKBOYS",
+    "albumArtist": "JACKBOYS",
     "art": "assets/art-jackboys.jpg",
     "tn": 6,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/WHAT%20TO%20DO%20sr%20new.mp3",
@@ -544,6 +584,7 @@
     "title": "CANT STOP",
     "artist": "Don Toliver",
     "album": "JACKBOYS 2",
+    "albumArtist": "JACKBOYS",
     "art": "assets/art-jackboys-2.jpg",
     "tn": 16,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Cant%20stop.mp3",
@@ -553,6 +594,7 @@
     "title": "NO COMMENTS",
     "artist": "Don Toliver",
     "album": "JACKBOYS 2",
+    "albumArtist": "JACKBOYS",
     "art": "assets/art-jackboys-2.jpg",
     "tn": 11,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/No%20comments%20sr.mp3",
@@ -944,7 +986,7 @@
     }
   },
   {
-    "title": "Plans ft. 6LACK",
+    "title": "Plans",
     "artist": "Don Toliver",
     "album": "Leaks",
     "art": "assets/art-leaks-don-toliver.jpg",
@@ -952,7 +994,10 @@
     "effect": "slowed+reverb",
     "collectionArt": {
       "Don Toliver": "assets/art-chrome-leaks-don-toliver-493f4718.jpg"
-    }
+    },
+    "featuredArtists": [
+      "6LACK"
+    ]
   },
   {
     "title": "Poker Face",
@@ -1156,22 +1201,29 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "OUTERSPACE ft. Baby Keem",
+    "title": "OUTERSPACE",
     "artist": "Don Toliver",
     "album": "Life of a Don",
     "art": "assets/art-life-of-a-don.jpg",
     "tn": 12,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/OUTERSPACE%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Baby Keem"
+    ]
   },
   {
-    "title": "Smoke ft. HVN, SoFaygo",
+    "title": "Smoke",
     "artist": "Don Toliver",
     "album": "Life of a Don",
     "art": "assets/art-life-of-a-don.jpg",
     "tn": 13,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Smoke%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "HVN",
+      "SoFaygo"
+    ]
   },
   {
     "title": "Swangin' On Westheimer",
@@ -1511,13 +1563,17 @@
     "artSource": "https://music.apple.com/us/album/wont-stop/1570673815?i=1570674031&uo=4"
   },
   {
-    "title": "Can't Leave Without It ft. Gunna, Lil Baby",
+    "title": "Can't Leave Without It",
     "artist": "21 Savage",
     "album": "i am > i was",
     "art": "assets/art-i-am-i-was.jpg",
     "tn": 8,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/can%27t%20leave%20without%20it%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Gunna",
+      "Lil Baby"
+    ]
   },
   {
     "title": "Don't Come Out The House",
@@ -1532,6 +1588,7 @@
     "title": "Glock In My Lap",
     "artist": "21 Savage",
     "album": "Savage Mode II",
+    "albumArtist": "21 Savage, Metro Boomin",
     "art": "assets/art-savage-mode-ii.jpg",
     "tn": 3,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Glock%20In%20My%20Lap%20sr.mp3",
@@ -1541,6 +1598,7 @@
     "title": "Slidin",
     "artist": "21 Savage",
     "album": "Savage Mode II",
+    "albumArtist": "21 Savage, Metro Boomin",
     "art": "assets/art-savage-mode-ii.jpg",
     "tn": 6,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Slidin%20sr.mp3",
@@ -1569,13 +1627,16 @@
     }
   },
   {
-    "title": "N 2 Deep ft. Future",
+    "title": "N 2 Deep",
     "artist": "Drake",
     "album": "Certified Lover Boy",
     "art": "assets/art-certified-lover-boy.jpg",
     "tn": 9,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/N%202%20Deep%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Future"
+    ]
   },
   {
     "title": "Daylight",
@@ -1621,13 +1682,17 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Cold Shoulder ft. Don Toliver & Yebba",
+    "title": "Cold Shoulder",
     "artist": "Drake",
     "album": "HABIBTI (FOMO)",
     "art": "assets/art-habibti.jpg",
     "tn": 14,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/cold%20shoulder%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Don Toliver",
+      "Yebba"
+    ]
   },
   {
     "title": "Gen 5",
@@ -1648,13 +1713,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Hurrr Nor Thurr ft. Sexyy Red",
+    "title": "Hurrr Nor Thurr",
     "artist": "Drake",
     "album": "HABIBTI (FOMO)",
     "art": "assets/art-habibti.jpg",
     "tn": 5,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Hurrr%20nor%20thurr%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Sexyy Red"
+    ]
   },
   {
     "title": "Quebec",
@@ -1716,7 +1784,7 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Vintage Celine ft. Gunna",
+    "title": "Vintage Celine",
     "artist": "Future",
     "album": "Leaks",
     "art": "assets/art-leaks-future.jpg",
@@ -1724,7 +1792,10 @@
     "effect": "slowed+reverb",
     "collectionArt": {
       "Future": "assets/art-chrome-leaks-future-5aa669da.jpg"
-    }
+    },
+    "featuredArtists": [
+      "Gunna"
+    ]
   },
   {
     "title": "TEFLON DON",
@@ -1789,16 +1860,19 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "No Sense ft. Travis Scott",
+    "title": "No Sense",
     "artist": "Justin Bieber",
     "album": "Purpose (Deluxe)",
     "art": "assets/art-purpose.jpg",
     "tn": 8,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/No%20sense%20srrrrr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Travis Scott"
+    ]
   },
   {
-    "title": "Honest ft. Don Toliver",
+    "title": "Honest",
     "artist": "Justin Bieber",
     "album": "Singles",
     "art": "assets/art-single-justin-bieber-honest-ft-don-toliver.jpg",
@@ -1807,7 +1881,10 @@
     "collectionArt": {
       "Justin Bieber": "assets/art-chrome-singles-justin-bieber-734998c4.jpg"
     },
-    "artSource": "https://music.apple.com/us/album/honest-feat-don-toliver/1620923758?i=1620923762&uo=4"
+    "artSource": "https://music.apple.com/us/album/honest-feat-don-toliver/1620923758?i=1620923762&uo=4",
+    "featuredArtists": [
+      "Don Toliver"
+    ]
   },
   {
     "title": "Self Esteem",
@@ -1857,13 +1934,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Soul Ties ft. SSGKobe",
+    "title": "Soul Ties",
     "artist": "Kaash Paige",
     "album": "Teenage Forever",
     "art": "assets/art-teenage-forever.jpg",
     "tn": 4,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/soul%20ties%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "SSGKobe"
+    ]
   },
   {
     "title": "On Your Own",
@@ -1875,13 +1955,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "I CAN'T LET GO ft. Don Toliver",
+    "title": "I CAN'T LET GO",
     "artist": "Lil Tecca",
     "album": "PLAN A",
     "art": "assets/art-plan-a.jpg",
     "tn": 4,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/I%20can%27t%20let%20go%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Don Toliver"
+    ]
   },
   {
     "title": "TIME & A PLACE",
@@ -1905,19 +1988,23 @@
     "artSource": "https://music.apple.com/us/album/faster/1636934415?i=1636934627&uo=4"
   },
   {
-    "title": "Patience ft. Don Toliver",
+    "title": "Patience",
     "artist": "Lil Uzi Vert",
     "album": "Pink Tape",
     "art": "assets/art-pink-tape.jpg",
     "tn": 20,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Patience%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Don Toliver"
+    ]
   },
   {
     "title": "All The Money",
     "artist": "Metro Boomin",
     "album": "HEROES & VILLAINS",
     "albumArtist": "Metro Boomin",
+    "featuredArtists": ["Gunna"],
     "art": "assets/art-heroes-and-villains.jpg",
     "tn": 15,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/all%20the%20money%20s%20r.mp3",
@@ -1928,38 +2015,46 @@
     "artist": "Metro Boomin",
     "album": "HEROES & VILLAINS",
     "albumArtist": "Metro Boomin",
+    "featuredArtists": ["Don Toliver"],
     "art": "assets/art-heroes-and-villains.jpg",
     "tn": 7,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/around%20me%20s%20r.mp3",
     "effect": "slowed+reverb"
   },
   {
-    "title": "I Can't Save You ft. Don Toliver",
+    "title": "I Can't Save You",
     "artist": "Metro Boomin",
     "album": "HEROES & VILLAINS",
     "albumArtist": "Metro Boomin",
     "art": "assets/art-heroes-and-villains.jpg",
     "tn": 9,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/I%20cant%20save%20you%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Don Toliver"
+    ]
   },
   {
     "title": "Type Shit",
     "artist": "Metro Boomin",
     "album": "We Don't Trust You",
+    "featuredArtists": ["Future", "Playboi Carti", "Travis Scott"],
     "art": "assets/art-we-dont-trust-you.jpg",
     "tn": 4,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Type%20shit%20sr.mp3",
     "effect": "slowed+reverb"
   },
   {
-    "title": "Price On My Head ft. The Weeknd",
+    "title": "Price On My Head",
     "artist": "NAV",
     "album": "Bad Habits",
     "art": "assets/art-bad-habits.jpg",
     "tn": 6,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/price%20on%20my%20head%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "The Weeknd"
+    ]
   },
   {
     "title": "Ralo",
@@ -2025,22 +2120,28 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "No Debate ft. Young Thug",
+    "title": "No Debate",
     "artist": "NAV",
     "album": "Good Intentions",
     "art": "assets/art-good-intentions.jpg",
     "tn": 2,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/No%20Debate%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Young Thug"
+    ]
   },
   {
-    "title": "Recap ft. Don Toliver",
+    "title": "Recap",
     "artist": "NAV",
     "album": "Good Intentions",
     "art": "assets/art-good-intentions.jpg",
     "tn": 12,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Recap%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Don Toliver"
+    ]
   },
   {
     "title": "Yessir",
@@ -2105,13 +2206,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Wanted You (feat. Lil Uzi Vert)",
+    "title": "Wanted You",
     "artist": "NAV",
     "album": "Reckless",
     "art": "assets/art-reckless.jpg",
     "tn": 8,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/wanted%20you%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Lil Uzi Vert"
+    ]
   },
   {
     "title": "Baller",
@@ -2156,13 +2260,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Come And See Me ft. Drake",
+    "title": "Come And See Me",
     "artist": "PARTYNEXTDOOR",
     "album": "PARTYNEXTDOOR 2",
     "art": "assets/art-partynextdoor-2.jpg",
     "tn": 4,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Her%20Way%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Drake"
+    ]
   },
   {
     "title": "For Certain",
@@ -2195,6 +2302,7 @@
     "title": "MM3",
     "artist": "SoFaygo",
     "album": "JACKBOYS 2",
+    "albumArtist": "JACKBOYS",
     "art": "assets/art-jackboys-2.jpg",
     "tn": 6,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/MM3%20sr.mp3",
@@ -2232,13 +2340,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Open It Up ft. Kaash Paige",
+    "title": "Open It Up",
     "artist": "SoFaygo",
     "album": "MANIA",
     "art": "assets/art-mania.jpg",
     "tn": 1,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Open%20it%20up%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Kaash Paige"
+    ]
   },
   {
     "title": "OUTSIDE",
@@ -2398,14 +2509,17 @@
     "artSource": "https://music.apple.com/us/album/fnf/1576451442?i=1576451443&uo=4"
   },
   {
-    "title": "Fuk Em ft. Lil Yachty",
+    "title": "Fuk Em",
     "artist": "SSGKobe",
     "album": "Singles",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/fuk%20em%20s%20r.mp3",
     "effect": "slowed+reverb",
     "collectionArt": {
       "SSGKobe": "assets/art-chrome-singles-ssgkobe-2f8f6eef.jpg"
-    }
+    },
+    "featuredArtists": [
+      "Lil Yachty"
+    ]
   },
   {
     "title": "Full House",
@@ -2501,13 +2615,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Open Arms ft. Travis Scott",
+    "title": "Open Arms",
     "artist": "SZA",
     "album": "SOS",
     "art": "assets/art-sos.jpg",
     "tn": 20,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Open%20Arms%20%28S%20%2B%20R%29.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Travis Scott"
+    ]
   },
   {
     "title": "Used",
@@ -2564,13 +2681,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Timeless ft. Playboi Carti",
+    "title": "Timeless",
     "artist": "The Weeknd",
     "album": "Hurry Up Tomorrow",
     "art": "assets/art-hurry-up-tomorrow.jpg",
     "tn": 13,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Timeless%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Playboi Carti"
+    ]
   },
   {
     "title": "Call Out My Name",
@@ -2612,6 +2732,7 @@
     "title": "CANT SAY",
     "artist": "Travis Scott",
     "album": "ASTROWORLD",
+    "featuredArtists": ["Don Toliver"],
     "art": "assets/art-astroworld.jpg",
     "tn": 13,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/cant%20say%20new%20sr.mp3",
@@ -2630,6 +2751,7 @@
     "title": "R.I.P SCREW",
     "artist": "Travis Scott",
     "album": "ASTROWORLD",
+    "featuredArtists": ["Swae Lee"],
     "art": "assets/art-astroworld.jpg",
     "tn": 4,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/RIP%20SCREW.mp3",
@@ -2657,6 +2779,7 @@
     "title": "KICK OUT",
     "artist": "Travis Scott",
     "album": "JACKBOYS 2",
+    "albumArtist": "JACKBOYS",
     "art": "assets/art-jackboys-2.jpg",
     "tn": 4,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Kick%20Out%20sr.mp3",
@@ -2674,7 +2797,7 @@
     }
   },
   {
-    "title": "Green n Purple ft. Playboi Carti",
+    "title": "Green n Purple",
     "artist": "Travis Scott",
     "album": "Leaks",
     "art": "assets/art-leaks-travis-scott.jpg",
@@ -2682,7 +2805,10 @@
     "effect": "slowed+reverb",
     "collectionArt": {
       "Travis Scott": "assets/art-chrome-leaks-travis-scott-f7c86917.jpg"
-    }
+    },
+    "featuredArtists": [
+      "Playboi Carti"
+    ]
   },
   {
     "title": "HEARTBEAT",
@@ -2707,13 +2833,17 @@
     }
   },
   {
-    "title": "Maria I'm Drunk ft. Justin Bieber, Young Thug",
+    "title": "Maria I'm Drunk",
     "artist": "Travis Scott",
     "album": "Rodeo",
     "art": "assets/art-rodeo.jpg",
     "tn": 11,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/maria%20im%20drunk%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Justin Bieber",
+      "Young Thug"
+    ]
   },
   {
     "title": "ESCAPE PLAN",
@@ -2803,13 +2933,17 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "TIL FURTHER NOTICE ft. James Blake, 21 Savage",
+    "title": "TIL FURTHER NOTICE",
     "artist": "Travis Scott",
     "album": "Utopia",
     "art": "assets/art-utopia.jpg",
     "tn": 19,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/TIL%20FURTHER%20NOTICE%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "James Blake",
+      "21 Savage"
+    ]
   },
   {
     "title": "TOPIA TWINS",
@@ -2824,6 +2958,7 @@
     "title": "CHAMPAIN & VACAY",
     "artist": "Travis Scott, Don Toliver",
     "album": "JACKBOYS 2",
+    "albumArtist": "JACKBOYS",
     "art": "assets/art-jackboys-2.jpg",
     "tn": 2,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Champian%20%26%20vacay%20sr.mp3",
@@ -2893,13 +3028,17 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Borrowed Love ft. Swae Lee & WizKid",
+    "title": "Borrowed Love",
     "artist": "Metro Boomin",
     "album": "NOT ALL HEROS WEAR CAPES",
     "art": "assets/art-not-all-heroes-wear-capes.jpg",
     "tn": 10,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/borrowed%20love%20srnew.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Swae Lee",
+      "WizKid"
+    ]
   },
   {
     "title": "Drew A Picasso",
@@ -2911,13 +3050,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Fair Trade ft. Travis Scott",
+    "title": "Fair Trade",
     "artist": "Drake",
     "album": "Certified Lover Boy",
     "art": "assets/art-certified-lover-boy.jpg",
     "tn": 6,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/fair%20trade%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Travis Scott"
+    ]
   },
   {
     "title": "Kaash's Interlude",
@@ -2929,22 +3071,29 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Knife Talk ft. 21 Savage",
+    "title": "Knife Talk",
     "artist": "Drake",
     "album": "Certified Lover Boy",
     "art": "assets/art-certified-lover-boy.jpg",
     "tn": 13,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Knife%20talk%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "21 Savage"
+    ]
   },
   {
-    "title": "Lesbian ft. Gunna & Young Thug",
+    "title": "Lesbian",
     "artist": "Metro Boomin",
     "album": "NOT ALL HEROS WEAR CAPES",
     "art": "assets/art-not-all-heroes-wear-capes.jpg",
     "tn": 9,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/lesbian%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Gunna",
+      "Young Thug"
+    ]
   },
   {
     "title": "Love All",
@@ -2965,13 +3114,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Overdue ft. Travis Scott",
+    "title": "Overdue",
     "artist": "Metro Boomin",
     "album": "NOT ALL HEROS WEAR CAPES",
     "art": "assets/art-not-all-heroes-wear-capes.jpg",
     "tn": 2,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/overdue%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Travis Scott"
+    ]
   },
   {
     "title": "Peak",
@@ -2992,13 +3144,16 @@
     "effect": "slowed+reverb"
   },
   {
-    "title": "Space Cadet ft. Gunna",
+    "title": "Space Cadet",
     "artist": "Metro Boomin",
     "album": "NOT ALL HEROS WEAR CAPES",
     "art": "assets/art-not-all-heroes-wear-capes.jpg",
     "tn": 1,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/space%20cadet%20sr.mp3",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "featuredArtists": [
+      "Gunna"
+    ]
   },
   {
     "title": "Survival",
@@ -3094,6 +3249,7 @@
     "title": "SICKO MODE",
     "artist": "Travis Scott",
     "album": "ASTROWORLD",
+    "featuredArtists": ["Drake"],
     "tn": 3,
     "art": "assets/art-astroworld.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Sicko%20mode%20sr.mp3",
@@ -3104,6 +3260,7 @@
     "title": "CAROUSEL",
     "artist": "Travis Scott",
     "album": "ASTROWORLD",
+    "featuredArtists": ["Frank Ocean"],
     "tn": 2,
     "art": "assets/art-astroworld.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/CAROUSEL%20sr.mp3",
@@ -3114,6 +3271,7 @@
     "title": "SKELETONS",
     "artist": "Travis Scott",
     "album": "ASTROWORLD",
+    "featuredArtists": ["The Weeknd"],
     "tn": 7,
     "art": "assets/art-astroworld.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/SKELETONS%20sr.mp3",

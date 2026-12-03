@@ -12,7 +12,10 @@ export default function SiteInteractions() {
 
   useLayoutEffect(() => {
     routerRef.current = router;
-    syncRoute.current ??= initializeSite((path) => routerRef.current.push(path));
+    syncRoute.current ??= initializeSite((path, replace = false) => {
+      if (replace) routerRef.current.replace(path);
+      else routerRef.current.push(path);
+    });
     syncRoute.current(pathname);
 
     function followLegacyLink() {
