@@ -4266,6 +4266,14 @@ export default function initializeSite(navigate) {
     });
     function formatArtistName(name) {
       var value = String(name || "").trim();
+      var preferred = {
+        "sza": "SZA",
+        "nav": "NAV",
+        "partynextdoor": "PARTYNEXTDOOR",
+        "ssgkobe": "SSGKobe",
+        "sofaygo": "SoFaygo"
+      };
+      if (preferred[value.toLowerCase()]) return preferred[value.toLowerCase()];
       if (/[a-z]/.test(value) && /[A-Z]/.test(value)) return value;
       return value.replace(/[A-Za-z]+/g, function (word) {
         return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
