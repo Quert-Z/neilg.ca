@@ -95,7 +95,11 @@
     "artist": "JACKBOYS & TRAVIS SCOTT",
     "album": "JACKBOYS 2",
     "albumArtist": "JACKBOYS",
-    "displayArtists": ["Travis Scott", "Don Toliver", "Sheck Wes"],
+    "displayArtists": [
+      "Travis Scott",
+      "Don Toliver",
+      "Sheck Wes"
+    ],
     "art": "assets/art-jackboys-2.jpg",
     "tn": 3,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/2000%20excursion%20sr.mp3",
@@ -496,7 +500,10 @@
     "title": "Euphoria",
     "artist": "Don Toliver",
     "album": "Heaven or Hell",
-    "featuredArtists": ["Kaash Paige", "Travis Scott"],
+    "featuredArtists": [
+      "Kaash Paige",
+      "Travis Scott"
+    ],
     "art": "assets/art-heaven-or-hell.jpg",
     "tn": 2,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Euphoria%20sr%20new.mp3",
@@ -533,7 +540,9 @@
     "title": "Spaceship",
     "artist": "Don Toliver",
     "album": "Heaven or Hell",
-    "featuredArtists": ["Sheck Wes"],
+    "featuredArtists": [
+      "Sheck Wes"
+    ],
     "art": "assets/art-heaven-or-hell.jpg",
     "tn": 10,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Spaceship%20S%20R.mp3",
@@ -553,7 +562,9 @@
     "artist": "Young Thug",
     "album": "HEROES & VILLAINS",
     "albumArtist": "Metro Boomin",
-    "featuredArtists": ["Metro Boomin"],
+    "featuredArtists": [
+      "Metro Boomin"
+    ],
     "art": "assets/art-heroes-and-villains.jpg",
     "tn": 8,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/metro%20spider%20s%20r.mp3",
@@ -564,7 +575,9 @@
     "artist": "Don Toliver",
     "album": "HEROES & VILLAINS",
     "albumArtist": "Metro Boomin",
-    "featuredArtists": ["Metro Boomin"],
+    "featuredArtists": [
+      "Metro Boomin"
+    ],
     "art": "assets/art-heroes-and-villains.jpg",
     "tn": 3,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Too%20Many%20Nights%20sr%20new.mp3",
@@ -1579,7 +1592,9 @@
     "title": "Don't Come Out The House",
     "artist": "21 Savage",
     "album": "NOT ALL HEROS WEAR CAPES",
-    "featuredArtists": ["Metro Boomin"],
+    "featuredArtists": [
+      "Metro Boomin"
+    ],
     "art": "assets/art-not-all-heroes-wear-capes.jpg",
     "tn": 3,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Don%27t%20Come%20Out%20the%20House%20sr.mp3",
@@ -1838,7 +1853,9 @@
     "title": "idk that bitch",
     "artist": "Gunna",
     "album": "DS4EVER",
-    "featuredArtists": ["G-Herbo"],
+    "featuredArtists": [
+      "G-Herbo"
+    ],
     "art": "assets/art-ds4ever.jpg",
     "tn": 13,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/idk%20that%20bitch%20sr.mp3",
@@ -2006,7 +2023,9 @@
     "artist": "Metro Boomin",
     "album": "HEROES & VILLAINS",
     "albumArtist": "Metro Boomin",
-    "featuredArtists": ["Gunna"],
+    "featuredArtists": [
+      "Gunna"
+    ],
     "art": "assets/art-heroes-and-villains.jpg",
     "tn": 15,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/all%20the%20money%20s%20r.mp3",
@@ -2017,7 +2036,9 @@
     "artist": "Metro Boomin",
     "album": "HEROES & VILLAINS",
     "albumArtist": "Metro Boomin",
-    "featuredArtists": ["Don Toliver"],
+    "featuredArtists": [
+      "Don Toliver"
+    ],
     "art": "assets/art-heroes-and-villains.jpg",
     "tn": 7,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/around%20me%20s%20r.mp3",
@@ -2040,7 +2061,11 @@
     "title": "Type Shit",
     "artist": "Metro Boomin",
     "album": "We Don't Trust You",
-    "featuredArtists": ["Future", "Playboi Carti", "Travis Scott"],
+    "featuredArtists": [
+      "Future",
+      "Playboi Carti",
+      "Travis Scott"
+    ],
     "art": "assets/art-we-dont-trust-you.jpg",
     "tn": 4,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Type%20shit%20sr.mp3",
@@ -2734,7 +2759,9 @@
     "title": "CANT SAY",
     "artist": "Travis Scott",
     "album": "ASTROWORLD",
-    "featuredArtists": ["Don Toliver"],
+    "featuredArtists": [
+      "Don Toliver"
+    ],
     "art": "assets/art-astroworld.jpg",
     "tn": 13,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/cant%20say%20new%20sr.mp3",
@@ -2753,7 +2780,9 @@
     "title": "R.I.P SCREW",
     "artist": "Travis Scott",
     "album": "ASTROWORLD",
-    "featuredArtists": ["Swae Lee"],
+    "featuredArtists": [
+      "Swae Lee"
+    ],
     "art": "assets/art-astroworld.jpg",
     "tn": 4,
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/RIP%20SCREW.mp3",
@@ -3251,7 +3280,9 @@
     "title": "SICKO MODE",
     "artist": "Travis Scott",
     "album": "ASTROWORLD",
-    "featuredArtists": ["Drake"],
+    "featuredArtists": [
+      "Drake"
+    ],
     "tn": 3,
     "art": "assets/art-astroworld.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Sicko%20mode%20sr.mp3",
@@ -3262,7 +3293,9 @@
     "title": "CAROUSEL",
     "artist": "Travis Scott",
     "album": "ASTROWORLD",
-    "featuredArtists": ["Frank Ocean"],
+    "featuredArtists": [
+      "Frank Ocean"
+    ],
     "tn": 2,
     "art": "assets/art-astroworld.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/CAROUSEL%20sr.mp3",
@@ -3273,7 +3306,9 @@
     "title": "SKELETONS",
     "artist": "Travis Scott",
     "album": "ASTROWORLD",
-    "featuredArtists": ["The Weeknd"],
+    "featuredArtists": [
+      "The Weeknd"
+    ],
     "tn": 7,
     "art": "assets/art-astroworld.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/SKELETONS%20sr.mp3",
@@ -3328,6 +3363,15 @@
     "art": "assets/art-2-late-to-be-toxic.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/F.U%20sr.mp3",
     "addedAt": "2026-12-01T02:19:04.321Z",
+    "effect": "slowed+reverb"
+  },
+  {
+    "title": "Are You In Love?",
+    "artist": "Don Toliver",
+    "album": "NITROUS",
+    "art": "assets/art-don-toliver-nitrous-37721af3.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Are%20You%20In%20Love%20sr.mp3",
+    "addedAt": "2026-12-04T19:15:22.820Z",
     "effect": "slowed+reverb"
   }
 ]
