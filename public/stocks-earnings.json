@@ -54,6 +54,14 @@
   ],
   "filings": [
     {
+      "date": "2026-12-03",
+      "ticker": "AMZN",
+      "form": "4",
+      "summary": "4 \u2014 FORM 4",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000060/0001018724-26-000060-index.htm",
+      "accession": "0001018724-26-000060"
+    },
+    {
       "date": "2026-12-02",
       "ticker": "NFLX",
       "form": "4",
@@ -1134,5 +1142,5 @@
       "accession": "0000789019-26-000220"
     }
   ],
-  "filings_count": 135
+  "filings_count": 136
 }
