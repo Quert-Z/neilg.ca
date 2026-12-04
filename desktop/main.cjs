@@ -114,7 +114,7 @@ if (!app.requestSingleInstanceLock()) {
       entry.override = null;
       const override = {};
       if (["released", "leak", "single"].includes(fields.type)) override.type = fields.type;
-      for (const key of ["title", "artist", "album", "effect"]) {
+      for (const key of ["title", "artist", "album", "effect", "releaseLink"]) {
         if (typeof fields[key] === "string") override[key] = fields[key].trim();
       }
       if (fields.track_no) override.track_no = Number(fields.track_no);

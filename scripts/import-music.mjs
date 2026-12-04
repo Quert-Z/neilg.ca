@@ -24,6 +24,9 @@ const albumKey = (value) => compare(value).replace(/\s+-\s+(?:single|ep)$/, "");
 const albumCovers = new Map([
   ["partynextdoor/partypack", "assets/art-partypack.jpg"],
 ]);
+const albumLookupIds = new Map([
+  ["don toliver/nitrous", "6842594048"],
+]);
 const inferEffect = (filename, title = "") =>
   /\(\s*s\s*\+\s*r\s*\)\s*$/i.test(title) ||
   /(?:^|[\s_-])(?:sr|s[\s_+&-]+r)\.mp3$/i.test(filename) ||
@@ -139,12 +142,47 @@ function storageClient() {
 
 const withoutFeature = (title) => title.replace(/\s*(?:\((?:feat\.|ft\.)[^)]*\)|\s+(?:feat\.|ft\.)\s.*$)/gi, "").trim();
 
+async function storeResults(endpoint, params) {
+  const response = await fetch(`https://itunes.apple.com/${endpoint}?${new URLSearchParams(params)}`, timeout());
+  if (!response.ok) throw new Error(`Apple release lookup returned HTTP ${response.status}.`);
+  return (await response.json()).results;
+}
+
+function matchesTaggedAlbum(item, artist, album) {
+  return item.collectionName && item.artworkUrl100 &&
+    compare(item.artistName) === compare(artist) &&
+    (!album || albumKey(item.collectionName) === albumKey(album));
+}
+
+async function lookupAlbum({ id, country, artist, album }) {
+  const results = await storeResults("lookup", { id, country });
+  return results.find((item) => item.wrapperType === "collection" &&
+    String(item.collectionId) === id && matchesTaggedAlbum(item, artist, album));
+}
+
+async function albumFromLink(link, artist, album) {
+  const match = /^https:\/\/music\.apple\.com\/([a-z]{2})\/album\/(?:[^/?#]+\/)?(\d+)\/?(?:[?#].*)?$/i.exec(link);
+  if (!match) throw new Error("Paste the Apple Music album link, or use Choose cover.");
+  const [, country, id] = match;
+  const release = await lookupAlbum({ id, country: country.toUpperCase(), artist, album });
+  if (!release) throw new Error("Apple’s lookup could not confirm this album and artist from the link. Use Choose cover to add the artwork.");
+  return release;
+}
+
 async function findRelease({ artist, title, album, single = false }) {
   const searchTitle = single ? withoutFeature(title) : title;
-  const query = new URLSearchParams({ term: `${artist} ${searchTitle}`, country: "US", media: "music", entity: "song", limit: "50" });
-  const response = await fetch(`https://itunes.apple.com/search?${query}`, timeout());
-  if (!response.ok) throw new Error(`Release lookup returned HTTP ${response.status}`);
-  const { results } = await response.json();
+  const query = { term: `${artist} ${searchTitle}`, country: "US", media: "music", entity: "song", limit: "50" };
+  const id = album && albumLookupIds.get(`${compare(artist)}/${albumKey(album)}`);
+  if (id && !single) {
+    const known = await lookupAlbum({ id, country: "US", artist, album }).catch(() => null);
+    if (known) return known;
+  }
+  let songError;
+  const results = await storeResults("search", query).catch((error) => {
+    if (single || !album) throw error;
+    songError = error;
+    return [];
+  });
   if (single) {
     const credits = artists(artist).map(compare);
     const matches = results.filter((item) => item.trackName && item.artworkUrl100 &&
@@ -155,23 +193,20 @@ async function findRelease({ artist, title, album, single = false }) {
     throw new Error("Could not confirm an official single cover. Use Choose cover to select one.");
   }
   const matches = results.filter((item) =>
-    item.collectionName && compare(item.trackName) === compare(title) &&
-    compare(item.artistName) === compare(artist) &&
-    (!album || albumKey(item.collectionName) === albumKey(album)));
+    matchesTaggedAlbum(item, artist, album) && compare(item.trackName) === compare(title));
   const releases = new Map(matches.map((item) => [compare(item.collectionName), item]));
   if (releases.size === 0 && album) {
     // Tags often contain a valid album name while the track title is a remix,
     // edit, or otherwise absent from the store's song index. Look up the album
     // itself so the importer can still find its official artwork.
-    const albumQuery = new URLSearchParams({ term: `${artist} ${album}`, country: "US", media: "music", entity: "album", limit: "50" });
-    const albumResponse = await fetch(`https://itunes.apple.com/search?${albumQuery}`, timeout());
-    if (!albumResponse.ok) throw new Error(`Album artwork lookup returned HTTP ${albumResponse.status}`);
-    const albumResults = await albumResponse.json();
-    const albumMatches = albumResults.results.filter((item) =>
-      item.collectionName && compare(item.artistName) === compare(artist) &&
-      albumKey(item.collectionName) === albumKey(album));
-    const albumReleases = new Map(albumMatches.map((item) => [compare(item.collectionName), item]));
-    if (albumReleases.size === 1) return [...albumReleases.values()][0];
+    const storefronts = await Promise.allSettled(["US", "CA"].map((country) =>
+      storeResults("search", { ...query, term: `${artist} ${album}`, country, entity: "album" })));
+    for (const result of storefronts) {
+      if (result.status !== "fulfilled") continue;
+      const match = result.value.find((item) => matchesTaggedAlbum(item, artist, album));
+      if (match) return match;
+    }
+    if (songError && storefronts.every((result) => result.status === "rejected")) throw songError;
   }
   if (releases.size !== 1) {
     const options = [...releases.values()];
@@ -227,8 +262,12 @@ async function prepare(filename, bytes, override, catalog, metadata) {
   let release;
   if (override.type === "leak") album = "Leaks";
   if (override.type === "single") album = "Singles";
+  if (override.releaseLink && override.type !== "leak" && override.type !== "single" &&
+      trackType(album) === "released" && !override.coverPath && !override.cover) {
+    release = await albumFromLink(override.releaseLink, artist, album);
+  }
   if (!album) {
-    release = await findRelease({ artist, title });
+    release ??= await findRelease({ artist, title });
     album = release.collectionName;
   }
   const type = override.type ?? trackType(album);
@@ -244,7 +283,7 @@ async function prepare(filename, bytes, override, catalog, metadata) {
   const fromTaggedAlbum = albumKey(album) === albumKey(common.album ?? "");
   const embedded = fromTaggedAlbum ? picture : null;
   let art;
-  if (album !== "Singles" && !override.coverPath && !override.cover) {
+  if (album !== "Singles" && !override.coverPath && !override.cover && !override.releaseLink) {
     art = oldAlbum?.art;
     if (!art && !embedded) art = albumCovers.get(`${compare(artist)}/${albumKey(album)}`);
   }
@@ -259,7 +298,7 @@ async function prepare(filename, bytes, override, catalog, metadata) {
       image = await coverBytes(undefined, taggedSingle ? picture : null, release);
     } else {
       if (!override.cover && !embedded && !release) release = await findRelease({ artist, title, album });
-      image = await coverBytes(override.cover, embedded, release);
+      image = await coverBytes(override.cover, override.releaseLink ? null : embedded, release);
     }
     cover = await sharp(image).rotate().resize(600, 600, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 88 }).toBuffer();
     const slug = compare(`${artist}-${album}`).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -319,7 +358,7 @@ export async function previewDesktopTrack(path, override = {}) {
       type: override.type ?? trackType(common.album),
       choices: error.releases,
       error: error.releases ? "Choose the album release to use for this track." : error.message
-        .replace("Set album and cover in overrides.json if needed.", "Check the album name or use Choose cover."),
+        .replace("Set album and cover in overrides.json if needed.", "If it just released, paste its Apple Music album link or use Choose cover."),
     };
   }
 }
