@@ -2637,6 +2637,10 @@ body.music-open #top,body.music-open > footer{display:none !important}
     font:inherit;font-size:13px;font-weight:600;max-width:42%;
   }
   #musicView .rows{list-style:none;margin:14px 0 0;padding:0}
+  #musicView #rows > li + li{
+    background:linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09))
+      center top / calc(100% - 20px) 1px no-repeat;
+  }
   #musicView .row{
     display:grid;grid-template-columns:30px 1fr;gap:11px;align-items:center;
     width:100%;text-align:left;padding:11px 10px;border-radius:14px;border:1px solid transparent;
