@@ -2641,7 +2641,6 @@ body.music-open #top,body.music-open > footer{display:none !important}
     display:grid;grid-template-columns:30px 1fr;gap:11px;align-items:center;
     width:100%;text-align:left;padding:11px 10px;border-radius:14px;border:1px solid transparent;
   }
-  #musicView .row:hover{background:var(--row-hover)}
   #musicView .row-with-single-cover{grid-template-columns:22px 40px minmax(0,1fr);gap:8px}
   #musicView .row-single-cover{display:block;width:40px;height:40px;border-radius:6px;object-fit:cover}
   #musicView .row.active{background:var(--row-active);border-color:var(--red)}

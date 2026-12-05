@@ -1541,14 +1541,11 @@
   {
     "title": "Party with the Boys",
     "artist": "Don Toliver",
-    "album": "Singles",
-    "art": "assets/art-single-don-toliver-party-with-the-boys.jpg",
+    "album": "NITROUS",
+    "art": "assets/art-don-toliver-nitrous-37721af3.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/party%20with%20the%20boys%20sr.mp3",
     "effect": "slowed+reverb",
     "addedAt": "2026-11-27T23:59:59-05:00",
-    "collectionArt": {
-      "Don Toliver": "assets/art-chrome-singles-don-toliver-319670c5.jpg"
-    },
     "artSource": "https://music.apple.com/us/album/party-with-the-boys/6834171321?i=6834171328&uo=4"
   },
   {
