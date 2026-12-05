@@ -1546,6 +1546,7 @@
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/party%20with%20the%20boys%20sr.mp3",
     "effect": "slowed+reverb",
     "addedAt": "2026-11-27T23:59:59-05:00",
+    "tn": 10,
     "artSource": "https://music.apple.com/us/album/party-with-the-boys/6834171321?i=6834171328&uo=4"
   },
   {
@@ -3369,7 +3370,8 @@
     "art": "assets/art-don-toliver-nitrous-37721af3.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Are%20You%20In%20Love%20sr.mp3",
     "addedAt": "2026-12-04T19:15:22.820Z",
-    "effect": "slowed+reverb"
+    "effect": "slowed+reverb",
+    "tn": 6
   },
   {
     "title": "War Hero",
@@ -3379,11 +3381,12 @@
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/war%20hero%20sr.mp3",
     "addedAt": "2026-12-05T02:35:07.226Z",
     "effect": "slowed+reverb",
-    "tn": 1
+    "tn": 15
   },
   {
-    "title": "Company Pt. 4 ft. USHER",
+    "title": "Company Pt. 4",
     "artist": "Don Toliver",
+    "featuredArtists": ["Usher"],
     "album": "NITROUS",
     "art": "assets/art-don-toliver-nitrous-37721af3.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Company%20Pt.%204%20sr.mp3",
@@ -3392,8 +3395,9 @@
     "tn": 13
   },
   {
-    "title": "VOGUE ft. Tame Impala",
+    "title": "VOGUE",
     "artist": "Don Toliver",
+    "featuredArtists": ["Tame Impala", "FKA twigs"],
     "album": "NITROUS",
     "art": "assets/art-don-toliver-nitrous-37721af3.jpg",
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/VOGUE%20sr.mp3",

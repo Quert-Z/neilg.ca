@@ -140,12 +140,48 @@ function storageClient() {
   });
 }
 
-const withoutFeature = (title) => title.replace(/\s*(?:\((?:feat\.|ft\.)[^)]*\)|\s+(?:feat\.|ft\.)\s.*$)/gi, "").trim();
+function splitTitleCredits(value) {
+  const guests = [];
+  const collect = (_, names) => {
+    guests.push(...names.split(/\s*(?:,|\s+&\s+|\s+and\s+)\s*/i).map((name) => name.trim()).filter(Boolean));
+    return "";
+  };
+  const title = bareTitle(value)
+    .replace(/\s*(?:\(\s*(?:feat|ft)\.?\s+([^()]*)\)|\[\s*(?:feat|ft)\.?\s+([^\[\]]*)\])/gi,
+      (match, parens, brackets) => collect(match, parens ?? brackets))
+    .replace(/\s+(?:feat|ft)\.?\s+(.+)$/i, collect)
+    .trim();
+  return { title, guests };
+}
 
-async function storeResults(endpoint, params) {
-  const response = await fetch(`https://itunes.apple.com/${endpoint}?${new URLSearchParams(params)}`, timeout());
+const withoutFeature = (title) => splitTitleCredits(title).title;
+
+async function storeResults(endpoint, params, options = timeout()) {
+  const response = await fetch(`https://itunes.apple.com/${endpoint}?${new URLSearchParams(params)}`, options);
   if (!response.ok) throw new Error(`Apple release lookup returned HTTP ${response.status}.`);
   return (await response.json()).results;
+}
+
+async function officialTrackNumber(artist, album, title, releaseLink) {
+  const linkedRelease = /^https:\/\/music\.apple\.com\/([a-z]{2})\/album\/(?:[^/?#]+\/)?(\d+)\/?(?:[?#].*)?$/i.exec(releaseLink ?? "");
+  const id = linkedRelease?.[2] ?? albumLookupIds.get(`${compare(artist)}/${albumKey(album)}`);
+  const matches = (item) => item.trackName && albumKey(item.collectionName) === albumKey(album) &&
+    compare(withoutFeature(item.trackName)) === compare(title);
+  const numbers = (items) => new Set(items.map((item) => parseTrackNumber(item.trackNumber)).filter(Boolean));
+  const options = { signal: AbortSignal.timeout(5000) };
+  if (id) {
+    const release = await storeResults("lookup", {
+      id, country: linkedRelease?.[1]?.toUpperCase() ?? "US", entity: "song",
+    }, options).catch(() => []);
+    const positions = numbers(release.filter((item) => String(item.collectionId) === id && matches(item)));
+    if (positions.size === 1) return [...positions][0];
+  }
+  const results = await storeResults("search", {
+    term: `${artist} ${title}`, country: "US", media: "music", entity: "song", limit: "50",
+  }, options).catch(() => []);
+  const positions = numbers(results.filter((item) => matches(item) &&
+    (compare(item.artistName) === compare(artist) || compare(item.collectionArtistName) === compare(artist))));
+  return positions.size === 1 ? [...positions][0] : null;
 }
 
 function matchesTaggedAlbum(item, artist, album) {
@@ -193,7 +229,8 @@ async function findRelease({ artist, title, album, single = false }) {
     throw new Error("Could not confirm an official single cover. Use Choose cover to select one.");
   }
   const matches = results.filter((item) =>
-    matchesTaggedAlbum(item, artist, album) && compare(item.trackName) === compare(title));
+    item.trackName && matchesTaggedAlbum(item, artist, album) &&
+    compare(withoutFeature(item.trackName)) === compare(withoutFeature(title)));
   const releases = new Map(matches.map((item) => [compare(item.collectionName), item]));
   if (releases.size === 0 && album) {
     // Tags often contain a valid album name while the track title is a remix,
@@ -238,14 +275,22 @@ async function coverBytes(cover, picture, release) {
 }
 
 async function prepare(filename, bytes, override, catalog, metadata) {
-  const { common, format } = metadata ?? await parseBuffer(bytes, "audio/mpeg");
+  metadata ??= await parseBuffer(bytes, "audio/mpeg");
+  const { common, format } = metadata;
   if (!/^MPEG/i.test(format.container ?? "")) throw new Error("The file is not MPEG audio.");
   const baseTitle = override.title ?? common.title;
   const albumArtist = compare(common.albumartist) === "various artists" ? null : common.albumartist;
   let artist = (override.artist ?? albumArtist ?? common.artist ?? "").trim();
   let album = (override.album ?? common.album ?? "").trim();
   if ([filename, baseTitle, album].some(excluded) || /^(remove|remove this|delete this)$/i.test(album)) return null;
-  const title = bareTitle(baseTitle);
+  const { title, guests } = splitTitleCredits(baseTitle);
+  const tagged = splitTitleCredits(common.title);
+  const featured = new Map();
+  const primaryCredits = new Set(artists(artist).map(compare));
+  for (const name of [...guests, ...(override.featured_artists?.split(",").map((name) => name.trim()) ??
+    (compare(tagged.title) === compare(title) ? tagged.guests : []))]) {
+    if (name && !primaryCredits.has(compare(name))) featured.set(compare(name), name);
+  }
   if (!artist || !title) throw new Error("Set missing artist or title in overrides.json.");
   const knownArtists = new Map(catalog.flatMap((track) => artists(track.artist)).map((name) => [compare(name), name]));
   artist = artists(artist).map((name) => knownArtists.get(compare(name)) ?? name.trim()).join(" & ");
@@ -307,9 +352,11 @@ async function prepare(filename, bytes, override, catalog, metadata) {
   const explicitTrackNo = override.track_no != null && override.track_no !== "";
   const trackNo = explicitTrackNo
     ? parseTrackNumber(override.track_no)
-    : metadataTrackNumber(metadata) ?? parseTrackNumber(release?.trackNumber);
+    : (!special ? parseTrackNumber(release?.trackNumber) ??
+      await officialTrackNumber(artist, album, title, override.releaseLink) : null) ?? metadataTrackNumber(metadata);
   if (explicitTrackNo && trackNo == null) throw new Error("track_no must be a positive integer.");
   const track = { title, artist, album, art, src, addedAt: new Date().toISOString() };
+  if (featured.size) track.featuredArtists = [...featured.values()];
   const collectionCovers = [];
   if (special) {
     const entries = [];
@@ -336,7 +383,8 @@ export async function previewDesktopTrack(path, override = {}) {
   const metadata = await parseBuffer(bytes, "audio/mpeg");
   const { common } = metadata;
   const suggested = {
-    title: bareTitle(common.title),
+    title: withoutFeature(common.title),
+    featuredArtists: splitTitleCredits(common.title).guests,
     artist: compare(common.albumartist) === "various artists" ? common.artist : common.albumartist ?? common.artist,
     album: common.album,
     effect: inferEffect(basename(path), common.title),

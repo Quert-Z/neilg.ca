@@ -114,14 +114,16 @@ if (!app.requestSingleInstanceLock()) {
       entry.override = null;
       const override = {};
       if (["released", "leak", "single"].includes(fields.type)) override.type = fields.type;
-      for (const key of ["title", "artist", "album", "effect", "releaseLink"]) {
+      for (const key of ["title", "artist", "featured_artists", "album", "effect", "releaseLink"]) {
         if (typeof fields[key] === "string") override[key] = fields[key].trim();
       }
       if (fields.track_no) override.track_no = Number(fields.track_no);
       if (entry.coverPath && override.type !== "leak") override.coverPath = entry.coverPath;
       importer ??= import(pathToFileURL(join(root, "scripts", "import-music.mjs")).href);
       const result = await (await importer).previewDesktopTrack(entry.path, override);
-      if (result.track) entry.override = override;
+      if (result.track) {
+        entry.override = { ...override, track_no: result.track.tn };
+      }
       return result;
     });
     handle("music:publish", async (ids) => {

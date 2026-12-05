@@ -79,6 +79,7 @@ async function review(card, fields) {
       for (const name of ["title", "artist", "effect"]) {
         card.form.elements.namedItem(name).value = values[name] ?? "";
       }
+      card.form.elements.featured_artists.value = (values.featuredArtists ?? []).join(", ");
       if (card.form.elements.type.value === "released" || !fields) {
         const album = card.form.elements.type.value === "released" ? values.album : suggested?.album;
         card.form.elements.album.value = /^(leaks?|singles?)$/i.test(album ?? "") ? "" : album ?? "";
