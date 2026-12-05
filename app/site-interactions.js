@@ -568,7 +568,7 @@ export default function initializeSite(navigate) {
       }
       var cMpRoot = clone.querySelector("#mpRoot");
       if (cMpRoot) {
-        cMpRoot.classList.remove("has-mini");
+        cMpRoot.classList.remove("has-mini", "has-playing-art");
         cMpRoot.classList.add("splash-open");
         cMpRoot.removeAttribute("style");
       }
@@ -5356,11 +5356,19 @@ export default function initializeSite(navigate) {
       });
       var vizRGB = "255,255,255";
       function applyAccent(artSrc) {
+        mpRootEl.classList.toggle("has-playing-art", Boolean(artSrc));
+        setStyle(mpRootEl, "--playing-art", artSrc ? "url(" + JSON.stringify(artSrc) + ")" : "none");
         var hex = artSrc && ART_ACCENT[artSrc.replace(/^\//, "")] || "#ffffff";
         setStyle(mpRootEl, "--accent", hex);
         var n = parseInt(hex.slice(1), 16);
         vizRGB = (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255);
       }
+      ringArt.addEventListener("load", function () {
+        if (view === "player" && !vizReduced && ringArt.animate) {
+          ringArt.animate([{ opacity: 0.6, transform: "scale(1.025)" }, { opacity: 1, transform: "scale(1)" }],
+            { duration: 420, easing: "ease-out" });
+        }
+      });
       function renderPlayer() {
         sizeViz();
         if (current < 0) {

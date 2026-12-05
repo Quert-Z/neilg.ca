@@ -260,23 +260,27 @@ export default function Music() {
                 <div className="screen-title">Playing Now</div>
                 <div className="head-spacer" aria-hidden="true" />
               </div>
-              <div className="ring-wrap">
-                <div className="ring-box">
-                  <svg className="ring" viewBox="0 0 300 300" aria-hidden="true">
-                    <circle className="ring-bg" cx="150" cy="150" r="146" />
-                    <circle className="ring-fg" id="ringFg" cx="150" cy="150" r="146" style={{ strokeDasharray: "917.345", strokeDashoffset: "917.345" }} />
-                  </svg>
-                  <div className="ring-art">
-                    <img id="ringArt" alt="" src="/assets/art-hardstone.jpg" />
+              <div className="player-display">
+                <div className="ring-wrap">
+                  <div className="ring-box">
+                    <svg className="ring" viewBox="0 0 300 300" aria-hidden="true">
+                      <circle className="ring-bg" cx="150" cy="150" r="146" />
+                      <circle className="ring-fg" id="ringFg" cx="150" cy="150" r="146" style={{ strokeDasharray: "917.345", strokeDashoffset: "917.345" }} />
+                    </svg>
+                    <div className="ring-art">
+                      <img id="ringArt" alt="" src="/assets/art-hardstone.jpg" />
+                    </div>
+                    <div className="ring-dot" id="ringDot" style={{ display: "none" }} />
                   </div>
-                  <div className="ring-dot" id="ringDot" style={{ display: "none" }} />
+                </div>
+                <div className="now-info">
+                  <div className="now-text">
+                    <div className="now-title" id="nowTitle">Pick a track</div>
+                    <div className="now-artist" id="nowArtist">Browse albums to get started</div>
+                  </div>
+                  <div className="player-note" id="nowNote" />
                 </div>
               </div>
-              <div className="now-text">
-                <div className="now-title" id="nowTitle">Pick a track</div>
-                <div className="now-artist" id="nowArtist">Browse albums to get started</div>
-              </div>
-              <div className="player-note" id="nowNote" />
               <div className="seekbar">
                 <input type="range" id="seek" min="0" max="1000" defaultValue="0" step="1" aria-label="Seek" style={{ background: "linear-gradient(90deg, var(--ink) 0%, var(--line2) 0%)" }} />
                 <div className="seek-times">
