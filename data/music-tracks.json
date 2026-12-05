@@ -3370,5 +3370,45 @@
     "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Are%20You%20In%20Love%20sr.mp3",
     "addedAt": "2026-12-04T19:15:22.820Z",
     "effect": "slowed+reverb"
+  },
+  {
+    "title": "War Hero",
+    "artist": "Don Toliver",
+    "album": "NITROUS",
+    "art": "assets/art-don-toliver-nitrous-37721af3.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/war%20hero%20sr.mp3",
+    "addedAt": "2026-12-05T02:35:07.226Z",
+    "effect": "slowed+reverb",
+    "tn": 1
+  },
+  {
+    "title": "Company Pt. 4 ft. USHER",
+    "artist": "Don Toliver",
+    "album": "NITROUS",
+    "art": "assets/art-don-toliver-nitrous-37721af3.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/Company%20Pt.%204%20sr.mp3",
+    "addedAt": "2026-12-05T02:35:08.315Z",
+    "effect": "slowed+reverb",
+    "tn": 13
+  },
+  {
+    "title": "VOGUE ft. Tame Impala",
+    "artist": "Don Toliver",
+    "album": "NITROUS",
+    "art": "assets/art-don-toliver-nitrous-37721af3.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/VOGUE%20sr.mp3",
+    "addedAt": "2026-12-05T02:35:09.565Z",
+    "effect": "slowed+reverb",
+    "tn": 2
+  },
+  {
+    "title": "$100,000,000",
+    "artist": "Don Toliver",
+    "album": "NITROUS",
+    "art": "assets/art-don-toliver-nitrous-37721af3.jpg",
+    "src": "https://pub-310c4716cfa349e883e267dd989c95a3.r2.dev/%24100%2C000%2C000%20sr.mp3",
+    "addedAt": "2026-12-05T02:35:11.011Z",
+    "effect": "slowed+reverb",
+    "tn": 3
   }
 ]
