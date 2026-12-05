@@ -4340,7 +4340,7 @@ export default function initializeSite(navigate) {
       "assets/art-leaks-sofaygo.jpg": "#ffffff",
       "assets/art-leaks-ssgkobe.jpg": "#527489",
       "assets/art-leaks-travis-scott.jpg": "#ffffff",
-      "assets/art-life-of-a-don.jpg": "#ffffff",
+      "assets/art-life-of-a-don.jpg": "#b3262d",
       "assets/art-love-lasts-forever.jpg": "#ffffff",
       "assets/art-love-sick.jpg": "#6736c4",
       "assets/art-mania.jpg": "#ffffff",
