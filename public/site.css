@@ -2825,7 +2825,6 @@ body.music-open #top,body.music-open > footer{display:none !important}
   #musicView .ring-box svg.ring{display:none}
   #musicView .ring-art{
     position:absolute;inset:0;border-radius:12px;overflow:hidden;
-    box-shadow:0 24px 54px rgba(0,0,0,.5);
   }
   #musicView .ring-art img{width:100%;height:100%;object-fit:cover;display:block}
   #musicView .ring-dot{display:none !important}
@@ -3121,7 +3120,10 @@ body.music-open #top,body.music-open > footer{display:none !important}
     filter:blur(36px) saturate(.65);opacity:.46;
     mask-image:linear-gradient(165deg,#000 0%,rgba(0,0,0,.65) 42%,transparent 78%);
   }
-  #musicView .phone:has(#view-player.show) .phone-scroll{overflow:hidden}
+  #musicView .phone:has(#view-player.show) .phone-scroll{
+    overflow:hidden;
+    padding-bottom:calc(22px + clamp(6px, 2vh, 18px));
+  }
   #musicView #view-player.show{
     display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;
   }
@@ -3139,27 +3141,34 @@ body.music-open #top,body.music-open > footer{display:none !important}
     container-type:size;
   }
   #musicView #view-player .ring-box{
-    width:min(87cqw,94cqh,352px);
+    width:min(93cqw,94cqh,376px);
     max-width:100%;max-height:100%;flex:0 0 auto;
   }
   #musicView #view-player .ring-art{
     border:1px solid rgba(255,255,255,.20);border-radius:18px;
-    box-shadow:0 16px 32px rgba(0,0,0,.52),0 2px 5px rgba(0,0,0,.36);
+  }
+  #musicView #view-player .ring-art::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    box-shadow:inset 0 2px 2px rgba(255,255,255,.28), inset 0 -3px 4px rgba(0,0,0,.32);
   }
   #musicView #view-player .screen-title{
     font-size:11px;font-weight:650;letter-spacing:.17em;text-transform:uppercase;color:#dedee2;
   }
   #musicView #view-player .now-info{
     flex:0 0 auto;
-    padding-block:clamp(10px, 8cqh, 48px);
+    padding-block:clamp(8px, 4.5cqh, 28px);
     text-align:center;
   }
   #musicView #view-player .now-text{margin-top:0;padding:0}
-  #musicView #view-player .now-title{font-size:clamp(21px,5vw,26px);letter-spacing:-.035em}
-  #musicView #view-player .now-artist{font-weight:500;color:#ddd}
+  #musicView #view-player .now-title{font-size:clamp(23px,5.4vw,28px);letter-spacing:-.035em}
+  #musicView #view-player .now-artist{font-size:17px;font-weight:500;color:#ddd}
   #musicView #view-player .play-viz-wrap{width:64px;height:64px;flex:0 0 auto}
   #musicView #view-player #vizCanvas{width:124px;height:124px}
-  #musicView #view-player .player-note{margin-top:5px;color:#b1b1b8;min-height:15px}
+  #musicView #view-player .player-note{margin-top:5px;font-size:13.5px;color:#b1b1b8;min-height:15px}
   #musicView #view-player .seekbar{flex:0 0 auto;margin-top:0}
   #musicView #view-player .seek-times{margin-top:6px}
   #musicView #view-player .controls{flex:0 0 auto;margin-top:8px;position:relative}
@@ -3170,7 +3179,7 @@ body.music-open #top,body.music-open > footer{display:none !important}
   }
   #musicView #view-player .vol{flex:0 0 auto;margin-top:8px}
   @media (max-width:560px){
-    #musicView #view-player .ring-box{width:min(85cqw,94cqh,320px)}
+    #musicView #view-player .ring-box{width:min(91cqw,94cqh,340px)}
   }
   @media (prefers-reduced-motion:no-preference){
     #musicView #view-player.show .ring-box{animation:playerCoverIn .5s cubic-bezier(.2,.75,.25,1) both}
