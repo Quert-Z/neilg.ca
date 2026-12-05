@@ -5488,6 +5488,7 @@ export default function initializeSite(navigate) {
         savePlayback();
       }
       function loadTrack(ti, play) {
+        if (useNativeAudio) resetNativeVisualization();
         current = ti;
         if (play) ensureVizGraph();
         var t = TRACKS[ti];
@@ -5668,6 +5669,9 @@ export default function initializeSite(navigate) {
         renderTracks();
         renderMini();
       });
+      audio.addEventListener("playing", function () {
+        if (useNativeAudio) loadNativeVisualization();
+      });
       audio.addEventListener("pause", function () {
         if (navigator.mediaSession) navigator.mediaSession.playbackState = "paused";
         setAttribute(playIcon.querySelector("path"), "d", ICON_PLAY);
@@ -5710,6 +5714,77 @@ export default function initializeSite(navigate) {
         vizAnalyser = null,
         vizFreq = null,
         vizTime = null;
+      var nativeVizRequest = null;
+      var nativeVizSamples = null;
+      var nativeVizSampleRate = 0;
+      var nativeVizFrame = -1;
+      var nativeVizLevel = 0;
+      var nativeVizBands = new Float32Array(24);
+      function resetNativeVisualization() {
+        nativeVizRequest?.abort();
+        nativeVizRequest = null;
+        nativeVizSamples = null;
+        nativeVizFrame = -1;
+      }
+      async function loadNativeVisualization() {
+        var OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!OfflineContext || current < 0 || nativeVizRequest || nativeVizSamples) return;
+        var request = new AbortController();
+        nativeVizRequest = request;
+        try {
+          // Decode separately so the mobile audio element can keep playing in the background.
+          var response = await fetch(TRACKS[current].src, { signal: request.signal });
+          if (!response.ok) return;
+          var decoder = new OfflineContext(1, 1, 22050);
+          var buffer = await decoder.decodeAudioData(await response.arrayBuffer());
+          if (nativeVizRequest !== request) return;
+          nativeVizSamples = buffer.getChannelData(0);
+          nativeVizSampleRate = buffer.sampleRate;
+        } catch (e) {
+          // Leave the bars at rest when the browser cannot decode the track.
+        } finally {
+          if (nativeVizRequest === request) nativeVizRequest = null;
+        }
+      }
+      var NATIVE_VIZ_WINDOW = 1024;
+      var nativeVizWindow = Float32Array.from({ length: NATIVE_VIZ_WINDOW }, function (_, index) {
+        return 0.5 - 0.5 * Math.cos(2 * Math.PI * index / (NATIVE_VIZ_WINDOW - 1));
+      });
+      function sampleNativeVisualization() {
+        if (!nativeVizSamples || audio.seeking || audio.readyState < 3) return false;
+        var frame = Math.floor(audio.currentTime * 30);
+        if (frame === nativeVizFrame) return true;
+        nativeVizFrame = frame;
+        var start = Math.round(frame / 30 * nativeVizSampleRate) - NATIVE_VIZ_WINDOW / 2;
+        var samples = nativeVizSamples;
+        var energy = 0;
+        for (var i = 0; i < NATIVE_VIZ_WINDOW; i++) {
+          var sample = samples[start + i] || 0;
+          energy += sample * sample;
+        }
+        nativeVizLevel = Math.min(1, 2.4 * Math.sqrt(energy / NATIVE_VIZ_WINDOW));
+        // Goertzel measures the energy near each frequency without a live audio graph.
+        for (var band = 0; band < nativeVizBands.length; band++) {
+          var hz = 65 * Math.pow(8000 / 65, band / (nativeVizBands.length - 1));
+          var coefficient = 2 * Math.cos(2 * Math.PI * hz / nativeVizSampleRate);
+          var previous = 0;
+          var beforePrevious = 0;
+          for (var offset = 0; offset < NATIVE_VIZ_WINDOW; offset++) {
+            var next = (samples[start + offset] || 0) * nativeVizWindow[offset]
+              + coefficient * previous - beforePrevious;
+            beforePrevious = previous;
+            previous = next;
+          }
+          var power = previous * previous + beforePrevious * beforePrevious
+            - coefficient * previous * beforePrevious;
+          var amplitude = 4 * Math.sqrt(Math.max(0, power)) / NATIVE_VIZ_WINDOW;
+          nativeVizBands[band] = Math.min(1, Math.sqrt(amplitude * 4));
+        }
+        return true;
+      }
+      function nativeBandAt(fraction) {
+        return nativeVizBands[Math.floor(fraction * nativeVizBands.length)];
+      }
       function ensureVizGraph() {
         // A suspended Web Audio context can silence background playback on phones.
         if (useNativeAudio) return;
@@ -5761,14 +5836,6 @@ export default function initializeSite(navigate) {
       var vizSmooth = new Float32Array(VIZ_BARS);
       var vizLevel = 0;
       var vizReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      function playbackVizLevel(time, fraction) {
-        // Keep native audio out of the Web Audio graph on phones. This motion
-        // follows the playback clock, so it also holds when audio buffers.
-        if (vizReduced) return 0.35;
-        var pulse = 0.46 + 0.28 * Math.sin(time * 7 + fraction * Math.PI * 4)
-          + 0.23 * Math.sin(time * 13 - fraction * Math.PI * 10);
-        return Math.max(0.08, Math.min(1, pulse));
-      }
       function vizFrame(t) {
         requestAnimationFrame(vizFrame);
         if (view !== "player") return;
@@ -5776,7 +5843,7 @@ export default function initializeSite(navigate) {
         if (!vizW || !vizH) return;
         var playingNow = !audio.paused && current >= 0;
         var useLive = playingNow && vizAnalyser && vizAC.state === "running";
-        var playbackTime = audio.currentTime;
+        var useNativeViz = playingNow && useNativeAudio && sampleNativeVisualization();
         var dispLevel = 0;
         if (useLive) {
           vizAnalyser.getByteTimeDomainData(vizTime);
@@ -5790,8 +5857,8 @@ export default function initializeSite(navigate) {
           }
           var rms = Math.sqrt(sum / (vizTime.length / 4));
           dispLevel = Math.min(1, rms * 2.4);
-        } else if (playingNow) {
-          dispLevel = playbackVizLevel(playbackTime, 0);
+        } else if (useNativeViz) {
+          dispLevel = nativeVizLevel;
         }
         vizLevel += (dispLevel - vizLevel) * (playingNow ? 0.35 : 0.045);
         var cx = vizW / 2,
@@ -5810,8 +5877,8 @@ export default function initializeSite(navigate) {
           if (useLive) {
             var bin = Math.floor(Math.pow(frac, 1.6) * vizFreq.length * 0.72) + 1;
             target = vizFreq[bin] / 255;
-          } else if (playingNow) {
-            target = playbackVizLevel(playbackTime, frac);
+          } else if (useNativeViz) {
+            target = nativeBandAt(frac);
           }
           var k = target > vizSmooth[j] ? 0.55 : playingNow ? 0.16 : 0.06;
           vizSmooth[j] += (target - vizSmooth[j]) * k;
@@ -5854,16 +5921,11 @@ export default function initializeSite(navigate) {
         sizeHeaderViz();
         if (!hvW || !hvH) return;
         var playingNow = !audio.paused && current >= 0;
-        var hvFreq = null,
-          hvEnergy = 0;
-        if (playingNow && vizAnalyser && vizAC.state === "running") {
+        var useLive = playingNow && vizAnalyser && vizAC.state === "running";
+        var useNativeViz = playingNow && useNativeAudio && sampleNativeVisualization();
+        if (useLive) {
           vizAnalyser.getByteFrequencyData(vizFreq);
-          hvFreq = vizFreq;
-          for (var e = 0; e < 24; e++) hvEnergy += hvFreq[e];
-          hvEnergy = hvEnergy / 24 / 255;
         }
-        var useLive = playingNow && hvFreq && hvEnergy > 0.015;
-        var playbackTime = audio.currentTime;
         headerVizCtx.clearRect(0, 0, hvW, hvH);
         var barW = 2,
           gap = (hvW - HV_BARS * barW) / (HV_BARS - 1);
@@ -5871,14 +5933,12 @@ export default function initializeSite(navigate) {
         headerVizCtx.lineWidth = barW;
         for (var i = 0; i < HV_BARS; i++) {
           var target = 0;
-          if (playingNow) {
-            var frac = i / HV_BARS;
-            if (useLive) {
-              var bin = Math.floor(Math.pow(frac, 1.5) * hvFreq.length * 0.45) + 1;
-              target = hvFreq[bin] / 255;
-            } else {
-              target = playbackVizLevel(playbackTime, frac);
-            }
+          var frac = i / HV_BARS;
+          if (useLive) {
+            var bin = Math.floor(Math.pow(frac, 1.5) * vizFreq.length * 0.45) + 1;
+            target = vizFreq[bin] / 255;
+          } else if (useNativeViz) {
+            target = nativeBandAt(frac);
           }
           var k = target > hvSmooth[i] ? 0.55 : playingNow ? 0.18 : 0.07;
           hvSmooth[i] += (target - hvSmooth[i]) * k;

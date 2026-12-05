@@ -3126,16 +3126,19 @@ body.music-open #top,body.music-open > footer{display:none !important}
     width:min(100cqw,100cqh,430px);
     max-width:100%;max-height:100%;flex:0 0 auto;
   }
-  #musicView #view-player .now-text{flex:0 0 auto;margin-top:14px;margin-bottom:-12px;transform:translateY(-32px)}
+  #musicView #view-player .now-text{flex:0 0 auto;margin-top:12px}
   #musicView #view-player .now-title{font-size:21px}
   #musicView #view-player .play-viz-wrap{width:64px;height:64px;flex:0 0 auto}
   #musicView #view-player #vizCanvas{width:124px;height:124px}
-  #musicView #view-player .player-note{flex:0 0 auto;margin-top:6px;margin-bottom:-12px;transform:translateY(-22px)}
+  #musicView #view-player .player-note{flex:0 0 auto;margin-top:6px}
   #musicView #view-player .seekbar{flex:0 0 auto;margin-top:10px}
   #musicView #view-player .seek-times{margin-top:6px}
   #musicView #view-player .controls{flex:0 0 auto;margin-top:8px;position:relative}
   #musicView #view-player .ctl-play, #musicView #view-player #playBtn{width:64px;height:64px;flex:0 0 auto}
   #musicView #view-player .vol{flex:0 0 auto;margin-top:8px}
+  @media (max-width:560px){
+    #musicView #view-player .ring-box{width:min(88cqw,100cqh,320px)}
+  }
 
 
 
