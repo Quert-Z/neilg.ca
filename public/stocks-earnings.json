@@ -54,6 +54,14 @@
   ],
   "filings": [
     {
+      "date": "2026-12-04",
+      "ticker": "AMZN",
+      "form": "8-K",
+      "summary": "8-K \u2014 FORM 8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/0001104659-26-134848-index.htm",
+      "accession": "0001104659-26-134848"
+    },
+    {
       "date": "2026-12-03",
       "ticker": "AMZN",
       "form": "4",
@@ -1142,5 +1150,5 @@
       "accession": "0000789019-26-000220"
     }
   ],
-  "filings_count": 136
+  "filings_count": 137
 }
